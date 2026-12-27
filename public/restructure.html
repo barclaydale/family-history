@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review changes · Mueller Family History</title>
+<meta name="description" content="Accept or reject each suggested folder, move and file name for the family archive.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/restructure.css">
+</head>
+<body data-page="review">
+<header id="site-header" class="site-header"></header>
+
+<main class="wrap review">
+  <div class="page-head">
+    <p class="eyebrow">Drive read again 27 December 2026</p>
+    <h1>Review changes</h1>
+    <p class="lede">Decide on the main folders first, then the folders inside them, then each file.
+    Nothing on the drive changes until you export your decisions and approve the final list.</p>
+  </div>
+
+  <div class="stages" id="stages" role="group" aria-label="Step"></div>
+
+  <div class="review-bar">
+    <div class="review-row">
+      <div class="seg" role="group" aria-label="View">
+        <button type="button" data-view="table">Table</button><button type="button" data-view="card">Cards</button>
+      </div>
+      <label>Show <select id="f-show"><option value="todo">To decide</option><option value="yes">Accepted</option><option value="no">Rejected</option><option value="all">All</option></select></label>
+      <label class="files-only">Folder <select id="f-folder"></select></label>
+      <label class="files-only">Type <select id="f-type">
+        <option value="">Everything</option><option value="date">Date corrections</option><option value="flag">Needs a closer look</option>
+        <option value="rename">New name</option><option value="move">Move only</option><option value="copies">Has identical copies</option></select></label>
+      <label>Find <input type="search" id="f-find" placeholder="File or folder name"></label>
+    </div>
+    <div class="review-row">
+      <p id="progress" role="status" aria-live="polite"></p>
+      <button type="button" class="btn" id="bulk"></button>
+      <button type="button" class="btn" id="undo">Undo</button>
+    </div>
+  </div>
+
+  <div id="list"></div>
+
+  <section class="export">
+    <h2>Export your decisions</h2>
+    <p>This downloads one file. Attach it to the Claude conversation that made this page. You can export
+    before you finish; anything undecided or rejected stays exactly where it is.</p>
+    <p>Decisions are saved only in this browser, on this computer.</p>
+    <p id="summary"></p>
+    <div class="review-row">
+      <button type="button" class="btn primary" id="export">Download decisions</button>
+      <button type="button" class="btn" id="reset">Clear all decisions</button>
+    </div>
+    <p id="export-status" role="status" aria-live="polite"></p>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="data/duplicates.js"></script>
+<script src="data/restructure.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/restructure.js"></script>
+</body>
+</html>

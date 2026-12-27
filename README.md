@@ -18,6 +18,7 @@ family-uploaded photos, that's when to add Postgres back (see *Where a database 
 | `map.html` | The playable map. Press play and the year advances; pins show every place with someone in it that year, sized by how many. Everyone is shown by default, with a filter by person or generation. |
 | `people.html` | Every person in the record in one sortable, filterable table. |
 | `archive-plan.html` | Suggested file names and folder layout for the source archive, plus a picker for duplicate files that exports choices as JSON. A proposal only. |
+| `restructure.html` | Accept or reject each suggested folder, move and file name, as a table or as cards, then export the decisions as JSON. It never changes the archive itself. |
 
 ## The content
 

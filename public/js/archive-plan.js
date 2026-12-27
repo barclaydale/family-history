@@ -81,7 +81,7 @@
 
   function summary() {
     var done = dups.filter(decided), rem = done.reduce(function (n, g) { return n + g.paths.length - state.keep[g.id].length; }, 0);
-    var ans = Object.keys(state.answers).length;
+    var ans = plan.questions.filter(function (q) { return state.answers[q[0]]; }).length;
     $("dup-progress").textContent = done.length + " of " + dups.length + " sets decided";
     $("export-summary").textContent = done.length + " of " + dups.length + " sets decided, " + rem +
       (rem === 1 ? " copy" : " copies") + " marked for removal, " + ans + " of " + plan.questions.length + " questions answered." +
@@ -118,6 +118,9 @@
     $("home-rows").innerHTML = plan.home.map(function (h) { return "<li>" + rich(h) + "</li>"; }).join("");
     $("concern-rows").innerHTML = plan.concerns.map(function (c) {
       return "<div><h4>" + FH.esc(c[0]) + "</h4><p>" + rich(c[1]) + "</p></div>";
+    }).join("");
+    $("answered-rows").innerHTML = plan.answered.map(function (a) {
+      return "<dt>" + rich(a[0]) + "</dt><dd>" + rich(a[1]) + "</dd>";
     }).join("");
     $("question-rows").innerHTML = plan.questions.map(function (q) {
       return '<div class="question"><label for="q-' + q[0] + '">' + rich(q[1]) + '</label><textarea rows="2" id="q-' + q[0] +

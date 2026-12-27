@@ -12,12 +12,20 @@
   }
   var saved = read(KEY);
   /* d: id -> 1 accepted / 0 rejected, n: id -> edited name, t: id -> note */
-  var state = { d: saved.d || {}, n: saved.n || {}, t: saved.t || {}, view: saved.view || "table", stage: saved.stage || 0 };
+  var state = { d: saved.d || {}, n: saved.n || {}, t: saved.t || {}, rev: saved.rev || 1, view: saved.view || "table", stage: saved.stage || 0 };
   var history = [], list = [], shown = PAGE, at = 0, openEdit = {};
 
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify(state)); }
     catch (e) { $("export-status").textContent = "This browser couldn't save your decisions. Export before you close the page."; }
+  }
+
+  /* When a suggestion has changed since it was decided, ask about it again. */
+  var reopened = 0;
+  if (state.rev < plan.rev) {
+    plan.changed.forEach(function (id) { if (state.d[id] !== undefined) { delete state.d[id]; reopened++; } });
+    state.rev = plan.rev;
+    save();
   }
 
   /* ---------- the suggestions ---------- */
@@ -360,4 +368,9 @@
   });
 
   refresh();
+  if (reopened) {
+    $("notice").hidden = false;
+    $("notice").textContent = many(reopened, "suggestion") + " you had decided " + (reopened === 1 ? "has" : "have") +
+      " changed since then, so please decide again. Your other decisions are kept.";
+  }
 })();

@@ -7,6 +7,7 @@
     { href: "stories.html", label: "Stories", page: "stories" },
     { href: "map.html", label: "Map", page: "map" },
     { href: "people.html", label: "All people", page: "people" },
+    { href: "archive-plan.html", label: "Archive plan", page: "plan" },
   ];
 
   var MARK = '<svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" ' +

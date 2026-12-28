@@ -71,3 +71,8 @@
   .np-form { padding: 14px; }
   .np-tools .btn { padding: 8px 11px; }
 }
+
+.np-who { background: var(--paper-2); border: 1px solid var(--rule-strong); border-radius: var(--radius); padding: 13px 14px; margin: 12px 0 18px; }
+.np-who .np-field { margin-bottom: 6px; }
+.np-who .np-field > label { font-size: 17px; }
+.np-who p { margin: 0 0 10px; }

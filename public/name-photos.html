@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Name photos · Mueller Family History</title>
-<meta name="description" content="Look at one archive photo at a time and fix its name and details.">
+<meta name="description" content="Say who is in each archive photo, and fix its name and details.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -17,7 +17,7 @@
 <main class="wrap np" id="np-main">
   <div class="page-head">
     <h1>Name photos</h1>
-    <p class="lede" id="np-lede">Look at one photo at a time. Tell us who is in it, when and where it was taken, and give it a better name.</p>
+    <p class="lede" id="np-lede">Look at one photo at a time and say who is in it. You can also add when and where it was taken, and give it a better name.</p>
   </div>
 
   <div id="np-notice" class="np-notice" role="alert" hidden></div>
@@ -46,7 +46,7 @@
   <section id="np-work" hidden aria-label="Photos">
     <div class="np-filters">
       <div><label for="np-show">Show</label>
-        <select id="np-show"><option value="needs">Needs a name or a check</option><option value="all">All photos</option></select></div>
+        <select id="np-show"><option value="who">People not named yet</option><option value="needs">Needs a name or a check</option><option value="all">All photos</option></select></div>
       <div class="np-grow"><label for="np-folder">Folder</label><select id="np-folder"></select></div>
       <div class="np-grow"><label for="np-search">Search</label><input type="search" id="np-search" placeholder="A name, place or word" autocomplete="off"></div>
     </div>
@@ -78,14 +78,21 @@
         <h2 id="np-title" tabindex="-1"></h2>
         <p class="small muted" id="np-where"></p>
 
+        <div class="np-who">
+          <div class="np-field" data-tags="people"></div>
+          <p class="small muted" id="np-who-hint">In a group, add names from left to right.</p>
+          <div class="np-buttons">
+            <button type="button" class="btn" id="np-unknown">Someone here is still unknown</button>
+            <button type="button" class="btn" id="np-nobody">No one is in this photo</button>
+          </div>
+        </div>
+
         <div class="np-field" id="np-check-box">
           <label for="np-check">Check this</label>
           <textarea id="np-check" rows="2" aria-describedby="np-check-hint"></textarea>
           <p class="small muted" id="np-check-hint">A question or note about this photo.</p>
           <button type="button" class="btn" id="np-settled">This is settled</button>
         </div>
-
-        <div class="np-field" data-tags="people"></div>
 
         <div class="np-pair">
           <div class="np-field"><label for="np-date">Date</label>

@@ -769,7 +769,7 @@
   /* ----- people, places and topics ----- */
   function makePicker(box) {
     var key = box.dataset.tags, title = FIELDS[key], id = "np-" + key, one = { people: "a person", places: "a place", topics: "a topic" }[key];
-    box.innerHTML = '<label for="' + id + '">' + title + '</label><ul class="np-chips" aria-label="' + title + ' on this photo"></ul>' +
+    box.innerHTML = '<label for="' + id + '">' + (key === "people" ? "Who is in this photo?" : title) + '</label><ul class="np-chips" aria-label="' + title + ' on this photo"></ul>' +
       '<div class="np-add"><input type="text" id="' + id + '" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="' + id + '-list" placeholder="Type to add ' + one + '">' +
       '<button type="button" class="btn" aria-label="Add ' + one + '">Add</button><ul class="np-options" id="' + id + '-list" role="listbox" aria-label="' + title + ' to choose from" hidden></ul></div>';
     var chips = box.querySelector(".np-chips"), input = box.querySelector("input"), list = box.querySelector(".np-options"), P = { values: [], input: input }, options = [], on = -1;
@@ -825,6 +825,7 @@
       P.values.splice(+b.dataset.i, 1); draw(); changed();
       (chips.querySelectorAll("button")[Math.min(+b.dataset.i, P.values.length - 1)] || input).focus();
     });
+    P.add = add;
     pickers[key] = P;
   }
 
@@ -851,6 +852,9 @@
 
   /* Runs after every edit: reads the date back, refreshes the suggested name and the name that would be saved. */
   function changed() {
+    var some = pickers.people.values.length, empty = pickers.topics.values.indexOf(NOBODY);
+    if (some && empty >= 0) { pickers.topics.set(pickers.topics.values.filter(function (t) { return t !== NOBODY; })); empty = -1; } /* someone was named after all */
+    $("nobody").hidden = !!some || empty >= 0; $("unknown").hidden = empty >= 0 || $("check").value.indexOf(UNKNOWN) >= 0;
     if (!S.row) return;
     var f = formNow(), ext = extOf(S.row.name), taken = S.taken || new Set();
     $("date-hint").textContent = f.date == null ? "We cannot read that date. Try 1939-08-02, August 1939, 1939, about 1939, or 1930s. Leave it empty if nobody knows."
@@ -961,6 +965,8 @@
   }
 
   /* ----- lists and filters ----- */
+  var UNKNOWN = "Someone in this photo is not named yet.", NOBODY = "no-people";
+  function needsWho(o) { return !o.people.length && o.topics.indexOf(NOBODY) < 0 || o.check.indexOf(UNKNOWN) >= 0; }
   function needsWork(o) { return !o.people.length || !!o.check || /(^| > )To-(Identify|Sort)( >|$)/.test(o.folder); }
   function setRows(rows) {
     S.rows = rows;
@@ -979,7 +985,7 @@
   }
   function filterNow() { return { show: $("show").value, folder: $("folder").value, search: $("search").value }; }
   function relist(keepN) {
-    var f = filterNow(), base = S.photos.filter(function (o) { return f.show === "all" || needsWork(o); }), c = new Map();
+    var f = filterNow(), base = S.photos.filter(function (o) { return f.show === "all" || (f.show === "who" ? needsWho(o) : needsWork(o)); }), c = new Map();
     base.forEach(function (o) { c.set(o.folder, (c.get(o.folder) || 0) + 1); });
     var sel = $("folder");
     sel.textContent = ""; sel.add(new Option("All folders (" + base.length + ")", ""));
@@ -1165,6 +1171,12 @@
     $("form").addEventListener("input", changed); $("form").addEventListener("change", changed);
     $("settled").addEventListener("click", function () { $("check").value = ""; $("settled").hidden = true; changed(); $("check").focus(); });
     $("check").addEventListener("input", function () { $("settled").hidden = !$("check").value.trim(); });
+    $("unknown").addEventListener("click", function () {
+      var old = $("check").value.trim();
+      if (old.indexOf(UNKNOWN) < 0) $("check").value = old ? old.replace(/([^.!?])$/, "$1.") + " " + UNKNOWN : UNKNOWN;
+      $("settled").hidden = false; changed();
+    });
+    $("nobody").addEventListener("click", function () { pickers.topics.add(NOBODY); });
     $("show").addEventListener("change", onFilter); $("folder").addEventListener("change", onFilter);
     var wait;
     $("search").addEventListener("input", function () { clearTimeout(wait); wait = setTimeout(onFilter, 350); });

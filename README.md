@@ -20,7 +20,8 @@ family-uploaded photos, that's when to add Postgres back (see *Where a database 
 | `people.html` | Everyone in one sortable, filterable table. |
 | `tags.html` | Subjects from the archive, and the people, stories and places each one connects. |
 | `confidence.html` | How confidence works, and every point where sources disagree. |
-| `name-photos.html` | Names and tags the archive's photos one at a time. Works on the archive folder on the user's own computer (Chrome or Edge); nothing is uploaded. |
+| `name-photos.html` | Says who is in the archive's photos, and names and tags them, one at a time. Works on the archive folder on the user's own computer (Chrome or Edge); nothing is uploaded. |
+| `approvals.html` | Every person, story and place page and whether someone has verified it, with an export. |
 | `archive-plan.html` | How the archive is organized and what is left to do. |
 | `restructure.html` | Open questions for the family, with an export of the answers. |
 
@@ -41,6 +42,7 @@ drive of about 5,700 files that is **not** in this repo. The site never reads ei
 | `photos.js` | Captions and who is pictured; files are in `public/photos/` |
 | `tags.js` | Archive subjects for each person, story and place |
 | `questions.js` | Open questions for the family |
+| `reviews.js` | Pages the family has verified, copied from the `family-review.json` they export. A page asks to be verified again when its words change (`js/reviews.js`). |
 
 ### Confidence
 

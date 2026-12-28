@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page approvals · Mueller Family History</title>
+<meta name="description" content="Which pages of the family history have been checked and verified.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/person.css">
+<link rel="stylesheet" href="css/reviews.css">
+</head>
+<body data-page="approvals">
+<header id="site-header" class="site-header"></header>
+<main class="wrap">
+  <div class="page-head">
+    <h1>Page approvals</h1>
+    <p class="lede">Every person, story and place page, and whether someone has checked it. Open a page, read it, and press “Mark as verified” if everything on it is right.</p>
+  </div>
+  <p class="ap-progress"><span id="ap-count"></span><meter id="ap-meter" min="0" aria-labelledby="ap-count"></meter></p>
+  <div class="ap-filters">
+    <div><label for="ap-show">Show</label><select id="ap-show"><option value="todo">Needs approval</option><option value="verified">Verified</option><option value="all">All pages</option></select></div>
+    <div><label for="ap-kind">Kind of page</label><select id="ap-kind"><option value="">People, stories and places</option><option value="person">People</option><option value="story">Stories</option><option value="place">Places</option></select></div>
+    <div><label for="ap-search">Search</label><input type="search" id="ap-search" placeholder="A name or title" autocomplete="off"></div>
+  </div>
+  <p class="muted small" id="ap-shown" role="status"></p>
+  <ul class="ap-list" id="ap-list"></ul>
+  <section class="section" style="margin-top:28px">
+    <h2>Send in your approvals</h2>
+    <p>Approvals save in this browser as you go. Export the file and give it to Claude so everyone sees them.</p>
+    <p><button type="button" class="btn primary" id="ap-export">Export approvals</button> <span class="muted small" id="ap-note" role="status"></span></p>
+  </section>
+</main>
+<footer id="site-footer"></footer>
+
+<script src="data/people.js"></script>
+<script src="data/places.js"></script>
+<script src="data/stories.js"></script>
+<script src="data/photos.js"></script>
+<script src="data/evidence.js"></script>
+<script src="data/names.js"></script>
+<script src="data/tags.js"></script>
+<script src="js/core.js"></script>
+<script src="js/evidence.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/names.js"></script>
+<script src="data/reviews.js"></script>
+<script src="js/reviews.js"></script>
+<script src="js/approvals.js"></script>
+</body>
+</html>

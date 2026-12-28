@@ -1,0 +1,25 @@
+/* Approval bar on person, story and place pages, and the Page approvals tab. */
+.rv-badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; background: var(--paper-3); color: var(--ink-2); white-space: nowrap; }
+.rv-badge.verified { background: #e2eddf; color: #2f5a36; }
+.rv-badge.verified::before { content: "✓ "; }
+.rv-badge.changed { background: var(--accent-soft); color: var(--accent); }
+.rv-bar { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: space-between; border: 1px solid var(--rule-strong); border-radius: var(--radius); background: #fff; padding: 11px 14px; margin: 12px 0 4px; font-size: 15px; }
+.rv-say { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; flex: 1 1 300px; }
+.rv-do { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 0; }
+.rv-do label { font-weight: 500; }
+.rv-do input { width: 150px; min-height: 38px; }
+.rv-note { flex-basis: 100%; margin: 0; color: #8c2f16; }
+.rv-note:empty { display: none; }
+
+.ap-progress { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-weight: 600; margin: 14px 0; }
+.ap-progress meter { flex: 0 1 300px; height: 16px; }
+.ap-filters { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 12px; }
+.ap-filters > div { flex: 1 1 180px; min-width: 0; }
+.ap-filters label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+.ap-filters input, .ap-filters select { width: 100%; min-height: 42px; font-size: 15px; }
+.ap-list { list-style: none; margin: 0; padding: 0; }
+.ap-list li { display: flex; justify-content: space-between; align-items: center; gap: 8px 18px; padding: 11px 0; border-bottom: 1px solid var(--rule); }
+.ap-list li > div:last-child { text-align: right; flex: none; }
+.ap-list .title { font-weight: 500; font-size: 16px; }
+.ap-list .sub { display: block; font-size: 13.5px; color: var(--ink-2); }
+@media (max-width: 560px) { .ap-list li { flex-direction: column; align-items: flex-start; } .ap-list li > div:last-child { text-align: left; } .ap-list li > div:last-child .sub { display: inline; margin-left: 8px; } }

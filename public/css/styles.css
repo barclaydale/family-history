@@ -100,7 +100,7 @@ p { margin: 0 0 1em; }
 .site-nav a[aria-current="page"] { background: var(--accent-soft); color: var(--accent); }
 @media (min-width: 1100px) and (max-width: 1340px) {
   .site-nav { gap: 0; }
-  .site-nav a { padding-left: 9px; padding-right: 9px; }
+  .site-nav a { padding-left: 8px; padding-right: 8px; font-size: 13.5px; }
 }
 
 .site-footer {

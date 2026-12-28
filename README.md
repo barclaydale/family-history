@@ -22,7 +22,6 @@ family-uploaded photos, that's when to add Postgres back (see *Where a database 
 | `confidence.html` | How confidence works, and every point where sources disagree. |
 | `name-photos.html` | Says who is in the archive's photos, and names and tags them, one at a time. Works on the archive folder on the user's own computer (Chrome or Edge); nothing is uploaded. |
 | `approvals.html` | Every person, story and place page and whether someone has verified it, the log of notes on what is wrong, and one export for both. |
-| `archive-plan.html` | How the archive is organized and what is left to do. |
 | `restructure.html` | Open questions for the family, with an export of the answers. |
 
 Hovering or focusing any person's name shows a short biography (`js/names.js`, text in `data/names.js`).

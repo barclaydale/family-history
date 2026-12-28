@@ -1,4 +1,4 @@
-/* Archive plan and Review changes pages. */
+/* Review changes page. */
 .plan section { padding: 26px 0 10px; border-top: 1px solid var(--rule); }
 .plan section > p, .plan dl { max-width: 76ch; }
 .plan code { font-size: .88em; background: var(--paper-3); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }

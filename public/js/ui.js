@@ -11,7 +11,6 @@
     { href: "tags.html", label: "Tags", page: "tags" },
     { href: "name-photos.html", label: "Name photos", page: "name-photos" },
     { href: "approvals.html", label: "Approvals", page: "approvals" },
-    { href: "archive-plan.html", label: "Archive plan", page: "plan" },
     { href: "restructure.html", label: "Review changes", page: "review" },
   ];
 

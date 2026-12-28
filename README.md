@@ -64,22 +64,20 @@ people. Home movies stay in the archive too. **Check this before every commit: t
 
 ## The family database
 
-Anyone can read the site. Only people on the approved list can see or save notes, approvals, answers and photo details, after signing in with Google.
+Anyone can read the site. Seeing or saving notes, approvals, answers and photo details takes the family code, entered once on each device. It is one shared code, not accounts, like `new-zealand-trip` and `ironman-tracker`.
 
 | File | What it does |
 |---|---|
 | `public/js/store.js` | The only code that talks to the database. Pages read with `FH.store.all(kind)` and save with `FH.store.sync(kind, map)`. It checks for changes every 4 seconds while someone is using the page. |
-| `api/data.mjs` | Reads and saves. Every request checks who is signed in. |
-| `api/session.mjs` | Checks the Google sign-in and starts or ends the session cookie. |
+| `api/data.mjs` | Reads and saves. Every request checks that the device is signed in. |
+| `api/session.mjs` | Checks the family code, limits wrong guesses, and starts or ends the session cookie. |
 | `db/schema.sql` | `entries` holds the current version of each thing; `history` keeps every version ever saved, so an overwritten answer can be found. |
 
 **Settings** (Vercel → family-history → Settings → Environment Variables; redeploy after a change):
 
 - `DATABASE_URL`: set by Vercel when the database `family-history-db` was connected (Storage tab, Neon, Free plan).
 - `SESSION_SECRET`: a long random string. Changing it signs everyone out.
-- `GOOGLE_CLIENT_ID`: from Google Cloud → APIs & Services → Credentials → OAuth client ID, type *Web application*, with
-  `https://family-history-sigma.vercel.app` under *Authorized JavaScript origins*. No client secret is needed. The consent screen must be published.
-- `ALLOWED_EMAILS`: who may sign in, separated by commas. Taking an address off signs that person out.
+- `FAMILY_CODE`: the shared code. Capitals, spaces and dashes don't matter. Changing it signs every device out.
 
 The Vercel project must keep the framework preset "Other". The passphrase gate in `src/` belongs to the Next.js preset and is not running.
 
@@ -102,7 +100,7 @@ npx vercel env pull .env.local
 node --env-file=.env.local scripts/dev.mjs     # http://localhost:3000
 ```
 
-This uses the real database. To sign in, `http://localhost:3000` must also be an authorized origin of the Google client.
+This uses the real database. Add `FAMILY_CODE` and `SESSION_SECRET` (32 or more characters) to `.env.local` first; they can be any values for local use.
 
 ## Adding to the record
 

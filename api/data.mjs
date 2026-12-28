@@ -1,5 +1,5 @@
 // What the family saves. GET ?since=<rev>: everything changed after that point. POST { items, import }: save.
-import { sameSite, send, sql, who } from "./_lib.mjs";
+import { sameSite, send, signedIn, sql } from "./_lib.mjs";
 
 const KINDS = ["note", "approval", "answer", "photo"], ID = /^[\w:.-]{1,100}$/, MAX_ITEMS = 200, MAX_BODY = 40000;
 
@@ -17,12 +17,11 @@ export function check(items) {
 
 export default async function handler(req, res) {
   try {
-    const me = await who(req);
-    if (!me) return send(res, 401, { error: "signed_out", clientId: process.env.GOOGLE_CLIENT_ID || null });
+    if (!(await signedIn(req))) return send(res, 401, { error: "signed_out" });
     if (req.method === "GET") {
       const since = Number(req.query?.since) || 0;
       const rows = await sql`select kind, id, body, rev::int from entries where rev > ${since} order by rev`;
-      return send(res, 200, { me, rows });
+      return send(res, 200, { rows });
     }
     if (req.method !== "POST") return send(res, 405, { error: "method" });
     if (!sameSite(req)) return send(res, 403, { error: "wrong_site" });
@@ -32,11 +31,11 @@ export default async function handler(req, res) {
     // One save at a time, so numbers become visible in order and no device can skip a change.
     await sql.transaction([
       sql`select pg_advisory_xact_lock(1842)`,
-      sql`insert into history (kind, id, body, by_email) select kind, id, body, ${me} from ${list}`,
+      sql`insert into history (kind, id, body) select kind, id, body from ${list}`,
       req.body.import === true // answers left in one browser from before the database never replace what is already here
-        ? sql`insert into entries (kind, id, body, by_email) select kind, id, body, ${me} from ${list} on conflict do nothing`
-        : sql`insert into entries (kind, id, body, by_email) select kind, id, body, ${me} from ${list}
-              on conflict (kind, id) do update set body = excluded.body, by_email = excluded.by_email, at = now(), rev = nextval('entries_rev')`,
+        ? sql`insert into entries (kind, id, body) select kind, id, body from ${list} on conflict do nothing`
+        : sql`insert into entries (kind, id, body) select kind, id, body from ${list}
+              on conflict (kind, id) do update set body = excluded.body, at = now(), rev = nextval('entries_rev')`,
     ]);
     return send(res, 200, { ok: true });
   } catch (e) {

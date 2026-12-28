@@ -291,4 +291,9 @@ input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible
 .settled { background: var(--paper-3); padding: 8px 10px; border-radius: 6px; }
 .account { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; min-height: 40px; }
 .account p { margin: 0; }
+.account form { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.account label { font-size: 14px; font-weight: 500; flex-basis: 100%; }
+.account input { width: 210px; min-height: 42px; }
+.account [data-problem] { flex-basis: 100%; }
+.account [data-problem]:empty { display: none; }
 .locked { opacity: .6; }

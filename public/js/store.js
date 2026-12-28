@@ -2,9 +2,9 @@
    Signed-in pages ask for changes every few seconds, so every device shows the same thing.
    S.all(kind) reads, S.sync(kind, map) saves the differences, and "fh-store" fires when something arrives. */
 (function () {
-  var FH = window.FH, S = (FH.store = { status: "loading", me: null, saving: "" });
+  var FH = window.FH, S = (FH.store = { status: "loading", saving: "" });
   var KINDS = ["note", "approval", "answer", "photo"], ID = /^[\w:.-]{1,100}$/;
-  var rows = {}, waiting = {}, flying = null, rev = 0, clientId = null, sendTimer, pollTimer, polling = false, active = Date.now(), tries = 0, turn = 0;
+  var rows = {}, waiting = {}, flying = null, rev = 0, sendTimer, pollTimer, polling = false, active = Date.now(), tries = 0, turn = 0;
   var EVERY = 4000, REST = 10 * 60 * 1000; // a page nobody is using stops asking, so the free database can sleep
   function clear() { KINDS.forEach(function (k) { rows[k] = {}; }); rev = 0; }
   clear();
@@ -52,9 +52,9 @@
       if (S.canEdit()) sendTimer = setTimeout(push, Math.min(30000, 2000 * tries));
     });
   }
-  function signedOut(id) {
+  function signedOut() {
     var was = S.status;
-    S.status = "out"; S.me = null; if (id) clientId = id;
+    S.status = "out";
     clear();
     if (was !== "out") tell();
   }
@@ -66,11 +66,11 @@
     var asked = turn;
     fetch("/api/data?since=" + rev, { cache: "no-store" }).then(function (r) {
       return r.json().then(function (d) {
-        if (r.status === 401) return signedOut(d.clientId);
+        if (r.status === 401) return signedOut();
         if (!r.ok) throw new Error(r.status);
         var news = S.status !== "in", first = news;
         if (flying || asked !== turn) d.rows = null; // a save crossed this answer, so ask again
-        S.status = "in"; S.me = d.me;
+        S.status = "in";
         (d.rows || []).forEach(function (x) {
           rev = Math.max(rev, x.rev);
           if (x.kind + " " + x.id in waiting || !rows[x.kind]) return; // what is being typed here wins
@@ -120,52 +120,45 @@
     Promise.resolve(next()).catch(function () { /* still in this browser; the next visit tries again */ });
   }
 
-  /* ---------- signing in ---------- */
-  function google(box) {
-    var go = function () {
-      window.google.accounts.id.initialize({ client_id: clientId, callback: signIn });
-      window.google.accounts.id.renderButton(box, { theme: "outline", size: "large", text: "signin_with" });
-    };
-    if (window.google && window.google.accounts) return go();
-    var s = document.createElement("script");
-    s.src = "https://accounts.google.com/gsi/client"; s.onload = go;
-    s.onerror = function () { box.textContent = "Google sign-in did not load. Please reload the page."; };
-    document.head.appendChild(s);
-  }
-  function signIn(answer) {
-    fetch("/api/session", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ credential: answer.credential }) }).then(function (r) {
-      return r.json().then(function (d) {
-        if (r.ok) { S.status = "loading"; active = Date.now(); return poll(); }
-        problem(d.error === "not_on_list" ? d.email + " is not on the family list yet." : "That sign-in did not work. Please try again.");
-      });
-    }).catch(function () { problem("That sign-in did not work. Please try again."); });
-  }
-  function problem(text) { document.querySelectorAll("[data-problem]").forEach(function (p) { p.textContent = text; }); }
+  /* ---------- signing in: one family code, entered once on each device ---------- */
+  function problem(form, text) { form.querySelector("[data-problem]").textContent = text; }
+  document.addEventListener("submit", function (e) {
+    var form = e.target.closest("[data-code-form]");
+    if (!form) return;
+    e.preventDefault();
+    var b = form.querySelector("button"), code = form.querySelector("input").value.trim();
+    if (!code) return problem(form, "Please type the family code.");
+    b.disabled = true; problem(form, "");
+    fetch("/api/session", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: code }) }).then(function (r) {
+      if (r.ok) { S.status = "loading"; active = Date.now(); return poll(); }
+      problem(form, r.status === 401 ? "That is not the family code. Please check it and try again." : r.status === 429 ? "Too many tries. Please wait 15 minutes and try again."
+        : "Signing in is not working right now. Please try again later.");
+    }).catch(function () { problem(form, "The site can’t be reached. Check your internet connection and try again."); }).then(function () { b.disabled = false; });
+  });
 
-  /* <div data-account="add notes"> becomes a sign-in prompt, or who is signed in. data-now shows Google's button at once. */
+  /* <div data-account="add notes"> becomes a sign-in prompt, or says that changes are shared. data-now shows the code box at once. */
+  var forms = 0;
   function drawAccounts() {
     document.querySelectorAll("[data-account]").forEach(function (el) {
-      var state = S.status + (S.me || "") + (clientId ? 1 : 0);
-      if (el.dataset.state === state) return;
-      el.dataset.state = state;
+      if (el.dataset.state === S.status) return;
+      el.dataset.state = S.status;
       el.classList.add("account");
       if (S.status === "loading") el.innerHTML = '<span class="muted small">Loading the family’s notes…</span>';
-      else if (S.status === "in") el.innerHTML = '<span class="small">Signed in as ' + FH.esc(S.me) + '. Changes save for everyone.</span> <span class="small muted" data-saving role="status">' + S.saving + '</span> <button type="button" class="linkish" data-sign-out>Sign out</button>';
-      else if (S.status === "down" || !clientId) el.innerHTML = '<span class="small">Saved notes can’t be reached right now. You can still read the site.</span>';
-      else {
-        el.innerHTML = '<button type="button" class="btn" data-sign-in>Sign in to ' + FH.esc(el.dataset.account) + '</button><p class="small" data-problem role="alert"></p>';
-        if ("now" in el.dataset) show(el);
-      }
+      else if (S.status === "in") el.innerHTML = '<span class="small">Signed in. Changes save for everyone.</span> <span class="small muted" data-saving role="status">' + S.saving + '</span> <button type="button" class="linkish" data-sign-out>Sign out</button>';
+      else if (S.status === "down") el.innerHTML = '<span class="small">Saved notes can’t be reached right now. You can still read the site.</span>';
+      else if ("now" in el.dataset) show(el);
+      else el.innerHTML = '<button type="button" class="btn" data-sign-in>Sign in to ' + FH.esc(el.dataset.account) + "</button>";
     });
   }
   function show(el) {
-    var b = el.querySelector("[data-sign-in]"), box = document.createElement("div");
-    b.insertAdjacentHTML("beforebegin", '<span class="small">' + FH.esc(b.textContent) + ":</span>");
-    b.replaceWith(box); google(box);
+    var id = "family-code-" + ++forms;
+    el.innerHTML = '<form data-code-form><label for="' + id + '">Family code, to ' + FH.esc(el.dataset.account) + '</label><input type="password" id="' + id +
+      '" autocomplete="current-password" autocapitalize="none" spellcheck="false"><button type="submit" class="btn primary">Sign in</button><p class="small" data-problem role="alert"></p></form>';
   }
   S.draw = drawAccounts;
   document.addEventListener("click", function (e) {
-    if (e.target.closest("[data-sign-in]")) show(e.target.closest("[data-account]"));
+    var a = e.target.closest("[data-sign-in]") && e.target.closest("[data-account]");
+    if (a) { show(a); a.querySelector("input").focus(); }
     if (e.target.closest("[data-sign-out]")) fetch("/api/session", { method: "DELETE" }).then(function () { location.reload(); });
   });
   document.addEventListener("DOMContentLoaded", drawAccounts);

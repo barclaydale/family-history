@@ -53,6 +53,9 @@
     }).join("");
   };
 
+  /* The page that shows one source. */
+  FH.docHref = function (item) { return "document.html?id=" + encodeURIComponent(item); };
+
   FH.flat = function (paras) { return [].concat.apply([], paras || []); };
   FH.tally = function (claims) {
     var t = { high: 0, moderate: 0, low: 0, none: 0, all: claims.length };
@@ -124,10 +127,11 @@
       "<ul>" + src.map(function (s) {
         var it = EV.items[s[0]];
         return "<li><b>" + FH.esc(s[2]) + "</b><span>" + (KIND[s[4]] || "Source") + (s[1] === "proof" ? ", proof on its own" : "") +
-          (it ? ' · <code>' + FH.esc(it) + "</code>" : s[0] === "deck" ? " · <i>Mueller History</i> slides (v.1)" : "") + "</span></li>";
+          (it ? ' · <code>' + FH.esc(it) + "</code>" : s[0] === "deck" ? " · <i>Mueller History</i> slides (v.1)" : "") + "</span>" +
+          '<a class="conf-doc" href="' + FH.docHref(s[0]) + '" target="_blank" rel="noopener">' + (s[0] === "deck" ? "View the slides" : "View document") + "</a></li>";
       }).join("") + "</ul>" +
       (src.length > FH.origins(src) ? '<p class="muted small">Copies and retellings from the same origin count once.</p>' : "") +
-      '<a class="small" href="confidence.html">How confidence works</a>';
+      '<a class="small" href="confidence.html">How confidence works</a> · <a class="small" href="document.html">All documents</a>';
     document.body.appendChild(pop);
     var r = btn.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
     pop.style.left = Math.max(10, Math.min(r.left - 20, document.documentElement.clientWidth - w - 10)) + window.scrollX + "px";

@@ -20,6 +20,7 @@ family-uploaded photos, that's when to add Postgres back (see *Where a database 
 | `people.html` | Everyone in one sortable, filterable table. |
 | `tags.html` | One subject and everything it connects. Not in the menu; the tags on each page link to it. |
 | `confidence.html` | How confidence works, and every point where sources disagree. |
+| `document.html` / `document.html?id=2351` | Every document behind the confidence levels, and one document to read, with where the site uses it. The "View document" links open these. |
 | `photos.html` | Archive photos that are missing a person, place, date or description, one large photo at a time with a form under it. Answers export as `photo-updates.json`. |
 | `approvals.html` | Every person, story and place page and whether someone has verified it, the log of notes on what is wrong, and one export for both. |
 | `restructure.html` | Open questions for the family, with an export of the answers. |
@@ -42,6 +43,7 @@ drive of about 5,700 files that is **not** in this repo. The site never reads ei
 | `tags.js` | Archive subjects for each person, story and place |
 | `questions.js` | Open questions for the family |
 | `photo-list.js` | The photos on `photos.html`: catalog details, and each file's name and folder before and now. Pictures are in `public/photos/list/`, by file number. |
+| `documents.js` | The document behind each source, by archive file number: title, kind, pictures and text. Files are in `public/documents/`. |
 | `reviews.js` | Pages the family has verified and notes that have been dealt with, from the `family-review.json` they export |
 
 ### Confidence
@@ -60,7 +62,7 @@ disagree, the statement carries a note.
 ### What stays off the site
 
 Interview recordings, identity and service numbers, and contact details or health information about living
-people. **Check this before every commit: the passphrase protects the website, not this repository.**
+people. Home movies stay in the archive too. **Check this before every commit: the passphrase protects the website, not this repository.**
 
 ## Deploy on Vercel (one-time setup)
 
@@ -110,6 +112,10 @@ The data files are plain JS and can be edited by hand, with no build step.
 - **A person**: add to `people.js`, keeping `parentIds` and `childIds` in step, and give them a line in `names.js`.
 - **A sentence in a biography or story**: add `{"t": "...", "src": [...]}` to the right entry in `evidence.js`.
 - **A place and who was there**: add to `window.FH.places`, then to `window.FH.presence`, with sources.
+- **A document**: every source needs an entry in `documents.js`, or its link has nothing to open. Look at every page first,
+  then put pictures (`<number>-<page>.jpg`, metadata removed) or text (`<number>.txt`) in `public/documents/`. Paint over private
+  details in the picture itself and set `cut`. If too much is private, leave the file out and set `only`, which shows just the
+  facts the site uses. Interviews, home movies and lists of living relatives are always `only`.
 - **A photo**: put it in `public/photos/` with its metadata removed, and add it to `photos.js`.
 
 Group presence records ("the family summered here, 1902–1925") don't need per-person date-fiddling:

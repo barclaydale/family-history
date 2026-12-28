@@ -24,7 +24,7 @@ window.FH.photos = [
   "id": "1983-reunion-four-brothers",
   "src": "photos/1983-reunion-four-brothers.jpg",
   "year": 1983,
-  "caption": "The 1983 reunion: Bob Sr., Art, Ed, and George — the four Mueller brothers still living.",
+  "caption": "The 1983 reunion with Bob Sr., Art, Ed, and George (the four Mueller brothers still living).",
   "peopleIds": [
    "robert-edward-mueller-sr",
    "arthur-andrew-mueller",
@@ -52,7 +52,7 @@ window.FH.photos = [
   "id": "shirley-bim-1931",
   "src": "photos/shirley-bim-1931.jpg",
   "year": 1931,
-  "caption": "Shirley and her baby brother Edward Albert Jr. — \"Bim\" — in 1931.",
+  "caption": "Shirley and her baby brother Edward Albert Jr. (\"Bim\") in 1931.",
   "peopleIds": [
    "shirley-louise-mueller",
    "edward-albert-mueller-jr"
@@ -93,7 +93,7 @@ window.FH.photos = [
   "id": "julius-mueller-fire-watchman-clipping",
   "src": "photos/julius-mueller-fire-watchman-clipping.jpg",
   "year": 1876,
-  "caption": "A newspaper retrospective on Milwaukee's Engine Co. 2, naming Watchman Julius Mueller among the crew — the constable and fire watchman's work after the war.",
+  "caption": "A newspaper article about the history of Milwaukee's Engine Co. 2, which lists Watchman Julius Mueller with the crew. He was a constable and fire watchman after the war.",
   "peopleIds": [
    "julius-mueller-sr"
   ],
@@ -113,7 +113,7 @@ window.FH.photos = [
   "id": "comet-club-house-2026",
   "src": "photos/comet-club-house-2026.jpg",
   "year": 2026,
-  "caption": "The same house in 2026 — built in the early 1900s and nearly unchanged.",
+  "caption": "The same house in 2026. It was built in the early 1900s and is nearly unchanged.",
   "peopleIds": [],
   "placeId": "comet-club-pewaukee",
   "storyId": "comet-club"
@@ -173,7 +173,7 @@ window.FH.photos = [
   "id": "charles-watercolor-boat",
   "src": "photos/charles-watercolor-boat.jpg",
   "year": 1950,
-  "caption": "A watercolor by Charles, who preferred the medium.",
+  "caption": "A watercolor by Charles, who preferred watercolor.",
   "peopleIds": [
    "charles-benjamin-mueller"
   ],
@@ -184,7 +184,7 @@ window.FH.photos = [
   "id": "bob-sr-painting-mountains",
   "src": "photos/bob-sr-painting-mountains.jpg",
   "year": 1975,
-  "caption": "A painting by Bob Sr., who took it up after retirement.",
+  "caption": "A painting by Bob Sr., who painted after he retired.",
   "peopleIds": [
    "robert-edward-mueller-sr"
   ],
@@ -195,7 +195,7 @@ window.FH.photos = [
   "id": "ed-rose-photograph",
   "src": "photos/ed-rose-photograph.jpg",
   "year": 1970,
-  "caption": "One of Ed's photographs — he worked in photography, oils, and more.",
+  "caption": "One of Ed's photos. He worked in photography, oils, and other media.",
   "peopleIds": [
    "edward-albert-mueller-sr"
   ],
@@ -300,7 +300,7 @@ window.FH.photos = [
   "id": "archive-2150",
   "src": "photos/archive-2150.jpg",
   "year": 1860,
-  "caption": "The 1860 bond from JF William to his parents, the paper behind the later lawsuits.",
+  "caption": "The 1860 bond from JF William to his parents, which led to the later lawsuits.",
   "peopleIds": [
    "jf-william-mueller",
    "charles-gottfried-mueller",
@@ -821,7 +821,7 @@ window.FH.photos = [
   "id": "archive-446",
   "src": "photos/archive-446.jpg",
   "year": 1915,
-  "caption": "Stretched out on the pier at Pewaukee Lake; the album labels Anna Mueller at left.",
+  "caption": "Stretched out on the pier at Pewaukee Lake. The album labels Anna Mueller at left.",
   "peopleIds": [
    "anna-dietrich"
   ],
@@ -948,7 +948,7 @@ window.FH.photos = [
   "id": "archive-2732",
   "src": "photos/archive-2732.jpg",
   "year": 1934,
-  "caption": "Labeled as Helen on the step of a Michigan cabin; the sign by the door begins \"Lt. E. A. Mu…\"",
+  "caption": "Labeled as Helen on the step of a Michigan cabin. The sign by the door begins \"Lt. E. A. Mu…\"",
   "peopleIds": [
    "helen-leinss"
   ],
@@ -1096,7 +1096,7 @@ window.FH.photos = [
   "id": "archive-3797",
   "src": "photos/archive-3797.jpg",
   "year": 1925,
-  "caption": "Ice fishing beside a wooden shanty, 1920s; labeled as Bob and Holly with a friend.",
+  "caption": "Ice fishing beside a wooden shanty, 1920s. Labeled as Bob and Holly with a friend.",
   "peopleIds": [
    "robert-edward-mueller-sr",
    "helen-sullivan"

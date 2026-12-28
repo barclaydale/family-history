@@ -72,7 +72,7 @@
     if (f) { f.className = "site-footer"; f.innerHTML = footer(); }
   });
 
-  /* Shared person search — used by the tree page and the People page. */
+  /* Shared person search, used by the tree page and the People page. */
   FH.matchPeople = function (query) {
     if (!query.trim()) return [];
     return FH.people.filter(function (p) { return FH.nameMatches(p, query); }).sort(FH.byBirth);

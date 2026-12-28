@@ -24,7 +24,7 @@
     });
   };
 
-  /* "1864–1944", "b. 1937", "1963" — whatever the record actually supports. */
+  /* "1864–1944", "b. 1937", "1963", whatever the record actually supports. */
   FH.lifespan = function (p) {
     var b = p.birthLabel, d = p.deathLabel;
     if (b && d && d !== "living") return b + " – " + d;
@@ -115,8 +115,8 @@
 
   /* ---------- places, stories, photos for a person ---------- */
 
-  /* Many presence records cover a whole group over a whole span — "the family summered at
-     Pewaukee 1902–1925" — which is true of the group but not of a child born in 1921. Clamp
+  /* Many presence records cover a whole group over a whole span, "the family summered at
+     Pewaukee 1902–1925", which is true of the group but not of a child born in 1921. Clamp
      each record to the person's own lifespan so nobody is ever placed somewhere before they
      were born or after they died. Burials are the exception, and unknown dates don't clamp. */
   FH.clampToLife = function (pr, person) {
@@ -150,7 +150,7 @@
 
   /* Everything else pictured from their life: images attached to the stories they appear in,
      and images of the places the record puts them. Excludes the ones that already name them,
-     so the two galleries never repeat a photo. These are "from their world", not "of them" —
+     so the two galleries never repeat a photo. These are "from their world", not "of them" , 
      the person pages label them that way rather than implying they're in the frame. */
   FH.relatedPhotos = function (p) {
     var already = {};

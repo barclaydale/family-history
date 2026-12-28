@@ -116,6 +116,8 @@ This uses the real database. Add `FAMILY_CODE` and `SESSION_SECRET` (32 or more 
 The data files are plain JS and can be edited by hand, with no build step.
 
 - **A person**: add to `people.js`, keeping `parentIds` and `childIds` in step, and give them a line in `names.js`.
+- **Voice**: write like the family log and slides. Plain past tense, short factual sentences, ages and asides in parentheses, "according to Suzie" or
+  "Eileen said" for memories, "it is likely" when unsure. No em dashes anywhere, no semicolons, no dramatic openings. Quotes stay word for word.
 - **A sentence in a biography or story**: add `{"t": "...", "src": [...]}` to the right entry in `evidence.js`.
 - **A place and who was there**: add to `window.FH.places`, then to `window.FH.presence`, with sources.
 - **A document**: every source needs an entry in `documents.js`, or its link has nothing to open. Look at every page first,
@@ -129,7 +131,7 @@ The data files are plain JS and can be edited by hand, with no build step.
 
 Group presence records ("the family summered here, 1902–1925") don't need per-person date-fiddling:
 `FH.clampToLife` in `public/js/core.js` trims every record to each person's own lifespan, so a child
-born in 1921 never appears on the map in 1902, and nobody shows up after they died — except burials,
+born in 1921 never appears on the map in 1902, and nobody shows up after they died, except burials,
 which are allowed to.
 
 ### Applying `family-answers.json`

@@ -127,16 +127,16 @@
               namesSection(p) +
               '<div class="prose">' +
                 (ev.bio && ev.bio.length ? FH.claimProse(ev.bio) : p.bio ? p.bio.split("\n").map(function (par) { return "<p>" + FH.esc(par) + "</p>"; }).join("")
-                       : '<p class="empty">No biography written yet — what the record holds for this person is the ' +
-                         "family tree entry, plus any stories and places listed here.</p>") +
+                       : '<p class="empty">No biography has been written yet. What we have for this person is the ' +
+                         "family tree entry, and any stories and places listed here.</p>") +
               "</div>" +
             "</div>" +
             '<div class="section"><h2>Stories</h2>' + storiesSection(p) + "</div>" +
             (photos.length ? '<div class="section"><h2>Photographs</h2>' + FH.gallery(photos) + "</div>" : "") +
             (related.length
               ? '<div class="section"><h2>From their stories and places</h2>' +
-                '<p class="muted small" style="margin-top:-4px;margin-bottom:14px">Images tied to this ' +
-                "person's stories and the places they lived — they aren't necessarily pictured.</p>" +
+                '<p class="muted small" style="margin-top:-4px;margin-bottom:14px">These photos are from this ' +
+                "person's stories and the places they lived. The person may not be in them.</p>" +
                 FH.gallery(related, { context: true }) + "</div>"
               : "") +
           "</div>" +

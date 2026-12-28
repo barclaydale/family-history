@@ -24,7 +24,7 @@ window.FH.people = [
    "robert-edward-mueller-captain",
    "rudolph-o-mueller"
   ],
-  "bio": "Born in the town of Wangten, Silesia (present-day Wągrodno, Poland). Arrived in New York with his wife Elisabeth and seven younger people on July 26, 1842, and traveled to Milwaukee by way of the Great Lakes, a trip of about ten days. On August 25, 1842 he purchased 80 acres of land in Milwaukee County (the southwest quarter of Section 6, Township 7N, Range 22E) and farmed it, growing wheat, until his death in 1863. Milwaukee's population was about 1,700 people when the family arrived, and Wisconsin was still six years from statehood. He sold off parcels of the original 80 acres through the 1850s, and died intestate, which led to two lawsuits among his descendants decades later over the remaining land.",
+  "bio": "Born in the town of Wangten, Silesia (present-day Wągrodno, Poland). Arrived in New York with his wife Elisabeth and seven younger people on July 26, 1842, then traveled to Milwaukee by way of the Great Lakes (a trip of about ten days). The ship was the Stephani. The passenger list says he was a farmer, age 52.\nOn August 19, 1842, a Charles Mueller bought 280 acres of government land in Section 36, Township 9 North, Range 21 East, at $1.25 an acre. The family has confirmed this was Carl. On August 25, 1842 he purchased 80 acres of land in Milwaukee County (the east half of the southwest quarter of Section 6, Township 7N, Range 22E). He farmed the land and grew wheat until he died in 1863. He paid Samuel and Clarissa Brown $500 for the land. The population of Milwaukee was about 1,700 when the family arrived (the 1840 census counted 1,712). Wisconsin did not become a state for another six years. He was naturalized on November 8, 1847, according to the family's notes on the paper.\nHe sold off parcels of the original 80 acres throughout the 1850s. He died intestate (without a will), which led to two lawsuits among his descendants decades later over the land that was left. One of the sales was on April 22, 1852, when he sold ten acres by the Fond du Lac plank road to Ernst Christian Freihube for $450. He is buried in Union Cemetery in Milwaukee, in a lot that was first owned by his son August.",
   "note": null,
   "relation": "blood",
   "photoIds": [
@@ -73,7 +73,7 @@ window.FH.people = [
    "robert-edward-mueller-captain",
    "rudolph-o-mueller"
   ],
-  "bio": "Wife of Charles Gottfried Mueller. Emigrated with him and seven younger people from Silesia to Milwaukee in 1842. Outlived her husband by more than twenty years; her death in 1888 (also intestate) set off the first of two lawsuits over the family's farmland.",
+  "bio": "Wife of Charles Gottfried Mueller. Emigrated with him and seven younger people from Silesia to Milwaukee in 1842. She signed deeds with an X, and the 1860 census lists her as unable to read or write.\nShe lived more than twenty years longer than her husband. She died in 1885 (also intestate), and this led to the first of two lawsuits over the family's farmland. In 1870, at age 71, she was living in Milwaukee with her daughter Louise Hannig's family. According to the court, a tenant worked the last of the farm for her, and she received the rents until she died. She is buried next to Carl in Union Cemetery.",
   "note": null,
   "relation": "blood",
   "photoIds": [
@@ -113,7 +113,7 @@ window.FH.people = [
    "christiana-henriette-boothe"
   ],
   "childIds": [],
-  "bio": "Eldest of the children known to have arrived separately: family history holds that JG Carl arrived in 1850, after the rest of the family, together with his fiancée Henriette Boothe.",
+  "bio": "He was the eldest child and came separately from the rest of the family. According to the family log, JG Carl arrived on September 9, 1847 and married Henriette Boothe on October 9. In 1850 he was farming on his father's land. He and Henriette had a two-year-old son, Charles. By 1860 he was a contractor in Milwaukee's Ninth Ward and had six children at home. He also bought city lots, including part of a Seventh Ward lot for $1,600 in 1857.\nHe enlisted in Milwaukee on December 14, 1861 (age 42) and served as a Sergeant in Company L of the 1st Wisconsin Cavalry. He mustered out in Nashville, Tennessee on January 8, 1865, when his term ended. In 1870 he was a wheat buyer. According to the court papers for his estate, he owned and lived on a homestead in the Tenth Ward when he died.",
   "note": null,
   "relation": "blood",
   "photoIds": [
@@ -173,7 +173,7 @@ window.FH.people = [
    "fredericka-stroebe"
   ],
   "childIds": [],
-  "bio": "A contractor by trade, like several of his brothers. Died young, at 43. His sons Hermann and Robert J. Mueller went on to run Miller Brothers Photography in the city of Milwaukee from 1889 to 1922.",
+  "bio": "He was a contractor, like several of his brothers. He came from Wangten with his parents in 1842. The passenger list gives his age as 20. In December 1855 he bought a lot in Milwaukee's Second Ward for $250. In 1860, he and Fredericka had four children at home (Augusta, Emma, Frank and Laura). He died at age 43.\nHis sons Hermann and Robert J. Mueller later ran Miller Brothers Photography in the city of Milwaukee from 1889 to 1922. In May 1893, three of his sons (Frank A., Herman R. and Robert) formed the Miller Brothers Investment Company with $8,000 in capital. He owned the family burial lot in Union Cemetery, and his parents are buried there.",
   "note": null,
   "relation": "blood",
   "photoIds": [
@@ -234,7 +234,7 @@ window.FH.people = [
    "johanna-mathilda-hantschke"
   ],
   "childIds": [],
-  "bio": "A wheat buyer. Enlisted in the 9th Wisconsin Volunteer Infantry on October 26, 1861 at age 37, mustering in at Camp Sigel in Milwaukee, and was promoted to sergeant in 1862. Shot in the right arm at the Battle of Newtonia, Missouri in the fall of 1862, he was hospitalized and discharged with disability on January 11, 1863, and later received a pension. In 1880 he was admitted to the Soldiers Home, where he died a year later at age 57. His sister F. Helen Mueller visited the soldiers there and brought Anna Dietrich (not yet married into the family) along to visit.",
+  "bio": "It is likely that he was a grain dealer, a laborer and a carpenter at different times in his life. The 1860 census lists him as a grain dealer, the 1870 and 1880 censuses as a laborer, and his Soldiers Home entry as a carpenter.\nEnlisted in the 9th Wisconsin Volunteer Infantry in October 1861 at age 36. He mustered in at Camp Sigel in Milwaukee on October 26 and was made a Sergeant. He was shot in the right arm at the Battle of Newtonia, Missouri in the fall of 1862. He was hospitalized and discharged with disability on January 11, 1863, and later received a pension. He was discharged at Fort Scott, Kansas. The roll had listed him as absent sick.\nIn September 1880 he was admitted to the Soldiers Home. He died while on furlough on November 27, 1881, two days before his 57th birthday. He was buried in the Home's own cemetery. His sister-in-law F. Helen Mueller visited the soldiers there in later years. According to the family's slides, she also brought Anna Dietrich along before Anna married into the family.",
   "note": null,
   "relation": "blood",
   "photoIds": [
@@ -298,7 +298,7 @@ window.FH.people = [
    "august-hannig"
   ],
   "childIds": [],
-  "bio": "Known as Louise. After her mother Elisabeth's death in 1888, she filed suit in March 1890 (Hannig et al. v. Mueller et al.) against Charles Gottfried's estate over the 1860 bond that governed how the family's remaining farmland would be divided. The court found in December 1892 that she was a rightful beneficiary, but that she had no individual right to sell the land on her own.",
+  "bio": "Known as Louise. She came over with her parents in 1842. The passenger list gives her age as 14. In 1860, she and August Hannig were farming at Stockbridge, Wisconsin and had three small daughters. By 1870 they were back in Milwaukee, where August ran a saloon. Her mother Elisabeth (71) lived with them.\nHer mother Elisabeth died in 1885. In March 1890, Louise filed a lawsuit (Hannig v. Mueller) against the other heirs over the 1860 bond, which said how the rest of the family's farmland would be divided. On May 3, 1892, the Wisconsin Supreme Court ruled that she was a rightful beneficiary, but that she owned only a one-seventh share and could not sell the rest on her own.\nIn her will of August 21, 1901, she named two daughters, Bertha Borngeser and Paulina Ebert, to carry it out. The will also provided for Alma, a granddaughter she adopted after her daughter Ottilia died.",
   "note": null,
   "relation": "blood",
   "photoIds": [
@@ -334,7 +334,7 @@ window.FH.people = [
   ],
   "childIds": [],
   "bio": "",
-  "note": "The family tree chart prints this death year as 1979, which would make him 160 years old; almost certainly a typo for 1879, used here.",
+  "note": "The family tree chart lists his death year as 1979, which would make him 160 years old. This is likely a typo for 1879, which is used here.",
   "relation": "blood",
   "photoIds": [
    "archive-4"
@@ -374,7 +374,7 @@ window.FH.people = [
    "charles-henry-mueller",
    "mary-helen-catharine-mueller"
   ],
-  "bio": "Worked as a farmer before the Civil War, and listed his occupation as \"distiller\" when he enlisted on August 16, 1862 at age 26. Married Frances Helena \"Helen\" Alter on October 2, 1862, then deployed five days later with the 26th Wisconsin Volunteer Infantry Regiment (the \"Milwaukee Guards\"), alongside his brother Robert. Fought at Chancellorsville (May 1863), Gettysburg (July 1863), and in the Chattanooga and Knoxville campaigns that fall. After a recruiting stint in Milwaukee in early 1864 — during which his son EH was conceived — he marched with Sherman through the Atlanta campaign and fought at Peachtree Creek, the same battle that killed his brother Robert, on July 20, 1864. He continued through the Carolinas campaign, fell seriously ill with rheumatism after weeks in cold, wet conditions around Averysboro and Bentonville, and was treated by Dr. Heubschman before returning home with his regiment in May 1865, having been promoted to 1st Lieutenant. After the war he worked as a constable and fire watchman, was a founding and lifelong board member of the Comet Benevolent Society, and an influential member of the Robert Chivas GAR post. He filed for an invalid pension in 1880 and died in 1886, at age 50, of heart disease; in his later years he was in a wheelchair.",
+  "bio": "Worked as a farmer before the Civil War, and listed his job as a \"distiller\" when he enlisted on August 16, 1862 (age 26). Married Frances Helena \"Helen\" Alter on October 2, 1862. He deployed five days later with the 26th Wisconsin Volunteer Infantry Regiment (the \"Milwaukee Guards\"), along with his brother Robert. Fought in the battles of Chancellorsville (May 1863) and Gettysburg (July 1863), and in the Chattanooga campaign that fall. He did a recruiting term in Milwaukee from late 1863 to April 1864, and his son EH was conceived during this time. He then fought under General Sherman in the Atlanta campaign, including the battle of Peachtree Creek on July 20, 1864, when his brother Robert was killed. He continued in the Carolinas campaign. He became ill with rheumatism after spending weeks in cold, wet conditions around Averysboro and Bentonville, and was treated by Dr. Heubschman. He was promoted to 1st Lieutenant and mustered out with his regiment in June 1865. After the war he worked as a constable and fire watchman. He was a founding and lifelong board member of the Comet Benevolent Society, and an influential member of the Robert Chivas GAR post. He filed for an invalid pension in 1880 because of the rheumatism from his Army service. He was in a wheelchair in his later years. He died of heart disease in 1886 at age 50.\nThe state's descriptive roll says that at age 26 he was five feet eight inches tall, with a dark complexion and black hair. He enlisted as a Sergeant and became First Sergeant on July 1, 1863, the first day of Gettysburg. His commission as Lieutenant took effect in the field at Raleigh, North Carolina in April 1865. In his pension claim, he said his illness came from a cold he caught near Atlanta in September 1864, and from four days the next March when the whole regiment stood in water.\nThe city directories of 1869 and 1870 list him as constable of the Second Ward, living at 424 Poplar Street. By 1880 he was working as a watchman and living with Helena and their children. He joined the Robert Chivas Post on February 13, 1882. The post's book includes a sketch of his war service. He was buried at Forest Home Cemetery on August 2, 1886. That October, the ladies of the Chivas relief corps voted to pay for the flowers they had sent. His stone reads \"Gone but not forgotten.\" In 1965, Dorothy Dentinger wrote that the family believed Julius was owed land as back pay, but no record of it was found.",
   "note": null,
   "relation": "blood",
   "photoIds": [
@@ -430,7 +430,7 @@ window.FH.people = [
    "charles-henry-mueller",
    "mary-helen-catharine-mueller"
   ],
-  "bio": "Her name was Frances Helena, but she went by Helen. Studied midwifery in the 1870s to help support the family, and by her own 1909 licensing application had trained under a physician and personally delivered about 2,000 babies — including nearly all of her own grandchildren, and many nieces and nephews. Her grandchildren recalled that she also counseled Native American families about midwifery and gave them food. After her husband's death she founded and led the Julius Mueller Circle No. 20, Ladies of the Grand Army of the Republic, in Milwaukee, and she supported a room at the Waupaca Home in northern Wisconsin for veterans and their wives during illness.",
+  "bio": "Her name was Frances Helena, but she went by Helen. Studied midwifery in the 1870s to help support the family. On her 1909 license application, she said she had trained under a physician and had delivered about 2,000 babies herself. Her grandson Bob said that she prided herself on never having lost a baby. She delivered nearly all of her own grandchildren, and many of her nieces and nephews. Her grandchildren remembered that she also counseled Native American families about midwifery and gave them food. After her husband died, she founded and led the Julius Mueller Circle No. 20, Ladies of the Grand Army of the Republic, in Milwaukee. She also supported a room at the Waupaca Home in northern Wisconsin for veterans and their wives when they were ill.\nChurch records list her as a daughter of Joseph and Theresia Alter. She was first married to Georg Walter on January 11, 1859. They divorced, and she married Julius in Racine in October 1862. When Julius died in 1886, her youngest child was only 2 years old. She applied for a widow's pension that fall. The 1900 census lists her as a midwife and head of the house at 710 Walnut Street. Four grown children lived at home, and all seven of her children were living.\nAccording to her 1909 midwife application, she was five feet six, with light hair and blue eyes, and had practiced for 33 years. Her granddaughter Eileen said that doctors still came to the house to talk about their cases when Helena was an invalid. In June 1920, the ladies of her circle gave her a surprise birthday party. She died at her son Edward's home on Grand Avenue on May 21, 1921 and was buried next to Julius at Forest Home.",
   "note": null,
   "relation": "blood",
   "photoIds": [
@@ -535,7 +535,7 @@ window.FH.people = [
   "childIds": [
    "edward-robert-mueller"
   ],
-  "bio": "A farmer. Married Agnes Feuser on March 9, 1862; their son Edward Robert was born that May. Enlisted in July 1862 at age 21 and mustered into the 26th Wisconsin Volunteer Infantry, Company C — the same regiment and company as his brother Julius. Appointed 2nd Lieutenant in January 1863, wounded at the Battle of Chancellorsville that May, and returned to his company after hospitalization. Made Captain of Company C on December 1, 1863 — family tradition holds that a Captain was given his sword on promotion. Killed in action on July 20, 1864 at the Battle of Peachtree Creek near Atlanta, Georgia, fighting beside Captain John Seemann of Company I; the two were buried side by side at Marietta National Cemetery. His initials are engraved beneath an eagle's head on a surviving relic, the \"R\" upright and the umlauted \"M\" inverted. In 1907, forty-three years after the battle, a Union veteran who had recovered his pocketbook from the battlefield presented it to his widow at a GAR encampment in Oshkosh.",
+  "bio": "He was a farmer. Married Agnes Feuser on March 9, 1862. Their son Edward Robert was born that May. Enlisted in August 1862 at age 21 and mustered into the 26th Wisconsin Volunteer Infantry, Company C (the same regiment and company as his brother Julius). Appointed 2nd Lieutenant in January 1863 and wounded at the Battle of Chancellorsville that May. He returned to his company after he was hospitalized. Made Captain of Company C on December 1, 1863. According to the family, a Captain was given his sword when he was promoted. Killed in action on July 20, 1864 at the Battle of Peachtree Creek near Atlanta, Georgia, along with Captain John Seemann of Company I. They were buried side by side at Marietta National Cemetery. The family has a relic with his initials engraved beneath an eagle's head. The \"R\" is upright and the \"M\" (with an umlaut) is upside down. A Union veteran had picked up his pocketbook on the battlefield. In 1907, after 43 years, he presented it to Robert's widow at a GAR encampment in Oshkosh.\nHe had already served once before. When the war began in April 1861, he joined the 1st Wisconsin Infantry for three months, and came home a Corporal that August. According to the roll, he was five feet eleven, with a fair complexion, blue eyes and light hair. He commanded Company C from March 15, 1863, when he was still a Lieutenant. Two months before he died, he wrote a certificate in camp near Cassville, Georgia for Private Herman Herman. Herman had been wounded three times under his command at Chancellorsville and died in the hospital. According to a family letter from the 1960s, Julius talked about his brother so much that he named a son Robert after him.",
   "note": null,
   "relation": "blood",
   "photoIds": [
@@ -620,7 +620,7 @@ window.FH.people = [
    "magdalena-jacobus"
   ],
   "childIds": [],
-  "bio": "A construction worker. Died at 26; cause unknown.",
+  "bio": "He was the youngest child and the only one born in America. The 1850 and 1860 censuses both list his birthplace as Wisconsin. At age 15 he was working on the farm with his brothers Julius and Robert. He was a construction worker. He married Helena Jacobus, the daughter of Philipp and Eva Jacobus, in a Lutheran ceremony on November 2, 1866. He died at age 26. The cause is unknown.",
   "note": null,
   "relation": "blood",
   "photoIds": [
@@ -681,7 +681,7 @@ window.FH.people = [
    "george-alfred-mueller",
    "eileen-anne-mueller"
   ],
-  "bio": "Known as EH. Born at 561 3rd Street in Milwaukee. First married Minnie Weber on April 24, 1890; she died of tuberculosis on March 2, 1892, and their son Eddie Robert died of measles and croup in February 1894, at three. On September 1, 1901, EH married Anna Dietrich, nearly nineteen years his junior, before a justice of the peace in St. Joseph, Berrien County, Michigan, with no family present; the family history notes this looks like an elopement. He worked as a plumber (1885–1912, and again 1924–25 in sales), Milwaukee County Recorder of Deeds (1913–18 and 1921–22), in real estate (1919–20), and as a city health inspector (1926–c.1939). He was an original member of the German social club that became the Comet Benevolent Society in 1886, serving continuously on its board and as its first president, alongside his brother-in-law John Saxer. He lived at a series of Milwaukee addresses over his life — 1301 3rd St., 474 24th St., 710 Walnut St., 559 40th St., 2447 Grand Ave., 838 27th St., and finally 2352 27th St., where he died in 1944.",
+  "bio": "Known as EH. He was born at 561 3rd Street in Milwaukee on September 30, 1864, while his father Julius was away in the Union Army. He was the oldest of seven children. His daughter Eileen wrote that he left school before finishing the eighth grade to help support the family.\nHe first married Minnie Weber on April 24, 1890. She died on March 2, 1892, and their son Eddie Robert died in February 1894 at 3 years old. On September 1, 1901, EH (36, widowed) married Anna Dietrich, who was almost nineteen years younger. They were married by a justice of the peace in St. Joseph, Berrien County, Michigan with no family present, so the family thinks they may have eloped.\nHe learned the plumbers trade from Louis H. Plum. In 1891 he started his own business at 128 Mason Street, first called Mueller & Wild and later the Western Plumbing & Heating Company. He sold the business in December 1912 after he was elected Register of Deeds for Milwaukee County as a Republican. He took office on January 6, 1913, and was still signing letters as Register in July 1921. According to family research, he was out of office in 1919-20 and worked in real estate, and was back in plumbing sales in 1924-25. He later worked for the city health department and retired about 1939.\nHe was one of the incorporators of the Comet Benevolent Society in 1886, along with John Saxer, who later became his brother-in-law. He was elected president that December. According to the family history, he served continuously on the board. He was still vice president in 1915. His son Bob remembered being proud as a boy of the respect the other members showed his father.\nHe lived at several addresses in Milwaukee. The last was 2166 North 46th Street. He died at St. Joseph's Hospital on September 2, 1944, and was buried at Holy Cross Cemetery.",
   "note": "",
   "relation": "blood",
   "photoIds": [
@@ -731,7 +731,7 @@ window.FH.people = [
   "childIds": [
    "eddie-robert-mueller"
   ],
-  "bio": "EH Mueller's first wife, married April 24, 1890.",
+  "bio": "She was EH Mueller's first wife. They were married on April 24, 1890. She was born in Racine, Wisconsin, the daughter of John Weber and Anna Otzelberger. They were married by a justice of the peace in Milwaukee's Sixth Ward. John Weber and Robert Mueller were the witnesses. Their only child, Eddie, was born on December 31 of that year. Minnie died on March 2, 1892, at age 22. She died of tuberculosis.",
   "note": null,
   "relation": "blood",
   "photoIds": [],
@@ -757,7 +757,7 @@ window.FH.people = [
   ],
   "spouseIds": [],
   "childIds": [],
-  "bio": "Son of EH Mueller and his first wife, Minnie Weber. Died of measles and croup in February 1894, at three.",
+  "bio": "Son of EH Mueller and his first wife, Minnie Weber. Eddie Robert John Mueller was born in Milwaukee on December 31, 1890. His grandmother, the midwife F. Helen Mueller, signed his birth record. His mother died when he was 14 months old. He died in February 1894 at age 3, and was buried in his grandparents' plot at Forest Home Cemetery on March 1. He died of measles and croup.",
   "note": null,
   "relation": "blood",
   "photoIds": [
@@ -796,7 +796,7 @@ window.FH.people = [
    "george-alfred-mueller",
    "eileen-anne-mueller"
   ],
-  "bio": "Married EH Mueller on September 1, 1901 in St. Joseph, Michigan. After EH's death, she married a second time, to George M. Memmel, on June 3, 1959 at St. Matthias in West Allis, Wisconsin. As a girl she was brought by F. Helen Mueller to visit Civil War veterans at the Soldiers Home before she had married into the family. Holidays were held at her home on 46th Street for decades, and she lived to 90.",
+  "bio": "Anna was born in Milwaukee on September 12, 1883, to Andreas Dietrich, a wood carver from Bavaria, and Victoria Reiss. Her mother died just before Anna turned 3. According to family stories, she lived at times with her aunt Maria Memmel's large family, where they spoke German. By age 16 she was working as a live-in servant.\nMarried EH Mueller on September 1, 1901 in St. Joseph, Michigan. Eileen wrote that Anna met him because she went to school with his youngest sister, Helen. They had six sons and a daughter. Her mother-in-law, F. Helen Mueller, took her along to visit the Civil War veterans at the Soldiers Home.\nAfter EH died, she married her cousin George M. Memmel on June 3, 1959 at St. Matthias in West Allis, Wisconsin. The holidays were held at her home on 46th Street for decades. According to her granddaughter Annie Ebmeier, she was an excellent seamstress and a good knitter. She kept a rosary in her pocket and always wanted to keep busy.\nIn 1965 she moved to Timonium, Maryland with her daughter Eileen's family. She lived to age 90 and was buried in Milwaukee next to EH.",
   "note": null,
   "relation": "blood",
   "photoIds": [
@@ -859,7 +859,7 @@ window.FH.people = [
    "anna-dietrich"
   ],
   "childIds": [],
-  "bio": "Anna Dietrich Mueller's second husband, married June 3, 1959.",
+  "bio": "He was Anna Dietrich Mueller's second husband. They were married on June 3, 1959. He was also her first cousin. His mother, Maria Reiss Memmel, was the sister of Anna's mother, Victoria. He was born on March 8, 1885 and was one of ten children of George and Maria Memmel. According to family research, his first wife, Theresa Wachter, died in 1943 after 35 years of marriage. Suzie Van Hecke remembered that George and Anna (both widowed) would drive out to the country every week or two for eggs and drop them off at everyone's houses. The Mueller children called him Uncle George.",
   "note": null,
   "relation": "blood",
   "photoIds": [
@@ -995,7 +995,7 @@ window.FH.people = [
    "john-saxer"
   ],
   "childIds": [],
-  "bio": "First married Theodore Van Altena, who died in 1901; later married John Saxer, who co-founded the Comet Benevolent Society with her brother EH Mueller in 1886 and served alongside him on its board for decades.",
+  "bio": "She first married Theodore Van Altena, who died in 1901. She later married John Saxer, who started the Comet Benevolent Society with her brother EH Mueller in 1886 and served on the board with him for decades. She had two children with Theodore, and both died as babies.\nIn 1919, a Mrs. A. Saxer was at a surprise party given by the Julius Mueller Circle of the Ladies of the Grand Army of the Republic (named after Amanda's father). Her mother gave the speech. After John died in January 1923, she put a notice in the newspaper to thank the Comets, his lodges, the county board and the pallbearers. She was buried next to him in the family lot at Forest Home Cemetery on May 11, 1932. Her niece Dorothy said that \"Aunt Manda\" was one in a million, an aunt like no one ever had, and that everybody loved her.",
   "note": null,
   "relation": "blood",
   "photoIds": [
@@ -1049,7 +1049,7 @@ window.FH.people = [
    "amanda-theresia-mueller"
   ],
   "childIds": [],
-  "bio": "Married Amanda Theresia Mueller. Co-founded the Comet Benevolent Society with his brother-in-law EH Mueller in 1886 and served continuously on its board with him.",
+  "bio": "Married Amanda Theresia Mueller. Started the Comet Benevolent Society in 1886 with EH Mueller, who later became his brother-in-law, and served on the board for many years.\nHe was a trustee of the society in 1900. He was president in 1912 and was elected again in December 1915. He won a prize at the club's skat tournament in March 1900. He was also a Milwaukee County supervisor. In January 1910, voters from his district asked him to run again at the Comets' masquerade ball, and he announced there that he would. He was living at 1107 Chestnut Street when he died. The Comets and his Knights of Pythias lodge held the funeral from the house. He is buried in the Mueller lot at Forest Home Cemetery, near his mother-in-law, Helena.",
   "note": null,
   "relation": "blood",
   "photoIds": [],
@@ -1166,7 +1166,7 @@ window.FH.people = [
    "eleanor-colette-dentinger",
    "althea-dentinger"
   ],
-  "bio": "Married Alfred C. Dentinger. Family photos of their household at Pewaukee Lake survive from around 1920.",
+  "bio": "Married Alfred C. Dentinger. There are family photos of their household from around 1920.\nShe was the youngest of the family and was baptized at St. Joseph's in Milwaukee on November 29, 1883. She was a small child when her father died. She told her daughter that she was 2 years old. She and Alfred had five children. By 1965 only Dorothy and Jack were living. Bob Sr. remembered that the Dentingers always shared the Muellers' vacations at the Comet clubhouse. Dorothy wrote about her mother, \"You were never blue around her.\"",
   "note": null,
   "relation": "blood",
   "photoIds": [
@@ -1234,7 +1234,7 @@ window.FH.people = [
    "anna-dietrich",
    "andrew-dietrich"
   ],
-  "bio": "Father of Anna Dietrich Mueller Memmel.",
+  "bio": "He was the father of Anna Dietrich Mueller Memmel. He was born in Bavaria in July 1849. According to family research, he arrived in New York on the ship Oder in July 1879. He married Victoria Reiss on November 14, 1882. Milwaukee city directories from the 1880s list him as a wood carver on Cherry Street, near his wife's sister and her husband, George Memmel. When Anna was born in September 1883, her birth registration listed him as a carpenter. By 1913 he was living in St. Paul, Minnesota. In St. Paul he was a carver for Nicholas Ehlenz, who built altars. He later worked as a plaster modeler, casket maker and sculptor. The family still has a corner shelf that he carved.",
   "note": null,
   "relation": "blood",
   "photoIds": [
@@ -1267,7 +1267,7 @@ window.FH.people = [
   "childIds": [
    "anna-dietrich"
   ],
-  "bio": "Mother of Anna Dietrich Mueller Memmel; died when Anna was two.",
+  "bio": "She was the mother of Anna Dietrich Mueller Memmel, and died when Anna was 2. She was born in Bavaria on August 5, 1861, the daughter of Michael and Maria Anna Reiss. A Victoria Reiss of the right age arrived in New York on the ship Wieland in May 1881, but the family is not sure it was her. She married Andreas Dietrich on November 14, 1882, and Anna was born the next September. It appears that two more babies died at birth. Victoria died on September 2, 1886, at age 25.",
   "note": null,
   "relation": "blood",
   "photoIds": [],
@@ -1299,7 +1299,7 @@ window.FH.people = [
    "melva-ann-dietrich",
    "norman-edward-dietrich"
   ],
-  "bio": "Anna Dietrich Mueller's half-brother, son of Andreas Dietrich and Louise Grieme. Boarded with EH and Anna Mueller and was apprenticing as a plumber by 1910, at age 20. Married Clara Kramer on November 24, 1914.",
+  "bio": "He was Anna Dietrich Mueller's half-brother, the son of Andreas Dietrich and Louise Grieme. He was born in Hudson, Wisconsin, in February 1890. At age 15 he was living on West Third Street in St. Paul and rode his bicycle into a streetcar at Summit and Rice. The newspaper said he only had a bruised mouth, and he rode home on the same bicycle. He boarded with EH and Anna Mueller and was a plumbing apprentice by 1910 (age 20). Married Clara Kramer on November 24, 1914. They had two children, Melva and Norman. He worked in plumbing and heating.",
   "note": null,
   "relation": "half-sibling",
   "photoIds": [
@@ -1405,7 +1405,7 @@ window.FH.people = [
   "childIds": [
    "june-thomas"
   ],
-  "bio": "Daughter of Mary Helen Catharine Mueller and Alfred Dentinger; later married Neal Thomas.",
+  "bio": "She was the daughter of Mary Helen Catharine Mueller and Alfred Dentinger, and later married Neal Thomas. She was born in Milwaukee in April 1907 and died in Waukesha in December 1992.\nDorothy brought her friend Helen Leinss to the Comet Club at Pewaukee. Helen met Dorothy's cousin Ed Mueller there, and they were married in 1927. According to the family's club history, Dorothy and Helen were classmates. In April 1965 she wrote a four-page letter to answer questions from Jeanne, her cousin's daughter. It is still one of the best sources we have on the aunts and uncles. She had once written to ask about land the family believed her grandfather Julius was owed for his army service, but no records were found.",
   "note": null,
   "relation": "blood",
   "photoIds": [
@@ -1436,7 +1436,7 @@ window.FH.people = [
   ],
   "spouseIds": [],
   "childIds": [],
-  "bio": "Son of Mary Helen Catharine Mueller and Alfred Dentinger, photographed as an infant around 1920.",
+  "bio": "He was the son of Mary Helen Catharine Mueller and Alfred Dentinger. There is a photo of him as a baby from around 1920. He was a private first class in the Army in World War II. Wisconsin's casualty list of April 18, 1945 lists him with the men wounded in Europe. He was married to Mildred \"Millie\" Nelson.",
   "note": null,
   "relation": "blood",
   "photoIds": [
@@ -1489,7 +1489,7 @@ window.FH.people = [
   ],
   "spouseIds": [],
   "childIds": [],
-  "bio": "Daughter of Neal and Dorothy (Dentinger) Thomas, photographed with her parents in 1953.",
+  "bio": "She was the daughter of Neal and Dorothy (Dentinger) Thomas. There is a photo of her with her parents from 1953.",
   "note": null,
   "relation": "blood",
   "photoIds": [],
@@ -1512,7 +1512,7 @@ window.FH.people = [
    "henry-poetz"
   ],
   "childIds": [],
-  "bio": "An orphan with no formal education, both of whose parents had been born in the U.S. Brought into EH and Anna Mueller's home at about age 13 to help care with the children — not a blood relative, but part of the household and remembered at family gatherings for decades after. Married Henry G. Poetz on May 21, 1919; he died eight years later. She worked for the Milwaukee County Home for Dependent Children from after his death until at least 1959, and was still attending the family's Thanksgiving dinners in 1956.",
+  "bio": "She was an orphan and had no formal education. Both of her parents were born in the U.S. She was brought into EH and Anna Mueller's home at about age 13 to help care for the children. She was not a blood relative, but she was part of the household and came to family gatherings for decades. Suzie Van Hecke had heard that Anna picked her at a children's home in Wauwatosa, then took her downtown and bought her a new dress, shoes and hair ribbons. She married Henry G. Poetz on May 21, 1919. He died eight years later. They had a son, Frederick. According to Suzie, Anna gave her a very nice wedding. After he died, she worked for the Milwaukee County Home for Dependent Children until at least 1959. In 1930 she was living there. She was still coming to the family's Thanksgiving dinners in 1956.",
   "note": null,
   "relation": "household",
   "photoIds": [
@@ -1571,7 +1571,7 @@ window.FH.people = [
    "jeanne-ann-mueller",
    "mary-suzanne-mueller"
   ],
-  "bio": "Known as Bob Sr. Remembered Pewaukee Lake vacations in vivid detail in later life — the train out from Milwaukee, hiring a dray to haul the family's things the last mile to the Comet Clubhouse, night crabbing by lantern light along the shore, and small-scale schemes with his brothers to distract the owner of a lakeside saloon so they could pocket candy. Painted after retirement, in the family's long tradition of watercolor and oils. One of the four Mueller brothers still living at the 1983 family reunion.",
+  "bio": "Known as Bob Sr. He wrote down his memories of vacations at Pewaukee Lake. They took the train from Milwaukee, hired a dray to haul the family's things the last mile to the Comet Clubhouse, and had night crabbing parties along the shore with lanterns. He and his brothers would distract the owner of a saloon on the lake so they could pocket candy. He painted after he retired. Many in the family painted in watercolor and oils. He was one of the four Mueller brothers still living at the 1983 family reunion.\nAccording to his daughter Suzie, he loved to watch the Northwestern Mutual Life building being built in Milwaukee when he was a boy, and he later worked there. He left school early to go to work, and worked in the office at Northwestern Mutual for about 30 years. He was mostly self-educated. He loved to read, and bought himself a set of the Harvard Classics. On August 9, 1927 he mailed a postcard from Pewaukee to \"Miss Helen Sullivan\" in Waupaca. He told her he had a sudden notion to spend a few days with his folks, and signed it Bob.\nIn the early 1950s he left Northwestern Mutual and moved to California with Helen, where he sold insurance. They later returned to Wisconsin. They then lived in the second house on Julie's Beaver Lake property. In the 1960s, he and Helen drove from Atlanta to Chattanooga. He wrote to his daughter Jeanne that he pictured his grandfather Julius and great-uncle Robert marching that route in the summer heat during the Civil War. He liked to write funny letters. In March 1969 he typed a letter to a granddaughter with a tall tale about pancakes made with Portland cement, and drew pictures in the margins. Suzie remembered him sitting at his table in Florida each winter, cutting articles out of the morning paper to mail to everyone. He also drew stick figures for the children with dimes for heads.",
   "note": null,
   "relation": "blood",
   "photoIds": [
@@ -1652,7 +1652,7 @@ window.FH.people = [
    "shirley-louise-mueller",
    "edward-albert-mueller-jr"
   ],
-  "bio": "Known as Ed. Worked across photography, oils, and other media — he photographed the Beaver Lake Dinghy Club races for nearly a decade. Owned a third of Mueller Engraving / Mueller Krus Company (founded by his brother Julie) and ran its sales side; became company president after Julie's death in 1970, with his children Bim and Bob Jr. as co-owners. Purchased the family's house on Beaver Lake in 1955. One of the four Mueller brothers still living at the 1983 family reunion.",
+  "bio": "Known as Ed. The family’s slides say he attended Layton School of Art, like his brother Art. The family log says Washington High School. No school record has been found. He worked in photography, oils, and other media, and took photos of the yacht club’s races. He started Mueller Engraving (later Mueller-Krus) with his brother Julie in 1948. He owned 33 percent and did sales. He became president after Julie died in 1970, and his son Bim and nephew Bob Jr. were co-owners. He purchased the family's house on Beaver Lake in 1955. He was one of the four Mueller brothers still living at the 1983 family reunion.\nEd and Helen eloped. They were married by a Catholic priest in McGregor, Iowa on June 12, 1927. John Ebel wrote down the story in 1993. The relatives were planning a big wedding, and Ed and Helen did not want one. Ed was traveling for work, so Helen met him in Prairie du Chien.\nWhen he was young, Ed traveled around Wisconsin for the Fidelity & Deposit insurance company. During the Depression he was a Lieutenant with the Civilian Conservation Corps in northern Michigan. He then worked for the U.S. Forest Service in the Nicolet National Forest. Before the engraving company, he was a salesman for Sears. John Ebel remembered that he sold appliances, and was told that customers still came into the store and asked for him after he left.\nHe was an officer of the yacht club on Beaver Lake and later its commodore. He and Helen also took up curling. He collected antiques, especially blown glass. In 1959 the Milwaukee Sentinel said he was the more intense collector of the two. According to his obituary, he retired from Mueller Krus at age 82, and he and Helen moved to Leesburg, Florida in 1990.",
   "note": null,
   "relation": "blood",
   "photoIds": [
@@ -1715,7 +1715,7 @@ window.FH.people = [
    "shirley-louise-mueller",
    "edward-albert-mueller-jr"
   ],
-  "bio": "When daughter Shirley contracted polio in 1937, Helen and Ed lived down the street from Anna Dietrich Mueller's home at the Leinss family's own house while Shirley recovered there.",
+  "bio": "When their daughter Shirley got polio in 1937, she stayed at Anna Dietrich Mueller's home while she recovered. Helen and Ed lived down the street at the Leinss family's house.\nHelen was born in Spokane, Washington. She was the first child of Charles Leinss, a miner from Germany, and Mary Kosmatsch. By 1923, when her father became a citizen, the family was living in Milwaukee. Helen was 16 and the oldest of eight children. Her friend Dorothy Dentinger, who was close to the Muellers, introduced her to the family. Ed and Helen eloped. They were married by a Catholic priest in McGregor, Iowa on June 12, 1927.\nHelen was the book keeper at Mueller Engraving from its early days, and was also its secretary. Her grandson John Ebel was told that she had the business mind. Julie did the engraving, Ed did the selling, and Helen did the budgeting. In 1953 she was a charter member of the Pilot Club of Milwaukee, and she was later its president. In June 1957 she was elected president of the Women's Advertising Club of Milwaukee.\nAt Beaver Lake she curled, golfed, and played bridge. She also had a rose garden that her grandson Eddie remembered. According to her obituary, she was also a past president of the Hartland Woman's Club and a Friend of the Milwaukee Public Museum.",
   "note": null,
   "relation": "blood",
   "photoIds": [
@@ -1764,7 +1764,7 @@ window.FH.people = [
    "genevieve-strong"
   ],
   "childIds": [],
-  "bio": "Known as Julie. Trained in lithography and founded Mueller Engraving Co. in 1948, which made fine art prints and, after a 1956 fire caused about $200,000 in damage and destroyed many fine-art plates, was rebuilt and in 1964 purchased Krus Co. to become the Mueller Krus Company, with Julie as president. In 1968 the company purchased National Engraving Co., Julie's own former employer from 1941. He served in the Army's Ordnance Department, Regiment 835, Company C during World War II, deployed from July 1944 to November 1945 across England, France, Belgium, and Germany in the European Theater — a journey hard to piece together in detail since most original military records from that era burned in a 1973 fire in St. Louis. Married Genevieve Strong on November 30, 1957 in Los Angeles; they had no children. Killed instantly on July 22, 1970 in a car accident on Highway 16, when his car swerved into oncoming traffic after a tire caught the shoulder — a death that led to a Wisconsin Supreme Court case over whether his personal or his company's insurance covered the resulting liability, and to a will that, after providing for Genevieve, left a trust paying out for ten years to his 22 nieces and nephews and their children attending college full-time.",
+  "bio": "Known as Julie. He trained in lithography, and started Mueller Engraving Co. with his brother Ed in 1948. The company made fine art prints. A fire in 1956 caused about $200,000 in damage and destroyed many of the fine art plates, and the company was rebuilt. In 1964 it joined with Krus Co. to become the Mueller Krus Company, and Julie was president. In 1968 the company purchased National Engraving Co. (Julie's former employer in 1940). He served in the Army during World War II, first in ordnance training and then in Civil Affairs (the military government branch). He was overseas from July 1944 to November 1945 in England, France, Belgium, and Germany. Most of the original military records were burned in a fire in St. Louis in 1973, so it has been hard to piece together his military journey. He married Genevieve Strong on November 30, 1957 in Los Angeles. They had no children. He was killed in a car accident on Highway 16 on July 22, 1970, when his tire hit the shoulder and his car swerved into oncoming traffic. The question of whether his own insurance or the company's covered the accident went to the Wisconsin Supreme Court. His will provided for Genevieve, and then left a trust that paid for ten years to his 22 nieces and nephews and their children who attended college full-time.\nJulie graduated from West Division High School. He started as an apprentice photoengraver and became a journeyman. He was drafted in the fall of 1943 at age 37, and reported for active duty on October 21. On July 15, 1945 he wrote to his sister Eileen from Germany and said that each of her letters was \"like a ray of sunshine.\"\nJohn Ebel worked at the shop as a teenager. He said Julie was \"like a whirlwind\" and still did much of the photoengraving himself. His nieces and nephews remembered how generous he was. He gave them big Easter baskets and Christmas presents, and tractor rides at Beaver Lake. Eddie Mueller said that Julie was his confirmation sponsor. Jim Ebel said he was one of the nicest people he knew. Julie also painted. According to a family inventory, he painted a portrait of Helen's mother, Mary Leinss, knitting by the fire at Ed and Helen's house.",
   "note": null,
   "relation": "blood",
   "photoIds": [
@@ -1825,7 +1825,7 @@ window.FH.people = [
    "julius-theodore-mueller"
   ],
   "childIds": [],
-  "bio": "Born and raised in Wisconsin, worked as a clerk and stenographer in Milwaukee and Chicago before marrying Julius Theodore Mueller in Los Angeles on November 30, 1957. After his death in the 1970 accident, she received about half of his estate and control over the trust set up for his nieces, nephews, and their children.",
+  "bio": "She was born and raised in Wisconsin, and worked as a clerk and stenographer in Milwaukee and Chicago. She married Julius Theodore Mueller in Los Angeles on November 30, 1957. After he died in the accident in 1970, she received about half of his estate and had control over the trust set up for his nieces, nephews, and their children.\nAccording to family research, her father farmed north of Milwaukee and moved the family to Antigo, Wisconsin by 1917. She and Agnes Strong are both listed with the seniors in a 1927 school yearbook. She was a first cousin of Helen Theiler Bode, whose family lived on Beaver Lake. This may be how she and Julie met. Eddie Mueller remembered that she had red hair, and that her mother lived with her and Julie at the lake. She died on July 22, 1990, exactly twenty years after Julie.",
   "note": null,
   "relation": "blood",
   "photoIds": [
@@ -1862,7 +1862,7 @@ window.FH.people = [
    "arthur-mueller-jr",
    "linda-mueller"
   ],
-  "bio": "Known as Art. Attended Layton School of Art and worked in lithography. A prolific watercolorist — he served as president of both the Men's Sketch Club of Milwaukee and the Wisconsin Watercolor Society, and his 1983 sketch of the old Comet Club clubhouse at Pewaukee Lake is one of the family's clearest records of what the place looked like. One of the four Mueller brothers still living at the 1983 family reunion.",
+  "bio": "Known as Art. He attended Layton School of Art and worked in lithography. He painted many watercolors, and was president of both the Men's Sketch Club of Milwaukee and the Wisconsin Watercolor Society. His 1983 sketch of the old Comet Club clubhouse at Pewaukee Lake is one of the best records we have of what it looked like. He was one of the four Mueller brothers still living at the 1983 family reunion.\nWhen he was in school, he walked downtown on Saturdays to children's classes at the old Art Institute on Jefferson Street. He left Washington High School after two years to apprentice in the art department of a photoengraving shop. He then worked for a small advertising agency that failed after the crash of 1929. He was freelancing when he met Eileen Hannagan. They dated for four years and were married in 1937. The family moved to Racine in the early 1940s, and he was living there by September 1944. He worked at Western Printing for a while and had his own shop in Milwaukee. He then set up a studio in his basement and worked for other companies. He drew every coin type for two grading guides, one for United States coins and one for Canadian coins, and both books list him by name.\nHe loved to paint old barns, old mills and the Wind Point Lighthouse near Racine. Once a year his sketch club went up north for a weekend. He took his camera along to photograph things he might want to paint. In 1932 he painted a portrait of his niece Shirley when she was little. It is signed and dated. After Eileen died, he lived with his son Jim's family in Madison, and later moved with them to Rhinelander.",
   "note": null,
   "relation": "blood",
   "photoIds": [
@@ -1940,7 +1940,7 @@ window.FH.people = [
    "verna-heyden"
   ],
   "childIds": [],
-  "bio": "Did commercial art work and preferred watercolor, continuing the family's long involvement in art and lithography.",
+  "bio": "He did commercial art work and preferred watercolor. He went to Washington High School in Milwaukee. A 1914 history of Wisconsin lists five Mueller boys, and he was the youngest. George and Eileen were not born yet. When his niece Shirley was recovering from polio at the family home, he and his brothers carried her around the house and massaged her legs after work. He worked for Milprint in Milwaukee and for Harnischfeger during World War II. In California he worked for Milprint and the Disney art studios, and then for a packaging design firm.\nHe and Verna moved to California around the early 1950s, and he only came back to Wisconsin for big occasions. Suzie Van Hecke was his goddaughter. She remembered that he was quiet, and said that he and Verna had no children. Many family members have his signed watercolors in their homes, often of red barns, ranches and boats.",
   "note": null,
   "relation": "blood",
   "photoIds": [
@@ -2012,7 +2012,7 @@ window.FH.people = [
    "christian-mueller",
    "mary-angel-mueller"
   ],
-  "bio": "Attended dental school at Northwestern University, starting in 1944. Also painted in watercolor and belonged to a watercolor club in California, where several of his paintings depict San Diego and Santa Barbara scenes. One of the four Mueller brothers still living at the 1983 family reunion.",
+  "bio": "He attended dental school at Northwestern University, starting in 1944. The family’s slides say he taught dentistry in Texas and Arkansas to pay off his education. No record of it has been found. He also painted in watercolor and was a member of a watercolor club in California. Several of his paintings are of San Diego and Santa Barbara. He was one of the four Mueller brothers still living at the 1983 family reunion.\nGeorge was a lithographer before the war. In October 1940 he was 25 and lived on North 27th Street, at the same address as his mother. He worked for the Litho Plate Company on North Water Street in Milwaukee. In the Army he trained with a medical battalion at Camp Grant, Illinois until March 1944, when he was transferred to Northwestern University Dental School in Chicago. His older brother Bob, who left school early himself, helped him get through dental school. He met Betty, a singer, in Chicago, and they were married in Milwaukee on Thanksgiving Day.\nThe record of his grave lists him as a major in the US Army, World War II. The family log says he spent two years as an Air Force dentist during the Korean War. No record of it has been found. The family lived in Las Vegas, where he practiced dentistry and showed his paintings. He and Betty had seven children (Tom, Julia, Richard, Scott, Maureen, Christian and Mary Angel). John Ebel remembered that after George retired to La Jolla, he had his framed paintings all over a two-story stairwell wall. He is buried at Fort Rosecrans National Cemetery in San Diego.",
   "note": null,
   "relation": "blood",
   "photoIds": [
@@ -2097,7 +2097,7 @@ window.FH.people = [
    "thomas-john-ebmeier",
    "michael-henry-ebmeier"
   ],
-  "bio": "The youngest of EH and Anna Mueller's seven children, and the only daughter. As a girl, she spent a year living at her parents' home on 46th Street along with brothers Julie and George, while their niece Shirley recovered from polio there.",
+  "bio": "She was the youngest of EH and Anna Mueller's seven children, and the only daughter. In 1937-38 she was living at her parents' home on 27th Street with her brothers Julie, Charles and George, when their niece Shirley was recovering from polio there.\nA wedding party portrait from 1929 labels the little flower girl in front as Eileen, who was almost 8. Her brothers Art, Charles and Julie are standing behind. She married Ken Ebmeier on July 27, 1946. Her caterer canceled a few days before the wedding. Her oldest brother, Bob, and his wife, Helen, came to the rescue and had the reception in their backyard in Wauwatosa. In 1965 Ken was transferred for his job, and the family moved to Timonium, Maryland. Her mother, Anna, moved with them and lived in their home. Every summer they came back to Beaver Lake for two weeks. The older children slept in the little house on Julie's property. Her daughter Annie said she was very creative, and that she quilted, sewed and arranged flowers. Suzie Van Hecke said she was sweet and soft-spoken, and was always smiling.",
   "note": null,
   "relation": "blood",
   "photoIds": [
@@ -2253,7 +2253,7 @@ window.FH.people = [
    "eugene-ebel"
   ],
   "childIds": [],
-  "bio": "Came home from a Labor Day weekend at Pewaukee Lake with a fever in September 1937, at age 8, and spent three weeks in the hospital — her parents could visit once a week for thirty minutes, but only to stand at the door. Diagnosed with polio, she then spent a year at her grandparents Anna and EH Mueller's home, where Anna exercised her legs and her uncles massaged them and carried her around the house until she could walk again. Later in life she experienced post-polio syndrome, with breathing trouble and loss of leg strength.",
+  "bio": "Shirley was the first child of Ed and Helen Mueller. Her name and her brother Bim's are written on snapshots from the early 1930s. From about 1933 to 1935 the family lived in Marenesco, Michigan, when her father was with the Civilian Conservation Corps. She went to kindergarten there. The family log has a story from those years. One night she fell into Wheeler Lake and swam to shore by herself.\nIn September 1937, at age 8, she came home from Pewaukee Lake over Labor Day weekend with a fever, and was in the hospital for three weeks. Her parents could visit once a week for thirty minutes, but could only stand at the door. She was diagnosed with polio, and then lived with her grandparents Anna and EH Mueller for a year. Anna exercised her legs, and her uncles massaged them and carried her around the house until she could walk again. Late in life she experienced post polio syndrome (trouble breathing and loss of leg strength).\nShe made her First Communion at St. Thomas Aquinas Church on June 11, 1939, and graduated from Pius XI High School in Milwaukee on June 4, 1946. She went to Mount Mary College and trained as an occupational therapist. The family believes she chose this because of her own illness. In 1950 she made a rocking horse in occupational therapy school, and her own children later rode it. She met Dr. Eugene Ebel, a resident in children's medicine, during an internship at St. Mary's Hospital in St. Louis. In 1952 she was working in the polio ward at St. Anthony's Hospital.\nShe and Eugene were married in Milwaukee on September 3, 1952. She then moved to the Philippines, where he was an Air Force doctor. They later lived in St. Louis. They had nine children. According to the family log, she volunteered at Malcolm Bliss Hospital, helped in Eugene's practice for several years, and was president of the metropolitan St. Louis Women's Chamber of Commerce. She loved bridge, sewing and needlepoint. After Eugene died, she married Karl Toenjes.",
   "note": null,
   "relation": "blood",
   "photoIds": [
@@ -2305,7 +2305,7 @@ window.FH.people = [
    "carol-harkey"
   ],
   "childIds": [],
-  "bio": "Known as Bim. Photographed as a baby with his older sister Shirley in 1931. Later co-owned the Mueller Krus Company alongside his father Ed and brother Bob Jr.",
+  "bio": "Known as Bim. There is a photo of him as a baby with his older sister Shirley from 1931. He made his First Communion at St. Thomas Aquinas Church in May 1941.\nHis son Eddie said that Bim spent his first year of college in Winona, Minnesota, then followed some friends to Spring Hill College in Mobile, Alabama. He met Carol Harkey there on a blind date, although he was first set up with one of her girlfriends. He graduated in 1954 and married Carol in the college chapel on January 22, 1955. He was an Army Lieutenant at the time. Eddie said he was stationed at Fort Rucker, Alabama before the family moved to Wisconsin.\nWhen they returned to Milwaukee, he, Carol and their first children lived in the flat above his grandmother Anna on 46th Street. He joined the family engraving company in sales. He was later co-owner of the Mueller Krus Company with his father Ed and his cousin Bob Jr. He was a vice president, and was also elected secretary in September 1970. He became president in August 1974, when his father became chairman. That summer the company won national graphic arts awards, and in 1976 it won seventeen in one competition. In September 1986 he welcomed Governors Michael Dukakis and Anthony Earl to the plant.\nHe raced a C-class scow (number K-16) on Beaver Lake. It was renamed Honey in 1964. He and Carol also raised Rhodesian Ridgebacks, and the family went camping and snowmobiling. His niece Ann Marie Dale said he found the article that shows the Comet Club started as a baseball team.",
   "note": null,
   "relation": "blood",
   "photoIds": [
@@ -2457,7 +2457,7 @@ window.FH.people = [
   ],
   "spouseIds": [],
   "childIds": [],
-  "bio": "Recalled, according to family history, that his uncle Julie stopped in Las Vegas on his way to California to visit — traveling without Genevieve.",
+  "bio": "According to Richard, his uncle Julie stopped in Las Vegas on his way to California to visit, without Genevieve.",
   "note": null,
   "relation": "blood",
   "photoIds": [],

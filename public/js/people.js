@@ -16,7 +16,7 @@
   /* How many of the statements about this person are high confidence. */
   function known(p) {
     var t = FH.tally(FH.personClaims(p.id));
-    return t.all ? t.high + " of " + t.all : "—";
+    return t.all ? t.high + " of " + t.all : "";
   }
 
   function render() {
@@ -30,11 +30,11 @@
       return "<tr><td>" + FH.personLink(p, { dates: false }) +
         (nick ? ' <span class="muted small" data-no-names>“' + FH.esc(nick) + "”</span>" : "") +
         (p.relation !== "blood" ? ' <span class="chip">' + FH.esc(p.relation) + "</span>" : "") +
-        '</td><td class="yr">' + FH.esc(p.birthLabel || "—") +
-        '</td><td class="yr">' + FH.esc(p.deathLabel && p.deathLabel !== "living" ? p.deathLabel : "—") +
-        '</td><td class="yr">' + (p.gen || "—") +
-        '</td><td class="yr">' + (stories || "—") +
-        '</td><td class="yr">' + (places || "—") + '</td><td class="yr">' + known(p) + "</td></tr>";
+        '</td><td class="yr">' + FH.esc(p.birthLabel || "") +
+        '</td><td class="yr">' + FH.esc(p.deathLabel && p.deathLabel !== "living" ? p.deathLabel : "") +
+        '</td><td class="yr">' + (p.gen || "") +
+        '</td><td class="yr">' + stories +
+        '</td><td class="yr">' + places + '</td><td class="yr">' + known(p) + "</td></tr>";
     }).join("");
   }
 

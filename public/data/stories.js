@@ -8,7 +8,7 @@ window.FH.stories = [
   "years": "1842–1893",
   "yearStart": 1842,
   "yearEnd": 1893,
-  "summary": "Seven younger people, ten days by way of the Great Lakes, and eighty acres bought a month after landing.",
+  "summary": "Carl and Elizabeth arrived in New York with seven younger people, traveled to Milwaukee by way of the Great Lakes, and purchased 80 acres of land a month later.",
   "peopleIds": [
    "charles-gottfried-mueller",
    "elisabeth-elgner",
@@ -246,7 +246,7 @@ window.FH.stories = [
   "years": "1849–1941",
   "yearStart": 1849,
   "yearEnd": 1941,
-  "summary": "Anna's father came from Bavaria and carved for churches. One corner shelf is what the family has left of his work.",
+  "summary": "Anna's father came from Bavaria and carved for churches. The family still has a corner shelf he made.",
   "peopleIds": [
    "andreas-dietrich",
    "victoria-reiss",
@@ -381,7 +381,7 @@ window.FH.stories = [
   "years": "1860–1909",
   "yearStart": 1860,
   "yearEnd": 1909,
-  "summary": "Louise Mueller Hannig went from a farm at Stockbridge to a saloon on Third Street, and outlived all her brothers and her sister.",
+  "summary": "Louise and August Hannig farmed at Stockbridge, then ran a saloon on Third Street in Milwaukee. Louise outlived her sister and all of her brothers.",
   "peopleIds": [
    "amalia-louise-mueller",
    "august-hannig",
@@ -488,7 +488,7 @@ window.FH.stories = [
   "years": "1861–1865",
   "yearStart": 1861,
   "yearEnd": 1865,
-  "summary": "Four of the six Mueller brothers enlisted. One came home whole.",
+  "summary": "Four of the six Mueller brothers enlisted. Two were wounded, one became ill, and Robert was killed.",
   "peopleIds": [
    "julius-mueller-sr",
    "robert-edward-mueller-captain",
@@ -686,7 +686,7 @@ window.FH.stories = [
   "years": "1862–1907",
   "yearStart": 1862,
   "yearEnd": 1907,
-  "summary": "Killed at Peachtree Creek at 23, buried beside the captain who fell next to him — and a pocketbook returned forty-three years later.",
+  "summary": "Robert was killed at Peachtree Creek at age 23 and buried next to the captain who died beside him. His pocketbook was returned to his widow 43 years later.",
   "peopleIds": [
    "robert-edward-mueller-captain",
    "agnes-feuser"
@@ -757,7 +757,7 @@ window.FH.stories = [
   "years": "1863–1886",
   "yearStart": 1863,
   "yearEnd": 1886,
-  "summary": "All six brothers of the second generation died young. Their wives lived into their seventies and eighties.",
+  "summary": "All six brothers of the second generation died young. Their wives lived much longer.",
   "peopleIds": [
    "august-mueller",
    "jf-william-mueller",
@@ -872,7 +872,7 @@ window.FH.stories = [
   "years": "1864–1944",
   "yearStart": 1864,
   "yearEnd": 1944,
-  "summary": "Plumber, Register of Deeds, city health inspector, and a marriage in Michigan with no family present.",
+  "summary": "EH was a plumber, Register of Deeds, and city health inspector. He married Anna Dietrich in Michigan with no family present.",
   "peopleIds": [
    "eh-mueller",
    "anna-dietrich",
@@ -998,7 +998,7 @@ window.FH.stories = [
   "years": "1864–1931",
   "yearStart": 1864,
   "yearEnd": 1931,
-  "summary": "Widowed at 20, Captain Robert's wife spent decades among the veterans who carried his name.",
+  "summary": "Captain Robert's wife was widowed at age 20 and was active in the veterans' groups for decades, including the corps named after him.",
   "peopleIds": [
    "agnes-feuser",
    "robert-edward-mueller-captain",
@@ -1135,7 +1135,7 @@ window.FH.stories = [
   "years": "1866–1923",
   "yearStart": 1866,
   "yearEnd": 1923,
-  "summary": "Veterans' posts, a ladies' circle named for Julius, and a room kept at the Waupaca Home.",
+  "summary": "Julius and Helen were both active in the Grand Army of the Republic. Helen founded a circle named after Julius and supported a room at the Waupaca Home.",
   "peopleIds": [
    "julius-mueller-sr",
    "frances-helena-alter",
@@ -1275,7 +1275,7 @@ window.FH.stories = [
   "years": "1870s–1921",
   "yearStart": 1870,
   "yearEnd": 1921,
-  "summary": "About 2,000 babies delivered, including nearly all of her own grandchildren.",
+  "summary": "Helen delivered about 2,000 babies, including nearly all of her own grandchildren.",
   "peopleIds": [
    "frances-helena-alter",
    "arthur-andrew-mueller",
@@ -1356,7 +1356,7 @@ window.FH.stories = [
   "years": "1965",
   "yearStart": 1880,
   "yearEnd": 1965,
-  "summary": "A four-page letter on puppy-dog stationery brings EH Mueller's brothers and sisters to life.",
+  "summary": "Dorothy wrote a four-page letter in 1965 about EH Mueller's brothers and sisters.",
   "peopleIds": [
    "dorothy-dentinger",
    "eh-mueller",
@@ -1520,7 +1520,7 @@ window.FH.stories = [
   "years": "1882–1925",
   "yearStart": 1882,
   "yearEnd": 1925,
-  "summary": "A German social club with its own hall, a lake place, and a masquerade ball for 2,000 people.",
+  "summary": "A German social club that EH helped start. It had its own hall, a place on Pewaukee Lake, and an annual masquerade ball.",
   "peopleIds": [
    "eh-mueller",
    "john-saxer",
@@ -1655,7 +1655,7 @@ window.FH.stories = [
   "years": "1883–1901",
   "yearStart": 1883,
   "yearEnd": 1901,
-  "summary": "A motherless girl passed between households, at work by her teens, and married at seventeen.",
+  "summary": "Anna's mother died when she was 2. She lived with different families, worked as a servant, and married at age 17.",
   "peopleIds": [
    "anna-dietrich",
    "victoria-reiss",
@@ -1781,7 +1781,7 @@ window.FH.stories = [
   "years": "1890–1893",
   "yearStart": 1890,
   "yearEnd": 1893,
-  "summary": "Two lawsuits, a brewery, a tax title, and a public auction of what was left of the original 80 acres.",
+  "summary": "There were two lawsuits over the last six acres of the original 80, and the land was ordered sold at public auction.",
   "peopleIds": [
    "amalia-louise-mueller",
    "august-hannig",
@@ -1936,7 +1936,7 @@ window.FH.stories = [
   "years": "1898–1988",
   "yearStart": 1898,
   "yearEnd": 1988,
-  "summary": "An orphan brought into the house at 13 to help with the children, and part of the family for the next fifty years.",
+  "summary": "Gertrude was an orphan who came to the Mueller home at about age 13 to help with the children, and remained part of the family.",
   "peopleIds": [
    "gertrude-wagner-poetz",
    "henry-poetz",
@@ -2003,7 +2003,7 @@ window.FH.stories = [
   "years": "1900s–1925",
   "yearStart": 1900,
   "yearEnd": 1925,
-  "summary": "Bob Sr. on night crabbing by lantern, three-inch fish fried with breakfast eggs, and a penny-a-piece scheme at Wegerman's saloon.",
+  "summary": "Bob Sr. and Art wrote down their memories of vacations at the Comet Club, including swimming, fishing, and night crabbing parties.",
   "peopleIds": [
    "robert-edward-mueller-sr",
    "robert-edward-mueller-sr",
@@ -2181,7 +2181,7 @@ window.FH.stories = [
   "years": "1901",
   "yearStart": 1901,
   "yearEnd": 1901,
-  "summary": "A Chicago boiler blast that appears to have taken Amanda Mueller's first husband.",
+  "summary": "Amanda Mueller's first husband was likely one of the people hurt in a boiler explosion in Chicago in 1901.",
   "peopleIds": [
    "theodore-van-altena",
    "amanda-theresia-mueller",
@@ -2268,7 +2268,7 @@ window.FH.stories = [
   "years": "1901–1961",
   "yearStart": 1901,
   "yearEnd": 1961,
-  "summary": "Helen's parents, a German miner and a young Austrian woman, met in the West and raised their family in Milwaukee.",
+  "summary": "Helen's parents were a miner from Germany and a young woman from Austria. They met out West and raised their family in Milwaukee.",
   "peopleIds": [
    "charles-leinss",
    "mary-kosmatsch",
@@ -2375,7 +2375,7 @@ window.FH.stories = [
   "years": "1911–1920",
   "yearStart": 1911,
   "yearEnd": 1920,
-  "summary": "Frozen hockey pucks, band concerts and a side-curtained Ford: Art's boyhood, in his own 1983 account.",
+  "summary": "In 1983, Art wrote down his memories of growing up in Milwaukee.",
   "peopleIds": [
    "arthur-andrew-mueller",
    "eh-mueller",
@@ -2464,7 +2464,7 @@ window.FH.stories = [
   "years": "1920s–1990s",
   "yearStart": 1920,
   "yearEnd": 1996,
-  "summary": "A darkroom in the attic, lithography school, Layton School of Art, and a family full of painters.",
+  "summary": "Many of the brothers painted, worked in lithography, or took photographs. They had a dark room in the attic on 27th Street.",
   "peopleIds": [
    "robert-edward-mueller-sr",
    "edward-albert-mueller-sr",
@@ -2703,7 +2703,7 @@ window.FH.stories = [
   "years": "1930–1945",
   "yearStart": 1930,
   "yearEnd": 1945,
-  "summary": "A lake place of the family's own, bought in 1930 and sold the year after EH died.",
+  "summary": "The family's own place on Pewaukee Lake was bought in 1930 and sold in 1945, the year after EH died.",
   "peopleIds": [
    "eh-mueller",
    "anna-dietrich",
@@ -2859,7 +2859,7 @@ window.FH.stories = [
   "years": "1937–1938",
   "yearStart": 1937,
   "yearEnd": 1938,
-  "summary": "Three weeks in the hospital with parents allowed to stand at the door — then a year of her uncles carrying her around the house.",
+  "summary": "Shirley got polio in 1937, at age 8. She was in the hospital for 3 weeks and then lived with her grandparents for a year while she recovered.",
   "peopleIds": [
    "shirley-louise-mueller",
    "eh-mueller",
@@ -3059,7 +3059,7 @@ window.FH.stories = [
   "years": "1942–1946",
   "yearStart": 1942,
   "yearEnd": 1946,
-  "summary": "From a college classroom to an engineer battalion in Europe, pieced together from a fire-scarred Army file.",
+  "summary": "Ken was a student when he entered the Army in 1942. He served in Europe with an engineer battalion.",
   "peopleIds": [
    "kenneth-ebmeier",
    "eileen-anne-mueller"
@@ -3100,7 +3100,7 @@ window.FH.stories = [
   "years": "1943–1945",
   "yearStart": 1943,
   "yearEnd": 1945,
-  "summary": "George taught dentistry stateside. Julie went to England, France, Belgium and Germany, most of it with military government.",
+  "summary": "George went to dental school and taught dentistry in the U.S. Julie served in England, France, Belgium and Germany.",
   "peopleIds": [
    "george-alfred-mueller",
    "julius-theodore-mueller"
@@ -3179,7 +3179,7 @@ window.FH.stories = [
   "years": "1940s–1973",
   "yearStart": 1944,
   "yearEnd": 1973,
-  "summary": "46th Street was where the family gathered, for decades.",
+  "summary": "The family gathered at Anna's house on 46th Street for the holidays for decades.",
   "peopleIds": [
    "anna-dietrich",
    "george-memmel",
@@ -3327,7 +3327,7 @@ window.FH.stories = [
   "years": "1945",
   "yearStart": 1945,
   "yearEnd": 1945,
-  "summary": "Two months after the war in Europe ended, Julie wrote five pages home to his sister Eileen.",
+  "summary": "In July 1945, two months after the war in Europe ended, Julie wrote a five-page letter to his sister Eileen.",
   "peopleIds": [
    "julius-theodore-mueller",
    "eileen-anne-mueller",
@@ -3379,7 +3379,7 @@ window.FH.stories = [
   "years": "1946",
   "yearStart": 1946,
   "yearEnd": 1946,
-  "summary": "Days before Eileen's wedding the caterer canceled. Her oldest brother had a backyard.",
+  "summary": "The caterer canceled a few days before Eileen's wedding, so her brother Bob and his wife had the reception in their backyard.",
   "peopleIds": [
    "eileen-anne-mueller",
    "kenneth-ebmeier",
@@ -3469,7 +3469,7 @@ window.FH.stories = [
   "years": "1948–1970s",
   "yearStart": 1948,
   "yearEnd": 1980,
-  "summary": "Founded in 1948, burned in 1956, merged in 1964, and in 1968 the buyer of Julie's own former employer.",
+  "summary": "Julie and Ed started Mueller Engraving in 1948. The company had a fire in 1956, merged with Krus in 1964, and purchased National Engraving in 1968.",
   "peopleIds": [
    "julius-theodore-mueller",
    "edward-albert-mueller-sr",
@@ -3633,7 +3633,7 @@ window.FH.stories = [
   "years": "1952–1954",
   "yearStart": 1952,
   "yearEnd": 1954,
-  "summary": "Shirley Mueller met a young St. Louis doctor during her hospital training, married him in Milwaukee, and followed him to an Air Force post across the Pacific.",
+  "summary": "Shirley met Dr. Eugene Ebel in St. Louis during her hospital training. They were married in Milwaukee in 1952 and lived in the Philippines while he was in the Air Force.",
   "peopleIds": [
    "shirley-louise-mueller",
    "eugene-ebel",
@@ -3752,7 +3752,7 @@ window.FH.stories = [
   "years": "1955–1971",
   "yearStart": 1955,
   "yearEnd": 1971,
-  "summary": "Ed bought in 1955, Julie in 1957, and Bob Sr. moved into the second house on Julie's property.",
+  "summary": "Ed and Helen purchased their house in 1955 and Julie bought his property in 1957. Bob Sr. lived in the second house on Julie's property.",
   "peopleIds": [
    "edward-albert-mueller-sr",
    "helen-leinss",
@@ -3925,7 +3925,7 @@ window.FH.stories = [
   "years": "1955",
   "yearStart": 1955,
   "yearEnd": 1955,
-  "summary": "A blind date at an Alabama college brought Bim Mueller and Carol Harkey together, and the Milwaukee Muellers went south for the wedding.",
+  "summary": "Bim met Carol Harkey on a blind date in college in Alabama. The family traveled from Milwaukee to Mobile for the wedding.",
   "peopleIds": [
    "edward-albert-mueller-jr",
    "carol-harkey",
@@ -4042,7 +4042,7 @@ window.FH.stories = [
   "years": "1970–1999",
   "yearStart": 1970,
   "yearEnd": 1999,
-  "summary": "A tire caught the shoulder on Highway 16 — and the question of whose insurance covered it went to the Wisconsin Supreme Court.",
+  "summary": "Julie was killed driving to work on Highway 16 in 1970. The question of which insurance covered the car went to the Wisconsin Supreme Court.",
   "peopleIds": [
    "julius-theodore-mueller",
    "genevieve-strong",
@@ -4138,7 +4138,7 @@ window.FH.stories = [
   "years": "1983–",
   "yearStart": 1983,
   "yearEnd": 1983,
-  "summary": "Four brothers, still standing together in 1983.",
+  "summary": "The family has held reunions to share its history. Four of the brothers were at the one in 1983.",
   "peopleIds": [
    "robert-edward-mueller-sr",
    "arthur-andrew-mueller",

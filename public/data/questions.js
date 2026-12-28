@@ -16,7 +16,7 @@ window.FH.answered = [
 {"id":"william-trade","q":"What was JF William’s trade?","answer":"Likely all three during his life: grain dealer, laborer and carpenter.","docs":[["deck",18],2180,2351,2151,2187,2188]},
 {"id":"engraving-founder","q":"Who started Mueller Engraving in 1948?","answer":"Julie and Ed. Julie owned 66 percent of the stock and Ed 33. Helen did not own stock.","docs":[["deck",75],1641,2248,2351,1623,1629,2353,1886,1672,2310]},
 {"id":"beaver-lake-house-built","q":"When was the Beaver Lake house built?","answer":"None of those. More likely built by John Angus around 1900, from property records.","docs":[2859,2310,1909,1911,124,59]},
-{"id":"ken-campaigns","q":"Was Ken Ebmeier in the Battle of the Bulge?","answer":"Yes, with the Ninth Armored Division. The family says other documents support this; copies would be good to add.","docs":[2294,1389,1386]},
+{"id":"ken-campaigns","q":"Was Ken Ebmeier in the Battle of the Bulge?","answer":"Yes, with the Ninth Armored Division. The family says other documents support this. Copies would be good to add.","docs":[2294,1389,1386]},
 {"id":"bob-1939","q":"Which Bob is standing in the yard at Pewaukee in the 1939 picture?","answer":"Bob Sr.","docs":[3776]},
 {"id":"eh-birth","q":"Was EH born on the farm or at 561 3rd Street in Milwaukee?","answer":"561 3rd Street.","docs":[2199,["deck",23]]},
 {"id":"helena-birth","q":"Was Helena born in 1841 or 1834?","answer":"1841.","docs":[2335,2102,2103]},

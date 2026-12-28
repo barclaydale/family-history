@@ -9,7 +9,7 @@ window.FH.places = [
   "lng": 16.45,
   "approx": true,
   "kind": "origin",
-  "blurb": "The town the family emigrated from in 1842, then in Prussian Silesia, today Wągrodno in southwestern Poland."
+  "blurb": "The town in Silesia (then part of Prussia) that the family left in 1842. It is now Wągrodno, in southwestern Poland."
  },
  {
   "id": "new-york-arrival",
@@ -19,7 +19,7 @@ window.FH.places = [
   "lng": -74.017,
   "approx": true,
   "kind": "travel",
-  "blurb": "Where Carl and Elizabeth Mueller landed with seven younger people on July 26, 1842, before traveling on to Milwaukee by way of the Great Lakes, about ten days."
+  "blurb": "Carl and Elizabeth Mueller arrived here with seven younger people on July 26, 1842. They then traveled to Milwaukee by way of the Great Lakes, which took about ten days."
  },
  {
   "id": "mueller-farm",
@@ -29,7 +29,7 @@ window.FH.places = [
   "lng": -87.939,
   "approx": true,
   "kind": "home",
-  "blurb": "Eighty acres in the east half of the southwest quarter of Section 6, Township 7 North, Range 22 East, bought August 25, 1842 for the family to farm — wheat, by family account. Parcels were sold off through the 1850s; what remained became Lot 23 of Koenemann's subdivision, the land two lawsuits were later fought over."
+  "blurb": "80 acres in the east half of the southwest quarter of Section 6, Township 7 North, Range 22 East, purchased on August 25, 1842. The family farmed the land and believes they grew wheat. Parcels were sold off throughout the 1850s. What was left became Lot 23 of Koenemann's subdivision, and there were two lawsuits over it."
  },
  {
   "id": "milwaukee-city",
@@ -39,7 +39,7 @@ window.FH.places = [
   "lng": -87.9065,
   "approx": false,
   "kind": "city",
-  "blurb": "Population about 1,700 when the family arrived in 1842, when Wisconsin was still a territory. The family's center of gravity for the next century and a half."
+  "blurb": "The population was about 1,700 when the family arrived in 1842, and Wisconsin was still a territory. Many in the family have lived here ever since."
  },
  {
   "id": "camp-sigel",
@@ -49,7 +49,7 @@ window.FH.places = [
   "lng": -87.92,
   "approx": true,
   "kind": "military",
-  "blurb": "Where the 9th Wisconsin Volunteer Infantry convened in Milwaukee in October 1861."
+  "blurb": "The 9th Wisconsin Volunteer Infantry convened here in October 1861."
  },
  {
   "id": "newtonia-mo",
@@ -59,7 +59,7 @@ window.FH.places = [
   "lng": -94.1719,
   "approx": false,
   "kind": "battle",
-  "blurb": "Battle of Newtonia, fall 1862, where JF William Mueller was shot in the right arm — a wound that ended his service."
+  "blurb": "JF William Mueller was shot in the right arm at the Battle of Newtonia in the fall of 1862. He was discharged because of the wound."
  },
  {
   "id": "chancellorsville-va",
@@ -69,7 +69,7 @@ window.FH.places = [
   "lng": -77.6422,
   "approx": false,
   "kind": "battle",
-  "blurb": "May 2, 1863. Both Julius and his brother Captain Robert Mueller fought here with the 26th Wisconsin; Robert was wounded."
+  "blurb": "May 2, 1863. Julius and his brother Captain Robert Mueller both fought here with the 26th Wisconsin, and Robert was wounded."
  },
  {
   "id": "gettysburg-pa",
@@ -109,7 +109,7 @@ window.FH.places = [
   "lng": -84.4036,
   "approx": false,
   "kind": "battle",
-  "blurb": "July 20, 1864. Captain Robert Edward Mueller was killed here; his brother Julius fought in the same battle and survived."
+  "blurb": "July 20, 1864. Captain Robert Edward Mueller was killed here. His brother Julius fought in the same battle and survived."
  },
  {
   "id": "marietta-national-cemetery",
@@ -119,7 +119,7 @@ window.FH.places = [
   "lng": -84.5499,
   "approx": false,
   "kind": "grave",
-  "blurb": "Where Captain Robert Mueller and Captain John Seemann — who died side by side at Peachtree Creek — are buried side by side."
+  "blurb": "Captain Robert Mueller and Captain John Seemann are buried here side by side. They were killed together at Peachtree Creek."
  },
  {
   "id": "averysboro-nc",
@@ -129,7 +129,7 @@ window.FH.places = [
   "lng": -78.6689,
   "approx": true,
   "kind": "battle",
-  "blurb": "March 1865. Weeks in cold, wet conditions here and at Bentonville left Julius Mueller seriously ill with the rheumatism that would eventually kill him."
+  "blurb": "March 1865. Julius Mueller spent weeks in cold, wet conditions here and at Bentonville and became ill with rheumatism."
  },
  {
   "id": "bentonville-nc",
@@ -149,7 +149,7 @@ window.FH.places = [
   "lng": -87.9867,
   "approx": false,
   "kind": "institution",
-  "blurb": "JF William Mueller was admitted in 1880. He died a year later while on furlough and is buried in the Home cemetery. F. Helen Mueller visited the soldiers here and brought young Anna Dietrich along."
+  "blurb": "JF William Mueller was admitted in 1880. He died a year later while on furlough and is buried in the Home cemetery. F. Helen Mueller visited the soldiers here and brought Anna Dietrich along."
  },
  {
   "id": "turner-hall-milwaukee",
@@ -159,7 +159,7 @@ window.FH.places = [
   "lng": -87.917,
   "approx": false,
   "kind": "venue",
-  "blurb": "Turnverein Hall, where the Comet Club often held its masquerade balls and theatre fundraisers. It still stands."
+  "blurb": "Also called Turnverein Hall. The Comet Club often held its masquerade balls and theatre fundraisers here. It still stands."
  },
  {
   "id": "comet-club-hall",
@@ -179,7 +179,7 @@ window.FH.places = [
   "lng": -88.2628,
   "approx": true,
   "kind": "retreat",
-  "blurb": "The club's place on Pewaukee Lake, bought about 1895. Member families each got a two-week allotment of vacation time here: a 20-mile, hour-long trip by train from Milwaukee, then a dray hired at the depot for the last mile. The main house, built in the early 1900s, still stands largely unchanged."
+  "blurb": "The club's place on Pewaukee Lake, purchased about 1895. Each family got a two-week allotment of vacation time. The trip was 20 miles and took about an hour by train from Milwaukee, and then they hired a dray at the depot for the last mile. The main house was built in the early 1900s and remains nearly unchanged."
  },
  {
   "id": "eh-pewaukee-property",
@@ -189,7 +189,7 @@ window.FH.places = [
   "lng": -88.2755,
   "approx": true,
   "kind": "home",
-  "blurb": "Bought in Anna's name on July 31, 1930 and sold June 15, 1945, after EH's death."
+  "blurb": "Purchased in Anna's name on July 31, 1930 and sold on June 15, 1945, after EH died."
  },
  {
   "id": "beaver-lake-ed",
@@ -199,7 +199,7 @@ window.FH.places = [
   "lng": -88.3855,
   "approx": true,
   "kind": "home",
-  "blurb": "Purchased in 1955. Ed photographed the Beaver Lake Dinghy races for nearly a decade."
+  "blurb": "Ed and Helen purchased the house in 1955. Ed did photography for the Beaver Lake Dinghy races for nearly a decade."
  },
  {
   "id": "beaver-lake-julie",
@@ -209,7 +209,7 @@ window.FH.places = [
   "lng": -88.39,
   "approx": true,
   "kind": "home",
-  "blurb": "Julie purchased the lot in May 1957; Bob Sr. moved into a second house on the property. The court ordered it sold during probate after Julie's death — it went for $120,000 on June 22, 1971."
+  "blurb": "Julie purchased the lot in May 1957, and Bob Sr. moved into a second house on the property. After Julie died, the court ordered it sold during probate. It sold for $120,000 on June 22, 1971."
  },
  {
   "id": "anna-46th-st",
@@ -219,7 +219,7 @@ window.FH.places = [
   "lng": -87.9745,
   "approx": true,
   "kind": "home",
-  "blurb": "Where the family's holidays were held for decades. The family moved here in 1944. Julie lived with Anna while running Mueller Engraving, and Ed and Helen had the neighboring flat."
+  "blurb": "The family held the holidays here for decades. They moved here in 1944. Julie lived with Anna while he ran Mueller Engraving, and Ed and Helen had the neighboring flat."
  },
  {
   "id": "eh-27th-st",
@@ -229,7 +229,7 @@ window.FH.places = [
   "lng": -87.947,
   "approx": true,
   "kind": "home",
-  "blurb": "EH and Anna's home from the 1920s until 1944. Shirley spent a year here recovering from polio, and the attic held the darkroom where the brothers processed film."
+  "blurb": "EH and Anna lived here from the 1920s until 1944. Shirley lived here for a year while she recovered from polio. The brothers had a dark room in the attic to process film."
  },
  {
   "id": "mueller-engraving-8th",
@@ -239,7 +239,7 @@ window.FH.places = [
   "lng": -87.922,
   "approx": true,
   "kind": "work",
-  "blurb": "Founded by Julie in 1948, with Ed owning a third and running sales. A 1956 fire, the building's fourth since 1949, destroyed much of it along with many fine art plates, about $200,000 in damage."
+  "blurb": "Julie and Ed started the company here in 1948. Julie owned 66 percent of the stock and Ed owned 33 percent and did sales. In 1956 a fire (the fourth in the building since 1949) destroyed much of it and many fine art plates, with about $200,000 in damage."
  },
  {
   "id": "mueller-krus-milwaukee-st",
@@ -249,7 +249,7 @@ window.FH.places = [
   "lng": -87.9065,
   "approx": true,
   "kind": "work",
-  "blurb": "After Mueller Engraving merged with Krus Co. in 1964, the renamed company moved here and grew to about 50 employees, with Julie as president and Ed as treasurer-secretary."
+  "blurb": "Mueller Engraving merged with Krus Co. in 1964, and the renamed company relocated here. It had about 50 employees. Julie was president and Ed was treasurer-secretary."
  },
  {
   "id": "highway-16-crash",
@@ -259,7 +259,7 @@ window.FH.places = [
   "lng": -88.31,
   "approx": true,
   "kind": "event",
-  "blurb": "Where Julie was killed instantly on July 22, 1970, driving to work."
+  "blurb": "Julie was killed here on July 22, 1970 while driving to work. He died instantly."
  },
  {
   "id": "st-joseph-mi",
@@ -269,7 +269,7 @@ window.FH.places = [
   "lng": -86.48,
   "approx": false,
   "kind": "event",
-  "blurb": "Where EH Mueller, 36, and Anna Dietrich, 17, were married by a justice of the peace on September 1, 1901, with no family present. Wisconsin's marriage age was 18."
+  "blurb": "EH Mueller (36) and Anna Dietrich (17) were married here by a justice of the peace on September 1, 1901, with no family present. The marriage age in Wisconsin was 18."
  },
  {
   "id": "los-angeles-ca",
@@ -279,7 +279,7 @@ window.FH.places = [
   "lng": -118.2437,
   "approx": false,
   "kind": "event",
-  "blurb": "Where Julie married Genevieve Strong on November 30, 1957."
+  "blurb": "Julie married Genevieve Strong here on November 30, 1957."
  },
  {
   "id": "oshkosh-wi",
@@ -289,7 +289,7 @@ window.FH.places = [
   "lng": -88.5426,
   "approx": false,
   "kind": "event",
-  "blurb": "Site of the 41st Wisconsin GAR encampment in 1907, where Captain Robert Mueller's pocketbook — picked up on the Peachtree Creek battlefield 43 years earlier — was returned to his widow."
+  "blurb": "The 41st encampment of the Wisconsin GAR was held here in 1907. Captain Robert Mueller's pocketbook, which was picked up on the battlefield at Peachtree Creek 43 years earlier, was given to his widow."
  },
  {
   "id": "waupaca-wi",
@@ -299,7 +299,7 @@ window.FH.places = [
   "lng": -89.0857,
   "approx": true,
   "kind": "institution",
-  "blurb": "The Julius Mueller Circle of the Ladies of the GAR was founded by F. Helen Mueller, who supported a room in Marston Hall here, which housed soldiers and their wives through illness."
+  "blurb": "F. Helen Mueller, who founded the Julius Mueller Circle of the Ladies of the GAR, supported a room in Marston Hall here. The hall provided accommodations for soldiers and their wives when they were ill."
  },
  {
   "id": "west-allis-st-matthias",
@@ -309,7 +309,7 @@ window.FH.places = [
   "lng": -88.007,
   "approx": true,
   "kind": "event",
-  "blurb": "Where Anna Dietrich Mueller married George M. Memmel on June 3, 1959."
+  "blurb": "Anna Dietrich Mueller married George M. Memmel here on June 3, 1959."
  },
  {
   "id": "layton-school-of-art",
@@ -319,7 +319,7 @@ window.FH.places = [
   "lng": -87.91,
   "approx": true,
   "kind": "school",
-  "blurb": "Where Ed and Art studied. Julie, George, and Charles went to lithography school instead."
+  "blurb": "Ed and Art went to school here. Julie, George, and Charles went to lithography school."
  },
  {
   "id": "northwestern-dental",
@@ -329,7 +329,7 @@ window.FH.places = [
   "lng": -87.6215,
   "approx": true,
   "kind": "school",
-  "blurb": "Where George trained as a dentist, paying his education back by teaching dentistry in Texas and Arkansas during the war."
+  "blurb": "George went to dental school here. He taught dentistry in Texas and Arkansas during the war to pay off his education."
  },
  {
   "id": "manchester-england",
@@ -339,7 +339,7 @@ window.FH.places = [
   "lng": -2.2426,
   "approx": false,
   "kind": "military",
-  "blurb": "Where Julie was in July 1944, before he was moved to the 1st European Civil Affairs Regiment."
+  "blurb": "Julie was here in July 1944, before he was moved to the 1st European Civil Affairs Regiment."
  },
  {
   "id": "normandy-france",
@@ -349,7 +349,7 @@ window.FH.places = [
   "lng": -0.6,
   "approx": true,
   "kind": "military",
-  "blurb": "Julie's unit moved into France following the Normandy invasion, then on into Belgium and Germany — sixteen months overseas in all."
+  "blurb": "Julie's unit moved into France following the Normandy Invasion, then into Belgium and Germany. He was overseas for 16 months."
  },
  {
   "id": "san-diego-ca",
@@ -409,7 +409,7 @@ window.FH.places = [
   "lng": -87.96,
   "approx": true,
   "kind": "home",
-  "blurb": "280 acres of government land bought on August 19, 1842, six days before the farm deed. No record shows the family living here."
+  "blurb": "280 acres of government land purchased on August 19, 1842, six days before the farm. No record shows that the family lived here."
  },
  {
   "id": "cassville-ga",
@@ -429,7 +429,7 @@ window.FH.places = [
   "lng": -93.99,
   "approx": true,
   "kind": "home",
-  "blurb": "Agnes Feuser Mueller, Captain Robert's widow, died here at 88 at a sister's home."
+  "blurb": "Agnes Feuser Mueller, Captain Robert's widow, died here at age 88 at her sister's home."
  },
  {
   "id": "st-paul-mn",
@@ -439,7 +439,7 @@ window.FH.places = [
   "lng": -93.09,
   "approx": true,
   "kind": "city",
-  "blurb": "Where Anna's father, the wood carver Andreas Dietrich, settled, and where her half-brother Andrew spent part of his boyhood."
+  "blurb": "Anna's father, the wood carver Andreas Dietrich, moved here. Her half-brother Andrew lived here for part of his childhood."
  },
  {
   "id": "timonium-md",
@@ -449,7 +449,7 @@ window.FH.places = [
   "lng": -76.6197,
   "approx": true,
   "kind": "home",
-  "blurb": "Anna's last home, with her daughter Eileen Ebmeier's family, from 1965."
+  "blurb": "Anna lived here with her daughter Eileen Ebmeier's family from 1965. It was her last home."
  },
  {
   "id": "holy-cross-cemetery-milwaukee",
@@ -469,7 +469,7 @@ window.FH.places = [
   "lng": -88.025,
   "approx": true,
   "kind": "institution",
-  "blurb": "The county children's home where Gertrude Wagner Poetz worked for some thirty years. The administration building still stands."
+  "blurb": "Gertrude Wagner Poetz worked at this county children's home for about thirty years. The administration building still stands."
  },
  {
   "id": "cherry-street-milwaukee",
@@ -489,7 +489,7 @@ window.FH.places = [
   "lng": -87.9425,
   "approx": true,
   "kind": "grave",
-  "blurb": "Helena Mueller bought a lot here on August 2, 1886, the day her husband Julius was buried. Edward's little son, Helena, John and Amanda Saxer, and Charles were later laid beside him."
+  "blurb": "Helena Mueller bought a lot here on August 2, 1886, the day her husband Julius was buried. Edward's little son, Helena, John and Amanda Saxer, and Charles were later buried there too."
  },
  {
   "id": "doremus-laundry-chicago",
@@ -509,7 +509,7 @@ window.FH.places = [
   "lng": -87.918,
   "approx": true,
   "kind": "work",
-  "blurb": "Dorothy Dentinger Thomas remembered that her bachelor uncle Charlie Mueller kept a saloon in the old Haymarket."
+  "blurb": "Dorothy Dentinger Thomas remembered that her uncle Charlie Mueller, a bachelor, had a saloon in the old Haymarket."
  },
  {
   "id": "chicago-kilroy",
@@ -519,7 +519,7 @@ window.FH.places = [
   "lng": -87.6298,
   "approx": true,
   "kind": "home",
-  "blurb": "Home of Julius S. Mueller, who became Julius Kilroy. His Milwaukee nieces and nephews saw him here on visits."
+  "blurb": "Julius S. Mueller lived here and changed his name to Julius Kilroy. His nieces and nephews from Milwaukee came to visit him."
  },
  {
   "id": "dawson-city-yukon",
@@ -529,7 +529,7 @@ window.FH.places = [
   "lng": -139.43,
   "approx": true,
   "kind": "work",
-  "blurb": "The Klondike gold rush town where Helen Leinss's father was a miner in 1901."
+  "blurb": "Helen Leinss's father was a miner in this gold rush town in 1901."
  },
  {
   "id": "spokane-wa",
@@ -539,7 +539,7 @@ window.FH.places = [
   "lng": -117.43,
   "approx": true,
   "kind": "city",
-  "blurb": "Where Charles Leinss and Mary Kosmatsch married in 1906 and where Helen was born in 1907."
+  "blurb": "Charles Leinss and Mary Kosmatsch were married here in 1906, and Helen was born here in 1907."
  },
  {
   "id": "mcgregor-ia",
@@ -549,7 +549,7 @@ window.FH.places = [
   "lng": -91.18,
   "approx": true,
   "kind": "event",
-  "blurb": "The Mississippi River town where Ed Mueller and Helen Leinss eloped in 1927."
+  "blurb": "Ed Mueller and Helen Leinss eloped here in 1927. It is a town on the Mississippi River."
  },
  {
   "id": "marenisco-mi",
@@ -559,7 +559,7 @@ window.FH.places = [
   "lng": -89.69,
   "approx": true,
   "kind": "work",
-  "blurb": "Ed's post with the Civilian Conservation Corps in the 1930s."
+  "blurb": "Ed was here with the Civilian Conservation Corps in the 1930s."
  },
  {
   "id": "camp-grant-il",
@@ -579,7 +579,7 @@ window.FH.places = [
   "lng": -76.13,
   "approx": true,
   "kind": "military",
-  "blurb": "Where Julie trained with the Ordnance Department in early 1944."
+  "blurb": "Julie trained here with the Ordnance Department in early 1944."
  },
  {
   "id": "shrivenham-england",
@@ -589,7 +589,7 @@ window.FH.places = [
   "lng": -1.65,
   "approx": true,
   "kind": "military",
-  "blurb": "Where Julie joined the 1st European Civil Affairs Regiment in July 1944."
+  "blurb": "Julie joined the 1st European Civil Affairs Regiment here in July 1944."
  },
  {
   "id": "valognes-france",
@@ -619,7 +619,7 @@ window.FH.places = [
   "lng": 1.985,
   "approx": true,
   "kind": "military",
-  "blurb": "Where Julie returned to his company on September 5, 1944."
+  "blurb": "Julie returned to his company here on September 5, 1944."
  },
  {
   "id": "waldniel-germany",
@@ -629,7 +629,7 @@ window.FH.places = [
   "lng": 6.27,
   "approx": true,
   "kind": "military",
-  "blurb": "Where Julie was stationed with a military government detachment in the spring of 1945."
+  "blurb": "Julie was stationed here with a military government detachment in the spring of 1945."
  },
  {
   "id": "leesburg-fl",
@@ -639,7 +639,7 @@ window.FH.places = [
   "lng": -81.88,
   "approx": true,
   "kind": "home",
-  "blurb": "Where Ed and Helen lived from 1990."
+  "blurb": "Ed and Helen lived here from 1990."
  },
  {
   "id": "racine-wi",
@@ -649,7 +649,7 @@ window.FH.places = [
   "lng": -87.7829,
   "approx": true,
   "kind": "home",
-  "blurb": "Julius Mueller and Helena Alter married here in 1862. Eighty years later Art and Eileen Mueller made their home here, with his studio in the basement."
+  "blurb": "Julius Mueller and Helena Alter were married here in 1862. Eighty years later, Art and Eileen Mueller lived here, and Art had his studio in the basement."
  },
  {
   "id": "las-vegas-nv",
@@ -659,7 +659,7 @@ window.FH.places = [
   "lng": -115.1398,
   "approx": true,
   "kind": "home",
-  "blurb": "George Mueller practiced dentistry and showed his paintings here, and he and Betty raised their seven children."
+  "blurb": "George Mueller practiced dentistry and showed his paintings here. He and Betty had seven children."
  },
  {
   "id": "camp-sibert-al",
@@ -669,7 +669,7 @@ window.FH.places = [
   "lng": -86.13,
   "approx": true,
   "kind": "military",
-  "blurb": "The Army's training camp for chemical warfare troops, where Ken Ebmeier trained in 1943."
+  "blurb": "The Army trained chemical warfare troops here. Ken Ebmeier was here in 1943."
  },
  {
   "id": "st-sebastian-milwaukee",
@@ -679,7 +679,7 @@ window.FH.places = [
   "lng": -87.979,
   "approx": true,
   "kind": "event",
-  "blurb": "The church where Shirley Mueller and Dr. Eugene Ebel married on September 3, 1952."
+  "blurb": "Shirley Mueller and Dr. Eugene Ebel were married at this church on September 3, 1952."
  },
  {
   "id": "mount-mary-college",
@@ -689,7 +689,7 @@ window.FH.places = [
   "lng": -88.03,
   "approx": true,
   "kind": "school",
-  "blurb": "The college where Shirley Mueller trained as an occupational therapist."
+  "blurb": "Shirley Mueller trained as an occupational therapist here."
  },
  {
   "id": "spring-hill-college",
@@ -699,7 +699,7 @@ window.FH.places = [
   "lng": -88.137,
   "approx": true,
   "kind": "school",
-  "blurb": "The Jesuit college Bim Mueller attended, and the chapel where he and Carol Harkey married in 1955."
+  "blurb": "Bim Mueller went to college here, and he and Carol Harkey were married in the chapel in 1955."
  },
  {
   "id": "clark-air-base",
@@ -709,7 +709,7 @@ window.FH.places = [
   "lng": 120.56,
   "approx": true,
   "kind": "military",
-  "blurb": "The base where Dr. Eugene Ebel served in the hospital in 1953 and 1954."
+  "blurb": "Dr. Eugene Ebel worked in the hospital here in 1953 and 1954."
  },
  {
   "id": "manila-philippines",
@@ -719,7 +719,7 @@ window.FH.places = [
   "lng": 120.97,
   "approx": true,
   "kind": "military",
-  "blurb": "Eugene Ebel's first Air Force post overseas, and the port from which the family sailed home in 1954."
+  "blurb": "Eugene Ebel's first Air Force assignment overseas was here, and the family sailed home from here in 1954."
  },
  {
   "id": "st-louis-mo",
@@ -729,7 +729,7 @@ window.FH.places = [
   "lng": -90.199,
   "approx": true,
   "kind": "home",
-  "blurb": "Eugene Ebel's hometown, where he and Shirley raised their family."
+  "blurb": "Eugene Ebel was from here, and he and Shirley raised their family here."
  },
  {
   "id": "memphis-naval-hospital",
@@ -739,43 +739,43 @@ window.FH.places = [
   "lng": -89.87,
   "approx": true,
   "kind": "military",
-  "blurb": "The Navy hospital where Eugene Ebel worked on the wards in 1943."
+  "blurb": "Eugene Ebel worked on the wards of this Navy hospital in 1943."
  }
 ];
 window.FH.presence = [
-{"personIds":["charles-gottfried-mueller","elisabeth-elgner","august-mueller","jf-william-mueller","amalia-louise-mueller","julius-mueller-sr","paulina-mueller","robert-edward-mueller-captain"],"placeId":"wagrodno-silesia","startYear":1789,"endYear":1842,"label":"Home before emigrating","kind":"origin","src":[[2068,"proof","Passenger list puts all of them in Wangten","passenger-list-1842","record"],["deck","mention","Family history slides say so","family-research","research"]],"r":"The 1842 list proves Wangten as their home then; that Carl was born there in 1789 rests on family research.","rk":"limit"},
+{"personIds":["charles-gottfried-mueller","elisabeth-elgner","august-mueller","jf-william-mueller","amalia-louise-mueller","julius-mueller-sr","paulina-mueller","robert-edward-mueller-captain"],"placeId":"wagrodno-silesia","startYear":1789,"endYear":1842,"label":"Home before emigrating","kind":"origin","src":[[2068,"proof","Passenger list puts all of them in Wangten","passenger-list-1842","record"],["deck","mention","Family history slides say so","family-research","research"]],"r":"The 1842 list proves Wangten as their home then. That Carl was born there in 1789 rests on family research.","rk":"limit"},
 {"personIds":["charles-gottfried-mueller","elisabeth-elgner","august-mueller","jf-william-mueller","amalia-louise-mueller","julius-mueller-sr","paulina-mueller","robert-edward-mueller-captain"],"placeId":"new-york-arrival","startYear":1842,"endYear":1842,"label":"Landed in New York, July 26, 1842","kind":"travel","src":[[2068,"proof","Names every person in this record","passenger-list-1842","record"],[2067,"proof","Index card: Carl Moller, 52, farmer, ship Stephani, New York, 7-26-1842","passenger-list-1842","record"],["deck","mention","Family history slides say so","family-research","research"]]},
 {"personIds":["charles-gottfried-mueller"],"placeId":"mueller-farm","startYear":1842,"endYear":1863,"label":"Farmed the 80 acres until his death","kind":"lived","src":[[254,"proof","Brown to Charles Miller, east half SW quarter Section 6, 25 Aug 1842","deed-1842","record"],[2092,"proof","Charles Miller, 61, farmer","census-1850","record"],[2093,"proof","Carl Miller, 71, farmer","census-1860-farm","record"],["deck","mention","Family history slides say so","family-research","research"]]},
 {"personIds":["elisabeth-elgner"],"placeId":"mueller-farm","startYear":1842,"endYear":1885,"label":"Lived on the farm","kind":"lived","src":[[2092,"proof","Elizabeth, 51, on the farm","census-1850","record"],[2093,"proof","Elizabeth, 61, on the farm","census-1860-farm","record"],["deck","mention","Family history slides say so","family-research","research"]],"r":"In 1870 she was living with her daughter Louise Hannig in Milwaukee, and the court says a tenant held the land for her.","rk":"limit","rd":[2177]},
 {"personIds":["august-mueller","jf-william-mueller","amalia-louise-mueller","julius-mueller-sr","paulina-mueller","robert-edward-mueller-captain"],"placeId":"mueller-farm","startYear":1842,"endYear":1860,"label":"Grew up on the farm","kind":"lived","src":[[2092,"proof","August, Julius, Paulina, Robert on the farm in 1850","census-1850","record"],[2093,"proof","Julius and Robert still there in 1860","census-1860-farm","record"],["deck","mention","Family history slides say so","family-research","research"]],"r":"JF William and Louise are not in the 1850 farm household, so they had left by then.","rk":"limit"},
 {"personIds":["johan-gottfried-carl-mueller","christiana-henriette-boothe"],"placeId":"milwaukee-city","startYear":1850,"endYear":1875,"label":"Lived in Milwaukee","kind":"lived","src":[[2179,"proof","Ninth Ward, Milwaukee, 1860","census-1860-charles-g","record"],[2178,"proof","Milwaukee, 1870","census-1870-charles-g","record"],[1802,"proof","Homestead in the Tenth Ward at his death","charles-g-probate","record"],["deck","mention","Family history slides say so","family-research","research"]],"r":"In 1850 they were still on the farm outside the city.","rk":"limit","rd":[2092]},
 {"personIds":["jf-william-mueller"],"placeId":"camp-sigel","startYear":1861,"endYear":1861,"label":"Mustered into the 9th Wisconsin, October 26, 1861","kind":"military","src":[["deck","mention","Slides give Camp Sigel, 26 October 1861","family-research","research"],[2151,"mention","Enlisted at Milwaukee, October 14, 1861","soldiers-home-register","record"]]},
-{"personIds":["jf-william-mueller"],"placeId":"newtonia-mo","startYear":1862,"endYear":1862,"label":"Shot in the right arm; discharged with disability","kind":"battle","src":[[2153,"proof","Wounded in action at Newtonia, Mo.","9th-wis-roll","record"],[2151,"mention","Gunshot wound right arm","soldiers-home-register","record"],["deck","mention","Family history slides say so","family-research","research"]]},
-{"personIds":["jf-william-mueller"],"placeId":"milwaukee-city","startYear":1863,"endYear":1880,"label":"Home on a pension, working as a laborer and carpenter","kind":"lived","src":[[2151,"mention","Soldiers Home register: carpenter","soldiers-home-register","record"],[2187,"proof","Will Miller, 46, in Milwaukee","census-1870-william","record"],[2188,"proof","W. Mueller, 54, in Milwaukee","census-1880-william","record"],[905,"proof","Invalid pension filed 16 February 1863","jfw-pension","record"],["deck","mention","Slides say wheat buyer","family-research","research"],[null,"mention","Family: he likely did all three jobs during his life","family-research","memory"]],"r":"The censuses say laborer and the Soldiers Home says carpenter. The slides say wheat buyer; he was a grain dealer in 1860, and the family believes he did all three.","rk":"answered","rd":["deck"]},
-{"personIds":["jf-william-mueller"],"placeId":"soldiers-home-milwaukee","startYear":1880,"endYear":1881,"label":"Admitted to the Soldiers Home; he died on furlough in 1881","kind":"institution","src":[[2151,"proof","Admitted September 1880; buried in Home Cemetery","soldiers-home-register","record"],["deck","mention","Family history slides say so","family-research","research"]]},
+{"personIds":["jf-william-mueller"],"placeId":"newtonia-mo","startYear":1862,"endYear":1862,"label":"Shot in the right arm. Discharged with disability","kind":"battle","src":[[2153,"proof","Wounded in action at Newtonia, Mo.","9th-wis-roll","record"],[2151,"mention","Gunshot wound right arm","soldiers-home-register","record"],["deck","mention","Family history slides say so","family-research","research"]]},
+{"personIds":["jf-william-mueller"],"placeId":"milwaukee-city","startYear":1863,"endYear":1880,"label":"Home on a pension, working as a laborer and carpenter","kind":"lived","src":[[2151,"mention","Soldiers Home register: carpenter","soldiers-home-register","record"],[2187,"proof","Will Miller, 46, in Milwaukee","census-1870-william","record"],[2188,"proof","W. Mueller, 54, in Milwaukee","census-1880-william","record"],[905,"proof","Invalid pension filed 16 February 1863","jfw-pension","record"],["deck","mention","Slides say wheat buyer","family-research","research"],[null,"mention","Family: he likely did all three jobs during his life","family-research","memory"]],"r":"The censuses say laborer and the Soldiers Home says carpenter. The slides say wheat buyer. He was a grain dealer in 1860, and the family believes he did all three.","rk":"answered","rd":["deck"]},
+{"personIds":["jf-william-mueller"],"placeId":"soldiers-home-milwaukee","startYear":1880,"endYear":1881,"label":"Admitted to the Soldiers Home. He died on furlough in 1881","kind":"institution","src":[[2151,"proof","Admitted September 1880; buried in Home Cemetery","soldiers-home-register","record"],["deck","mention","Family history slides say so","family-research","research"]]},
 {"personIds":["julius-mueller-sr","robert-edward-mueller-captain"],"placeId":"milwaukee-city","startYear":1862,"endYear":1862,"label":"Enlisted with the 26th Wisconsin, the \"Milwaukee Guards\"","kind":"military","src":[[2123,"proof","Enlisted Milwaukee August 1862, Company C","state-roll-julius","record"],[2171,"proof","Enlisted Milwaukee August 18 1862","state-roll-robert","record"],["deck","mention","Family history slides say so","family-research","research"]]},
-{"personIds":["julius-mueller-sr","robert-edward-mueller-captain"],"placeId":"chancellorsville-va","startYear":1863,"endYear":1863,"label":"Battle of Chancellorsville, May 2, 1863 — Robert wounded","kind":"battle","src":[[2171,"proof","Wounded at Chancellorsville May 2 1863","state-roll-robert","record"],[2123,"proof","Battles include Chancellorsville","state-roll-julius","record"],["deck","mention","Family history slides say so","family-research","research"]]},
+{"personIds":["julius-mueller-sr","robert-edward-mueller-captain"],"placeId":"chancellorsville-va","startYear":1863,"endYear":1863,"label":"Battle of Chancellorsville, May 2, 1863 (Robert wounded)","kind":"battle","src":[[2171,"proof","Wounded at Chancellorsville May 2 1863","state-roll-robert","record"],[2123,"proof","Battles include Chancellorsville","state-roll-julius","record"],["deck","mention","Family history slides say so","family-research","research"]]},
 {"personIds":["julius-mueller-sr"],"placeId":"gettysburg-pa","startYear":1863,"endYear":1863,"label":"Battle of Gettysburg, July 1–2, 1863","kind":"battle","src":[[2123,"proof","Battles include Gettysburg","state-roll-julius","record"],[2114,"mention","Present with the company to October 1863","wardept-1882","record"],["deck","mention","Family history slides say so","family-research","research"]]},
 {"personIds":["julius-mueller-sr"],"placeId":"chattanooga-tn","startYear":1863,"endYear":1863,"label":"Chattanooga campaign","kind":"battle","src":[[2123,"proof","Battles include Wauhatchie, near Chattanooga","state-roll-julius","record"],["deck","mention","Family history slides say so","family-research","research"]],"r":"He was at Wauhatchie in October 1863 but on recruiting duty in Milwaukee from November, so he probably missed Missionary Ridge.","rk":"limit"},
-{"personIds":["julius-mueller-sr"],"placeId":"milwaukee-city","startYear":1864,"endYear":1864,"label":"Recruiting term, January–March 1864","kind":"military","src":[[2114,"proof","Absent on recruiting duty at Milwaukee, to April 30 1864","wardept-1882","record"],[2123,"proof","Detached recruiting November 1863 to April 1864","state-roll-julius","record"],["deck","mention","Family history slides say so","family-research","research"]],"r":"Army reports have him recruiting from November 1863 through April 1864; a roster book says January 1 to February 27, 1864.","rk":"fixed","rd":[2351]},
+{"personIds":["julius-mueller-sr"],"placeId":"milwaukee-city","startYear":1864,"endYear":1864,"label":"Recruiting term, January–March 1864","kind":"military","src":[[2114,"proof","Absent on recruiting duty at Milwaukee, to April 30 1864","wardept-1882","record"],[2123,"proof","Detached recruiting November 1863 to April 1864","state-roll-julius","record"],["deck","mention","Family history slides say so","family-research","research"]],"r":"Army reports have him recruiting from November 1863 through April 1864. A roster book says January 1 to February 27, 1864.","rk":"fixed","rd":[2351]},
 {"personIds":["julius-mueller-sr"],"placeId":"atlanta-ga","startYear":1864,"endYear":1864,"label":"Atlanta campaign under Sherman","kind":"battle","src":[[2123,"proof","Kenesaw Mountain, Peach Tree Creek, Atlanta","state-roll-julius","record"],[2114,"proof","Present from May 1864; regiment at Atlanta September 30","wardept-1882","record"],["deck","mention","Family history slides say so","family-research","research"]]},
-{"personIds":["julius-mueller-sr","robert-edward-mueller-captain"],"placeId":"peachtree-creek-ga","startYear":1864,"endYear":1864,"label":"Battle of Peachtree Creek, July 20, 1864 — Robert killed in action","kind":"battle","src":[[2176,"proof","Robert killed at Peach Tree Creek July 20 1864","adjutant-general-1864","record"],[2123,"proof","Julius's battles include Peach Tree Creek","state-roll-julius","record"],["deck","mention","Family history slides say so","family-research","research"]]},
+{"personIds":["julius-mueller-sr","robert-edward-mueller-captain"],"placeId":"peachtree-creek-ga","startYear":1864,"endYear":1864,"label":"Battle of Peachtree Creek, July 20, 1864 (Robert killed in action)","kind":"battle","src":[[2176,"proof","Robert killed at Peach Tree Creek July 20 1864","adjutant-general-1864","record"],[2123,"proof","Julius's battles include Peach Tree Creek","state-roll-julius","record"],["deck","mention","Family history slides say so","family-research","research"]]},
 {"personIds":["robert-edward-mueller-captain"],"placeId":"marietta-national-cemetery","startYear":1864,"endYear":1864,"label":"Buried beside Captain John Seemann","kind":"grave","src":[[343,"mention","Worn stone 2291: Mueller, Wis.","marietta-stone-2291","record"],[344,"mention","Stone 2290: Captain John P. Seeman","marietta-stone-2290","record"],[321,"mention","Grave record: Marietta, section B, grave 2291","suvcw-graves","record"],[2168,"mention","Captain buried in national cemetery near Atlanta","agnes-obituary","newspaper"],["deck","mention","Family history slides say so","family-research","research"]]},
-{"personIds":["julius-mueller-sr"],"placeId":"averysboro-nc","startYear":1865,"endYear":1865,"label":"Battle of Averasboro; weeks in cold, wet conditions","kind":"battle","src":[[2113,"proof","Regiment stood in water at Averysboro, March 1865","julius-pension-1880","record"],[2123,"proof","Battles include Averysboro","state-roll-julius","record"],["deck","mention","Family history slides say so","family-research","research"]]},
+{"personIds":["julius-mueller-sr"],"placeId":"averysboro-nc","startYear":1865,"endYear":1865,"label":"Battle of Averasboro. Weeks in cold, wet conditions","kind":"battle","src":[[2113,"proof","Regiment stood in water at Averysboro, March 1865","julius-pension-1880","record"],[2123,"proof","Battles include Averysboro","state-roll-julius","record"],["deck","mention","Family history slides say so","family-research","research"]]},
 {"personIds":["julius-mueller-sr"],"placeId":"bentonville-nc","startYear":1865,"endYear":1865,"label":"Battle of Bentonville","kind":"battle","src":[[2113,"proof","Rheumatism contracted at Averysboro and Bentonville","julius-pension-1880","record"],[2123,"proof","Battles include Bentonville","state-roll-julius","record"],["deck","mention","Family history slides say so","family-research","research"]]},
-{"personIds":["julius-mueller-sr"],"placeId":"milwaukee-city","startYear":1865,"endYear":1886,"label":"Home from the war; constable and fire watchman","kind":"lived","src":[[1465,"proof","Constable, 2d ward, res. 424 Poplar, 1870","directory-1870","book"],[2115,"proof","1880 census: Mueller, watchman","census-1880-julius","record"],[2118,"proof","Born Feb 28 1836, died July 31 1886; parents Charles and Elizabeth","julius-death-1886","record"],["deck","mention","Family history slides say so","family-research","research"]]},
-{"personIds":["frances-helena-alter"],"placeId":"milwaukee-city","startYear":1862,"endYear":1921,"label":"Midwife; founded the Julius Mueller Circle of the Ladies of the GAR","kind":"lived","src":[[1042,"proof","Midwife in Milwaukee nearly 33 years","midwife-application","record"],[2487,"proof","Circle No. 20 organized by Mrs. Helen Mueller","sentinel-1910-11","newspaper"],[2102,"proof","1900 census: midwife","census-1900-helen","record"],["deck","mention","Family history slides say so","family-research","research"]]},
+{"personIds":["julius-mueller-sr"],"placeId":"milwaukee-city","startYear":1865,"endYear":1886,"label":"Home from the war. Constable and fire watchman","kind":"lived","src":[[1465,"proof","Constable, 2d ward, res. 424 Poplar, 1870","directory-1870","book"],[2115,"proof","1880 census: Mueller, watchman","census-1880-julius","record"],[2118,"proof","Born Feb 28 1836, died July 31 1886; parents Charles and Elizabeth","julius-death-1886","record"],["deck","mention","Family history slides say so","family-research","research"]]},
+{"personIds":["frances-helena-alter"],"placeId":"milwaukee-city","startYear":1862,"endYear":1921,"label":"Midwife. Founded the Julius Mueller Circle of the Ladies of the GAR","kind":"lived","src":[[1042,"proof","Midwife in Milwaukee nearly 33 years","midwife-application","record"],[2487,"proof","Circle No. 20 organized by Mrs. Helen Mueller","sentinel-1910-11","newspaper"],[2102,"proof","1900 census: midwife","census-1900-helen","record"],["deck","mention","Family history slides say so","family-research","research"]]},
 {"personIds":["frances-helena-alter","anna-dietrich"],"placeId":"soldiers-home-milwaukee","startYear":1895,"endYear":1905,"label":"Visited the veterans at the Soldiers Home","kind":"visit","src":[["deck","mention","Family history slides say so","family-research","research"],[367,"mention","A grandson recalled Grandma taking him on visiting day","comet-stories","memory"]]},
 {"personIds":["frances-helena-alter"],"placeId":"waupaca-wi","startYear":1890,"endYear":1921,"label":"Raised money for a room at the Waupaca Home","kind":"support","src":[[2122,"proof","Widow supporting a room of Marston Hall, Waupaca Home","history-of-wisconsin","book"],[2487,"proof","Placing a library in the Waupaca home","sentinel-1910-11","newspaper"],["deck","mention","Family history slides say so","family-research","research"]]},
 {"personIds":["agnes-feuser"],"placeId":"oshkosh-wi","startYear":1907,"endYear":1907,"label":"Received her husband's pocketbook, 43 years after his death","kind":"event","src":[[2514,"proof","Pocketbook presented to Captain Mueller's widow at Oshkosh","pocketbook-1907","newspaper"],["deck","mention","Family history slides say so","family-research","research"]]},
 {"personIds":["eh-mueller"],"placeId":"milwaukee-city","startYear":1864,"endYear":1864,"label":"Born at 561 3rd Street","kind":"lived","src":[[2199,"proof","Birth registration names him, his parents and 561 3rd Street","2199","record"]],"r":"The family confirms 561 3rd Street, as his birth record says. The family history slides had said he was born on the farm.","rk":"answered"},
-{"personIds":["eh-mueller"],"placeId":"milwaukee-city","startYear":1867,"endYear":1944,"label":"A series of Milwaukee addresses across eighty years","kind":"lived","src":[[2102,"proof","1900 census, 710 Walnut: Helen Mueller with Edward (plumber), Elenora, Charles, Helen","2102","record"],[2200,"proof","His letter, 18 July 1921, Register of Deeds letterhead, home 2447 Grand Ave.","2200","record"],[1383,"mention","1940 card: 2352 N. 27 Street","draft-card-julius-1940","record"],[862,"proof","Obituary, 3 Sept 1944: died yesterday at St. Joseph's Hospital, of 2166 N. 46th St.","eh-obituary-1944","newspaper"],["deck","mention","Lists his addresses","family-research","research"]],"r":"The family confirms 561 3rd Street, as his birth record says. The family history slides had said he was born on the farm.","rk":"answered"},
+{"personIds":["eh-mueller"],"placeId":"milwaukee-city","startYear":1867,"endYear":1944,"label":"Lived at several Milwaukee addresses over eighty years","kind":"lived","src":[[2102,"proof","1900 census, 710 Walnut: Helen Mueller with Edward (plumber), Elenora, Charles, Helen","2102","record"],[2200,"proof","His letter, 18 July 1921, Register of Deeds letterhead, home 2447 Grand Ave.","2200","record"],[1383,"mention","1940 card: 2352 N. 27 Street","draft-card-julius-1940","record"],[862,"proof","Obituary, 3 Sept 1944: died yesterday at St. Joseph's Hospital, of 2166 N. 46th St.","eh-obituary-1944","newspaper"],["deck","mention","Lists his addresses","family-research","research"]],"r":"The family confirms 561 3rd Street, as his birth record says. The family history slides had said he was born on the farm.","rk":"answered"},
 {"personIds":["eh-mueller","anna-dietrich"],"placeId":"st-joseph-mi","startYear":1901,"endYear":1901,"label":"Married before a justice of the peace, September 1, 1901","kind":"event","src":[["deck","mention","Married Sept 1, 1901 in St. Joseph, MI","family-research","research"],[287,"mention","Second marriage to Anna Dietrich, 1 September 1901","history-of-wisconsin-1914","book"],[null,"mention","Family: marriage record says September 1, 1901","eh-anna-marriage-record","record"]],"r":"The family confirms September 1 from the marriage record. One family write-up says September 15, and Annie remembered the end of September.","rk":"answered","rd":[2352,1901]},
 {"personIds":["eh-mueller","john-saxer"],"placeId":"comet-club-hall","startYear":1899,"endYear":1925,"label":"Comet Benevolent Society hall","kind":"club","src":[[832,"mention","1899: society moved to Third and Chestnut","journal-1899-10","newspaper"],[836,"mention","1900: Saxer won a prize at the society's rooms","journal-1900-03","newspaper"],[859,"mention","1915: Saxer president, Mueller vice president","sentinel-1915","newspaper"],["deck","mention","Hall at 3rd and Chestnut","family-research","research"]],"c":"The club rented or used the fourth floor of a bank building, and a January 1910 notice places it at Third and State.","q":"comet-hall"},
 {"personIds":["eh-mueller","john-saxer"],"placeId":"turner-hall-milwaukee","startYear":1886,"endYear":1925,"label":"Comet Club masquerade balls and theatre fundraisers","kind":"club","src":[[854,"mention","1910: John Saxer at the ball in West Side Turn hall","sentinel-1910-01","newspaper"],[823,"mention","1894 ball at West Side Turner hall","journal-1894","newspaper"],[1925,"mention","January 1901 ball at West Side Turn Hall","comet-flyer-1900","record"],["deck","mention","Balls and fundraisers at Turner Hall","family-research","research"]],"r":"The October entertainments were at Liedertafel Hall and the 1912 ball at the Auditorium.","rk":"limit","rd":[832,851]},
 {"personIds":["eh-mueller","anna-dietrich","robert-edward-mueller-sr","edward-albert-mueller-sr","julius-theodore-mueller","arthur-andrew-mueller","charles-benjamin-mueller","george-alfred-mueller","eileen-anne-mueller"],"placeId":"comet-club-pewaukee","startYear":1902,"endYear":1925,"label":"Two-week summer allotments at the Comet Club's lake place","kind":"retreat","src":[[367,"mention","Two week allotment at the Comet clubhouse","comet-stories","memory"],[362,"mention","Art's memories of the clubhouse","art-letter-1983","record"],[2350,"mention","Ed Sr.: a week or two every summer there","family-research","research"],[570,"mention","Anna's postcard mailed from Pewaukee, July 1911","anna-postcard-1911","picture"]]},
-{"personIds":["eh-mueller","anna-dietrich","robert-edward-mueller-sr","edward-albert-mueller-sr","julius-theodore-mueller","arthur-andrew-mueller","charles-benjamin-mueller","george-alfred-mueller","eileen-anne-mueller"],"placeId":"eh-pewaukee-property","startYear":1930,"endYear":1945,"label":"The family's own place on Pewaukee Lake","kind":"lived","src":[[1687,"mention","Bought by Anna Mueller 31 July 1930","deed-index-1930","record"],[3264,"mention","Sold by Julius T. Mueller 15 June 1945","deed-index-1945","picture"],[1917,"mention","Suzie remembers her grandparents' lake house","susie-van-hecke","memory"]],"r":"The 1930 deed index names Anna alone as buyer; it does not show which of the children lived there.","rk":"limit"},
-{"personIds":["eh-mueller","anna-dietrich"],"placeId":"eh-27th-st","startYear":1931,"endYear":1944,"label":"Their home on 27th Street","kind":"lived","src":[[1383,"proof","1940 draft card: mother Mrs. Anna Mueller, 2352 N. 27 Street, Milwaukee","draft-card-julius-1940","record"],["deck","mention","1931-2352 27th St","family-research","research"]],"r":"The slide deck says he died at 27th Street; the obituary printed the next day says he lived at 2166 N. 46th St. and died at St. Joseph's Hospital.","rk":"fixed","rd":[2351]},
+{"personIds":["eh-mueller","anna-dietrich","robert-edward-mueller-sr","edward-albert-mueller-sr","julius-theodore-mueller","arthur-andrew-mueller","charles-benjamin-mueller","george-alfred-mueller","eileen-anne-mueller"],"placeId":"eh-pewaukee-property","startYear":1930,"endYear":1945,"label":"The family's own place on Pewaukee Lake","kind":"lived","src":[[1687,"mention","Bought by Anna Mueller 31 July 1930","deed-index-1930","record"],[3264,"mention","Sold by Julius T. Mueller 15 June 1945","deed-index-1945","picture"],[1917,"mention","Suzie remembers her grandparents' lake house","susie-van-hecke","memory"]],"r":"The 1930 deed index names Anna alone as buyer. It does not show which of the children lived there.","rk":"limit"},
+{"personIds":["eh-mueller","anna-dietrich"],"placeId":"eh-27th-st","startYear":1931,"endYear":1944,"label":"Their home on 27th Street","kind":"lived","src":[[1383,"proof","1940 draft card: mother Mrs. Anna Mueller, 2352 N. 27 Street, Milwaukee","draft-card-julius-1940","record"],["deck","mention","1931-2352 27th St","family-research","research"]],"r":"The slide deck says he died at 27th Street. The obituary printed the next day says he lived at 2166 N. 46th St. and died at St. Joseph's Hospital.","rk":"fixed","rd":[2351]},
 {"personIds":["anna-dietrich"],"placeId":"anna-46th-st","startYear":1945,"endYear":1959,"label":"Holidays at Anna's house","kind":"lived","src":[[862,"mention","Obituary, Sept 1944: home already 2166 N. 46th St.","eh-obituary-1944","newspaper"],["deck","mention","Holidays at Anna's House on 46th Street","family-research","research"],[1917,"mention","Suzie: Thanksgivings and Christmas Eves there","susie-van-hecke","memory"],[1903,"mention","Bud: she used that house to its fullest","bud-mueller","memory"],[1906,"mention","Eddie: lived above her 1956 to about 1960","eddie-mueller","memory"]],"r":"An obituary shows she lived here by September 1944, and she stayed until 1965.","rk":"limit","rd":[1901]},
 {"personIds":["anna-dietrich","george-memmel"],"placeId":"west-allis-st-matthias","startYear":1959,"endYear":1959,"label":"Married June 3, 1959","kind":"event","src":[["deck","mention","Married June 3, 1959 at St. Mathias, West Allis","family-research","research"],[1917,"mention","Suzie Van Hecke was at Anna and George's wedding","susie-van-hecke","memory"]]},
 {"personIds":["george-memmel"],"placeId":"milwaukee-city","startYear":1959,"endYear":1964,"label":"Later years with Anna","kind":"lived","src":[["deck","mention","George M Memmel, Mar 8, 1885-May 26, 1964","family-research","research"],[1906,"mention","Eddie: lived above Grandma Memmel and Uncle George","eddie-mueller","memory"],[1911,"mention","Kathy: Grandma Memmel and Uncle George on first floor","kathy-sisoian","memory"]]},
@@ -784,7 +784,7 @@ window.FH.presence = [
 {"personIds":["neil-thomas","dorothy-dentinger","june-thomas"],"placeId":"comet-club-pewaukee","startYear":1945,"endYear":1960,"label":"The Thomas home on Pewaukee Lake","kind":"lived","src":[[900,"mention","East Shore postcard labeled Thomas home","thomas-photos","picture"],["deck","mention","Thomas home on Pewaukee Lake","family-research","research"]],"r":"The house was on the lake's east shore, not at the clubhouse itself.","rk":"limit"},
 {"personIds":["gertrude-wagner-poetz"],"placeId":"milwaukee-city","startYear":1911,"endYear":1919,"label":"Brought into the Mueller home at about 13 to help with the children","kind":"household","src":[["deck","mention","Brought into the Mueller home about age 13","family-research","research"],[1917,"mention","Suzie: Anna chose Gertrude from children's home to help with her boys","susie-van-hecke","memory"]]},
 {"personIds":["gertrude-wagner-poetz"],"placeId":"milwaukee-city","startYear":1927,"endYear":1959,"label":"Worked for the Milwaukee County Home for Dependent Children","kind":"work","src":[["deck","mention","Worked for county children's home until at least 1959","family-research","research"],[1509,"mention","Living at the Home in 1930; same job in 1940","family-research","record"]]},
-{"personIds":["andrew-dietrich"],"placeId":"milwaukee-city","startYear":1910,"endYear":1966,"label":"Boarded with EH and Anna; plumbing apprentice by 1910","kind":"lived","src":[["deck","mention","Boarder of EH and Anna, plumbing apprentice by 1910","family-research","research"],[2352,"mention","1910 census: Andrew living with the Muellers","family-research","research"]]},
+{"personIds":["andrew-dietrich"],"placeId":"milwaukee-city","startYear":1910,"endYear":1966,"label":"Boarded with EH and Anna. Plumbing apprentice by 1910","kind":"lived","src":[["deck","mention","Boarder of EH and Anna, plumbing apprentice by 1910","family-research","research"],[2352,"mention","1910 census: Andrew living with the Muellers","family-research","research"]]},
 {"personIds":["robert-edward-mueller-sr","edward-albert-mueller-sr","julius-theodore-mueller","arthur-andrew-mueller","charles-benjamin-mueller","george-alfred-mueller","eileen-anne-mueller"],"placeId":"milwaukee-city","startYear":1902,"endYear":1970,"label":"Grew up in Milwaukee","kind":"lived","src":[["deck","mention","The family slide deck says so","family-research","research"],[2217,"proof","Birth record: Edward Mueller, 7 Sept 1904, Milwaukee, parents Edw. Mueller and Annie Diedrich","ed-birth-record","record"],[1383,"proof","Draft card: born 20 June 1906 Milwaukee; mother Anna; employer National Engraving","julie-draft-card","record"],[2351,"mention","Family log: the Mueller children grew up in Milwaukee","family-research","research"]],"r":"The records shown here cover Ed and Julie only.","rk":"limit"},
 {"personIds":["arthur-andrew-mueller"],"placeId":"layton-school-of-art","startYear":1922,"endYear":1930,"label":"Layton School of Art","kind":"school","src":[[2220,"mention","Artist biography: attended Layton School of Art","art-plaque","record"],["deck","mention","The family slide deck says so","family-research","research"],[1915,"mention","Interview notes: Art attended Layton School of Art","family-research","research"]]},
 {"personIds":["julius-theodore-mueller"],"placeId":"manchester-england","startYear":1944,"endYear":1944,"label":"Landed in England, July 1944","kind":"military","src":[["deck","mention","The family slide deck says so","family-research","research"],[2268,"proof","Morning report, July 4 1944, Manchester, names him","manchester-report","record"],[2265,"proof","July 4 1944 report, Shrivenham, names him","shrivenham-report","record"]]},
@@ -818,10 +818,10 @@ window.FH.presence = [
 {"placeId":"milwaukee-city","startYear":1861,"endYear":1861,"kind":"military","personIds":["robert-edward-mueller-captain"],"label":"Joined the 1st Wisconsin Infantry for three months","src":[[2172,"proof","Enlisted April 16 1861; mustered out Milwaukee August 21","state-roll-1861","record"]]},
 {"placeId":"mueller-farm","startYear":1862,"endYear":1862,"kind":"event","personIds":["robert-edward-mueller-captain","agnes-feuser"],"label":"Married in the Town of Milwaukee, March 9, 1862","src":[[2175,"proof","Married March 9 1862, Town of Milwaukee","robert-marriage-1862","record"],[2169,"proof","Married by Henry C. Runkel","agnes-pension-1864","record"]]},
 {"placeId":"racine-wi","startYear":1862,"endYear":1862,"kind":"event","personIds":["julius-mueller-sr","frances-helena-alter"],"label":"Married, October 2, 1862","src":[[2107,"proof","Married 2 October 1862 at Racine","julius-widow-pension","record"]]},
-{"placeId":"chattanooga-tn","startYear":1863,"endYear":1864,"kind":"battle","personIds":["robert-edward-mueller-captain"],"label":"Wauhatchie and Missionary Ridge; made captain","src":[[2171,"proof","Wauhatchie, Mission Ridge; mustered captain at Lookout Valley","state-roll-robert","record"]]},
+{"placeId":"chattanooga-tn","startYear":1863,"endYear":1864,"kind":"battle","personIds":["robert-edward-mueller-captain"],"label":"Wauhatchie and Missionary Ridge. Made captain","src":[[2171,"proof","Wauhatchie, Mission Ridge; mustered captain at Lookout Valley","state-roll-robert","record"]]},
 {"placeId":"cassville-ga","startYear":1864,"endYear":1864,"kind":"military","personIds":["robert-edward-mueller-captain"],"label":"In camp during the Atlanta campaign, May 21, 1864","src":[[2173,"proof","Certificate from camp near Cassville, May 21 1864","robert-certificate-1864","record"]]},
 {"placeId":"atlanta-ga","startYear":1864,"endYear":1864,"kind":"battle","personIds":["robert-edward-mueller-captain"],"label":"Atlanta campaign: Resaca, Dallas, Kennesaw Mountain","src":[[2171,"proof","Battles: Resaca, Dallas, Kenesaw Mountain, Peach Tree Creek","state-roll-robert","record"]]},
-{"placeId":"milwaukee-city","startYear":1864,"endYear":1914,"kind":"lived","personIds":["agnes-feuser"],"label":"Widowed; worked with the veterans' relief corps","src":[[11,"proof","1870 census: Agnes Mueller and son Edward","census-1870-agnes","record"],[2474,"proof","Treasurer, Robert Mueller corps, 1899","journal-1899-12","newspaper"],[2494,"proof","Conductor, December 1914","sentinel-1914-12","newspaper"]]},
+{"placeId":"milwaukee-city","startYear":1864,"endYear":1914,"kind":"lived","personIds":["agnes-feuser"],"label":"Widowed. Worked with the veterans' relief corps","src":[[11,"proof","1870 census: Agnes Mueller and son Edward","census-1870-agnes","record"],[2474,"proof","Treasurer, Robert Mueller corps, 1899","journal-1899-12","newspaper"],[2494,"proof","Conductor, December 1914","sentinel-1914-12","newspaper"]]},
 {"placeId":"forest-home-cemetery","startYear":1886,"endYear":1886,"kind":"grave","personIds":["julius-mueller-sr"],"label":"Buried August 2, 1886","src":[[2112,"proof","Julius Mueller 8-2-1886","forest-home-lot-card","record"],[2118,"proof","Born Feb 28 1836, died July 31 1886; parents Charles and Elizabeth","julius-death-1886","record"]]},
 {"placeId":"forest-home-cemetery","startYear":1921,"endYear":1921,"kind":"grave","personIds":["frances-helena-alter"],"label":"Buried May 24, 1921","src":[[2112,"proof","F. Helen Mueller 5-24-1921","forest-home-lot-card","record"],[2103,"proof","Burial Forest Home, May 24 1921","helena-death-1921","record"]]},
 {"placeId":"wesley-ia","startYear":1931,"endYear":1931,"kind":"event","personIds":["agnes-feuser"],"label":"Died at a sister's home","src":[[2168,"proof","Mrs. Robert Mueller, 88, died in Wesley, Iowa","agnes-obituary","newspaper"],[null,"mention","Family: Find a Grave gives November 30, 1931","find-a-grave","record"]],"r":"The family found November 30, 1931 on Find a Grave. That was a Monday, the day her obituary gives. The slides and family log say November 3, and the clipping is marked 1932 by hand.","rk":"answered","rd":["deck",2351]},
@@ -834,7 +834,7 @@ window.FH.presence = [
 {"placeId":"st-paul-mn","startYear":1905,"endYear":1905,"kind":"event","personIds":["andrew-dietrich"],"label":"Struck a streetcar on his bicycle and rode home","src":[[5534,"proof","Andrew Dietrich, fifteen, collided with a Rondo car","5534","newspaper"]]},
 {"placeId":"comet-club-pewaukee","startYear":1911,"endYear":1911,"kind":"event","personIds":["anna-dietrich"],"label":"Wrote home from Pewaukee: \"With love, Sweetheart, Anna\"","src":[[570,"mention","Pewaukee postmark 2 July 1911; card does not name the club","570","picture"],[2222,"mention","Bob Sr.: family's two-week vacations at club, Mother packing and frying fish","comet-stories","memory"]]},
 {"placeId":"county-home-dependent-children","startYear":1927,"endYear":1959,"kind":"work","personIds":["gertrude-wagner-poetz"],"label":"Worked, and for a time lived, at the county children's home","src":[["deck","mention","Worked for county children's home until at least 1959","family-research","research"],[1509,"mention","Living at the Home in 1930; same job in 1940","family-research","record"]]},
-{"placeId":"milwaukee-city","startYear":1890,"endYear":1894,"kind":"lived","personIds":["minnie-weber","eddie-robert-mueller"],"label":"A short marriage and a short childhood","src":[[2197,"proof","Marriage registration: Edward H. Mueller and Minnie Weber, April 24, 1890, Milwaukee","minnie-marriage-record","record"],[2196,"proof","Birth registration: Eddie Robert John Mueller, 31 Dec 1890, Edward Mueller and Minnie Weber","eddie-birth-record","record"],[2112,"proof","Forest Home lot card: Edward Mueller, small grave, interred 3-1-1894","2112","record"]]},
+{"placeId":"milwaukee-city","startYear":1890,"endYear":1894,"kind":"lived","personIds":["minnie-weber","eddie-robert-mueller"],"label":"Married to EH, and their son Eddie","src":[[2197,"proof","Marriage registration: Edward H. Mueller and Minnie Weber, April 24, 1890, Milwaukee","minnie-marriage-record","record"],[2196,"proof","Birth registration: Eddie Robert John Mueller, 31 Dec 1890, Edward Mueller and Minnie Weber","eddie-birth-record","record"],[2112,"proof","Forest Home lot card: Edward Mueller, small grave, interred 3-1-1894","2112","record"]]},
 {"placeId":"forest-home-cemetery","startYear":1923,"endYear":1923,"kind":"grave","personIds":["john-saxer"],"label":"John Saxer buried in the Mueller lot","src":[[2112,"proof","John Saxer 1-16-1923","forest-home-lot-card","record"],[861,"proof","Interment at Forest Home cemetery","saxer-death-notice-1923","newspaper"]]},
 {"placeId":"forest-home-cemetery","startYear":1929,"endYear":1929,"kind":"grave","personIds":["charles-henry-mueller"],"label":"Charles Mueller buried in the Mueller lot","src":[[2112,"proof","Charles Mueller 6-8-1929","forest-home-lot-card","record"]]},
 {"placeId":"forest-home-cemetery","startYear":1932,"endYear":1932,"kind":"grave","personIds":["amanda-theresia-mueller"],"label":"Amanda Saxer buried in the Mueller lot","src":[[2112,"proof","Amanda Saxer 5-11-1932","forest-home-lot-card","record"]]},
@@ -846,7 +846,7 @@ window.FH.presence = [
 {"placeId":"dawson-city-yukon","startYear":1901,"endYear":1901,"kind":"work","personIds":["charles-leinss"],"label":"Miner in the Yukon","src":[[5134,"proof","1901 Census: Gotlob Leinss, miner, Dawson City","census-1901-dawson","record"]]},
 {"placeId":"spokane-wa","startYear":1906,"endYear":1906,"kind":"event","personIds":["charles-leinss","mary-kosmatsch"],"label":"Married January 19, 1906","src":[[5129,"proof","Marriage record: Charles Leinss and Maria Kosmatsch, 19 Jan 1906, Spokane","leinss-marriage","record"]]},
 {"placeId":"spokane-wa","startYear":1907,"endYear":1907,"kind":"origin","personIds":["helen-leinss"],"label":"Born February 26, 1907","src":[[5123,"proof","Birth certificate: girl born 26 Feb 1907, Sacred Heart Hospital, Spokane; parents named","helen-birth-cert","record"]]},
-{"placeId":"milwaukee-city","startYear":1923,"endYear":1923,"kind":"lived","personIds":["charles-leinss","helen-leinss"],"label":"The Leinss family in Milwaukee; Charles became a citizen","src":[[5135,"proof","Naturalization, Nov 1923, Milwaukee, lists Charles and children","leinss-naturalization","record"]]},
+{"placeId":"milwaukee-city","startYear":1923,"endYear":1923,"kind":"lived","personIds":["charles-leinss","helen-leinss"],"label":"The Leinss family in Milwaukee. Charles became a citizen","src":[[5135,"proof","Naturalization, Nov 1923, Milwaukee, lists Charles and children","leinss-naturalization","record"]]},
 {"placeId":"mcgregor-ia","startYear":1927,"endYear":1927,"kind":"event","personIds":["edward-albert-mueller-sr","helen-leinss"],"label":"Eloped, June 12, 1927","src":[[2216,"proof","Certificate: Edward Mueller and Helen Leinss married 12 June 1927, McGregor, Iowa","ed-helen-marriage-cert","record"]]},
 {"placeId":"marenisco-mi","startYear":1933,"endYear":1935,"kind":"work","personIds":["edward-albert-mueller-sr","helen-leinss","shirley-louise-mueller","edward-albert-mueller-jr"],"label":"With the Civilian Conservation Corps","src":[[2351,"mention","Family log: lived in Marenisco during CCC work","family-research","research"],[3712,"mention","Photo labeled Marenisco: Ed, Helen and children","3712","picture"],[1901,"mention","Annie: they were in northern Michigan","annie-ebmeier","memory"]]},
 {"placeId":"camp-grant-il","startYear":1943,"endYear":1943,"kind":"military","personIds":["julius-theodore-mueller"],"label":"Reported for active duty, October 1943","src":[[1379,"proof","Army order, Camp Grant, October 1943, names him","induction-order-1943","record"]]},
@@ -859,7 +859,7 @@ window.FH.presence = [
 {"placeId":"beaver-lake-ed","startYear":1961,"endYear":1961,"kind":"event","personIds":["mary-kosmatsch"],"label":"Mary Leinss died at the lake, July 18, 1961","src":[[1921,"mention","Booklet: died at Beaver Lake","leinss-booklet","book"],[1886,"mention","Leinss outline: died at Beaver Lake","family-research","research"]]},
 {"placeId":"leesburg-fl","startYear":1990,"endYear":2001,"kind":"lived","personIds":["edward-albert-mueller-sr","helen-leinss"],"label":"Retirement in Florida","src":[[5125,"proof","Obituary: Ed died 28 Jan 1997 at home in Leesburg, Florida","ed-helen-obits","newspaper"]]},
 {"placeId":"racine-wi","startYear":1943,"endYear":1984,"kind":"home","personIds":["arthur-andrew-mueller","eileen-hannagan"],"label":"Home and Art's studio in Racine","src":[[862,"proof","September 1944: Arthur A., of Racine","obit-eh-1944","newspaper"],[1641,"mention","July 1970: Arthur, Racine","obit-julius-1970","newspaper"],[1903,"mention","Bud: moved about 1942-43; Art left after Eileen died","bud-mueller","memory"]]},
-{"placeId":"northwestern-dental","startYear":1944,"endYear":1947,"kind":"school","personIds":["george-alfred-mueller"],"label":"Sent to Northwestern's dental school by the Army; still studying there when he married","src":[[2263,"proof","23 March 1944: transferred to Northwestern University Dental School","army-report-1944","record"],[2243,"mention","Newspaper: attends Northwestern, studying to be a dentist","betty-wedding-notice","newspaper"],[862,"mention","September 1944: Pfc. George A., stationed in Chicago","obit-eh-1944","newspaper"]]},
+{"placeId":"northwestern-dental","startYear":1944,"endYear":1947,"kind":"school","personIds":["george-alfred-mueller"],"label":"Sent to Northwestern's dental school by the Army. Still studying there when he married","src":[[2263,"proof","23 March 1944: transferred to Northwestern University Dental School","army-report-1944","record"],[2243,"mention","Newspaper: attends Northwestern, studying to be a dentist","betty-wedding-notice","newspaper"],[862,"mention","September 1944: Pfc. George A., stationed in Chicago","obit-eh-1944","newspaper"]]},
 {"placeId":"camp-grant-il","startYear":1944,"endYear":1944,"kind":"military","personIds":["george-alfred-mueller"],"label":"Medical training battalion, until March 23, 1944","src":[[2263,"proof","Company D, 28th Medical Training Battalion, Camp Grant","army-report-1944","record"],[1400,"mention","National Archives matched the reports to George","nara-letter","record"]]},
 {"placeId":"camp-grant-il","startYear":1946,"endYear":1946,"kind":"military","personIds":["kenneth-ebmeier"],"label":"Discharged from the Army, March 4, 1946","src":[[2294,"proof","Honorable discharge, Camp Grant, 4 March 1946","army-file-ebmeier","record"]]},
 {"placeId":"camp-sibert-al","startYear":1943,"endYear":1943,"kind":"military","personIds":["kenneth-ebmeier"],"label":"Trained with chemical warfare troops","src":[[1390,"mention","Staff sergeant at Camp Sibert, August 1943","tom-brandt","record"],[2294,"mention","Service cards name Camp Sibert units","army-file-ebmeier","record"]]},
@@ -867,7 +867,7 @@ window.FH.presence = [
 {"placeId":"los-angeles-ca","startYear":1951,"endYear":1967,"kind":"home","personIds":["charles-benjamin-mueller","verna-heyden"],"label":"Lived and worked in the Los Angeles area","src":[[1910,"mention","John Ebel: he lived in Arcadia, near Pasadena","john-ebel","memory"],[1917,"mention","Suzie: moved to California before us in the '50s","susie-van-hecke","memory"],[2351,"mention","Culver City; Milprint and Disney in California; died in Los Angeles","family-research","research"]]},
 {"placeId":"timonium-md","startYear":1965,"endYear":1970,"kind":"home","personIds":["eileen-anne-mueller","kenneth-ebmeier","anna-dietrich"],"label":"Moved to Maryland, with Anna living in their home","src":[[1641,"proof","July 1970 obituary: Anna and Eileen, Timonium, Md.","obit-julius-1970","newspaper"],[1901,"mention","Annie: moved in 1965 and Grandma lived with us","annie-ebmeier","memory"]]},
 {"placeId":"eh-pewaukee-property","startYear":1937,"endYear":1937,"kind":"event","personIds":["shirley-louise-mueller"],"label":"Came home from Labor Day weekend here with a fever","src":[[1906,"mention","Ann Marie: thought she was exposed at this property","family-research","memory"],[2351,"mention","Edward Henry owned this lake place from 1930","family-research","research"],[null,"mention","Family: it was here, not the Comet Club","family-research","memory"]]},
-{"placeId":"eh-27th-st","startYear":1937,"endYear":1938,"kind":"event","personIds":["shirley-louise-mueller"],"label":"A year recovering from polio at her grandparents' home","src":[[2350,"mention","Her own account: 2352 North 27th Street","family-research","research"],[1901,"mention","Annie: the house before 46th Street","annie-ebmeier","memory"]]},
+{"placeId":"eh-27th-st","startYear":1937,"endYear":1938,"kind":"event","personIds":["shirley-louise-mueller"],"label":"Lived with her grandparents for a year while recovering from polio","src":[[2350,"mention","Her own account: 2352 North 27th Street","family-research","research"],[1901,"mention","Annie: the house before 46th Street","annie-ebmeier","memory"]]},
 {"placeId":"marenisco-mi","startYear":1933,"endYear":1935,"kind":"lived","personIds":["shirley-louise-mueller","edward-albert-mueller-jr","edward-albert-mueller-sr","helen-leinss"],"label":"Lived in Marenesco while Ed served with the CCC","src":[[2351,"mention","Marenesco years with the CCC","family-research","research"],[3712,"mention","Family of four labeled Marenesco, father in uniform","marenesco-photos","picture"]]},
 {"placeId":"mount-mary-college","startYear":1946,"endYear":1950,"kind":"school","personIds":["shirley-louise-mueller"],"label":"Studied occupational therapy","src":[[4959,"proof","Bride is a graduate of Mount Mary College","wedding-report-1952","newspaper"],[2351,"mention","Graduated 1950","family-research","research"],[4929,"mention","Labeled Mount Mary graduation, 1950","mount-mary-photos","picture"]]},
 {"placeId":"st-sebastian-milwaukee","startYear":1952,"endYear":1952,"kind":"event","personIds":["shirley-louise-mueller","eugene-ebel","edward-albert-mueller-sr","helen-leinss","edward-albert-mueller-jr"],"label":"Wedding of Shirley Mueller and Eugene Ebel, September 3","src":[[4959,"proof","Reports the wedding of Shirley Mueller and Dr. Eugene Ebel","wedding-report-1952","newspaper"]]},

@@ -6,7 +6,7 @@
    Silesia to Milwaukee, scatters across Civil War battlefields, gathers at two lakes, and thins
    out again. Everyone is shown by default; the filter narrows it.
 
-   Leaflet comes from a CDN with no API key, on free OpenStreetMap tiles — same "plain script
+   Leaflet comes from a CDN with no API key, on free OpenStreetMap tiles, same "plain script
    tag" approach as the rest of the site. */
 (function () {
   var FH = window.FH;
@@ -42,7 +42,7 @@
     var byPlace = {};
     (FH.presence || []).forEach(function (pr) {
       if (year < pr.startYear || year > pr.endYear) return;
-      // a group span still has to fit each person's own lifespan — see FH.clampToLife
+      // a group span still has to fit each person's own lifespan, see FH.clampToLife
       var people = pr.personIds.filter(function (id) {
         return state.selected[id] && FH.presentIn(pr, id, year);
       });
@@ -197,7 +197,7 @@
   function renderFilter() {
     var byGen = {};
     placedPeople.forEach(function (p) {
-      var g = p.gen || "—";
+      var g = p.gen || "not known";
       (byGen[g] = byGen[g] || []).push(p);
     });
     var html = Object.keys(byGen).sort().map(function (g) {

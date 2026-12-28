@@ -238,7 +238,7 @@
   var PICK = {
     people: { label: "Who is in this photo?", one: "a person", hint: "In a group, add names from left to right." },
     places: { label: "Where was it taken?", one: "a place" },
-    tags: { label: "Tags", one: "a tag", hint: "Short words for what is in the picture, like christmas or sailboat." },
+    tags: { label: "Tags", one: "a tag", hint: "Short words for what is in the picture, like christmas or sailboat. If it is from an event or family story, add that as a tag, such as wedding or comet-club." },
   };
   function nameKey(s) { return ascii(s).toLowerCase().replace(/\([^)]*\)|"[^"]*"|\b(dr|capt|captain|mr|mrs)\b\.?/g, " ").replace(/[^a-z]+/g, " ").trim(); }
   function makeChoices() {

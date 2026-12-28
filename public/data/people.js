@@ -681,7 +681,7 @@ window.FH.people = [
    "george-alfred-mueller",
    "eileen-anne-mueller"
   ],
-  "bio": "Known as EH. Born at 561 3rd Street in Milwaukee. First married Minnie Weber on April 24, 1890; she died of tuberculosis on March 2, 1892, and their son Eddie Robert died of measles and croup in February 1894, at three. On September 1, 1901, EH married Anna Dietrich, seventeen years his junior, before a justice of the peace in St. Joseph, Berrien County, Michigan, with no family present; the family history notes this looks like an elopement. He worked as a plumber (1885–1912, and again 1924–25 in sales), Milwaukee County Recorder of Deeds (1913–18 and 1921–22), in real estate (1919–20), and as a city health inspector (1926–c.1937). He was an original member of the German social club that became the Comet Benevolent Society in 1886, serving continuously on its board and as its first president, alongside his brother-in-law John Saxer. He lived at a series of Milwaukee addresses over his life — 1301 3rd St., 474 24th St., 710 Walnut St., 559 40th St., 2447 Grand Ave., 838 27th St., and finally 2352 27th St., where he died in 1944.",
+  "bio": "Known as EH. Born at 561 3rd Street in Milwaukee. First married Minnie Weber on April 24, 1890; she died of tuberculosis on March 2, 1892, and their son Eddie Robert died of measles and croup in February 1894, at three. On September 1, 1901, EH married Anna Dietrich, nearly nineteen years his junior, before a justice of the peace in St. Joseph, Berrien County, Michigan, with no family present; the family history notes this looks like an elopement. He worked as a plumber (1885–1912, and again 1924–25 in sales), Milwaukee County Recorder of Deeds (1913–18 and 1921–22), in real estate (1919–20), and as a city health inspector (1926–c.1937). He was an original member of the German social club that became the Comet Benevolent Society in 1886, serving continuously on its board and as its first president, alongside his brother-in-law John Saxer. He lived at a series of Milwaukee addresses over his life — 1301 3rd St., 474 24th St., 710 Walnut St., 559 40th St., 2447 Grand Ave., 838 27th St., and finally 2352 27th St., where he died in 1944.",
   "note": "",
   "relation": "blood",
   "photoIds": [
@@ -1299,7 +1299,7 @@ window.FH.people = [
    "melva-ann-dietrich",
    "norman-edward-dietrich"
   ],
-  "bio": "Anna Dietrich Mueller's half-brother, son of Andreas Dietrich and Louise Grinne (whose dates aren't known). Boarded with EH and Anna Mueller and was apprenticing as a plumber by 1910, at age 20. Married Clara Kramer on November 24, 1914.",
+  "bio": "Anna Dietrich Mueller's half-brother, son of Andreas Dietrich and Louise Grieme. Boarded with EH and Anna Mueller and was apprenticing as a plumber by 1910, at age 20. Married Clara Kramer on November 24, 1914.",
   "note": null,
   "relation": "half-sibling",
   "photoIds": [
@@ -2383,7 +2383,7 @@ window.FH.people = [
   "birthYear": 1946,
   "deathYear": 1987,
   "birthLabel": "1946",
-  "deathLabel": "1987",
+  "deathLabel": "29 Aug 1987",
   "nickname": null,
   "parentIds": [
    "arthur-andrew-mueller",

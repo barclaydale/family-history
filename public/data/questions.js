@@ -102,5 +102,22 @@ window.FH.questions = [
   "q": "Who has the carved eagle, the swords and the carved corner shelf now?",
   "why": "The notes describe them but do not say where they are.",
   "link": "story.html?id=captain-robert"
+ },
+ {
+  "id": "helen-helena",
+  "q": "Was the midwife called Helen or Helena?",
+  "why": "A granddaughter wrote that she was always called Helen. Her headstone says Helena.",
+  "link": "person.html?id=frances-helena-alter"
+ },
+ {
+  "id": "name-spellings",
+  "q": "Which spellings are right: Suzie or Susie, Hollie or Holly, Neil or Neal?",
+  "why": "The archive has all of them."
+ },
+ {
+  "id": "jack-or-gene",
+  "q": "Was Eugene Ebel called Jack or Gene?",
+  "why": "Photo labels and family notes use both.",
+  "link": "person.html?id=eugene-ebel"
  }
 ];

@@ -6,12 +6,7 @@
   function rows() {
     var list = FH.people.slice();
     if (filterGen) list = list.filter(function (p) { return String(p.gen) === filterGen; });
-    if (filterText) {
-      var q = filterText.toLowerCase();
-      list = list.filter(function (p) {
-        return p.name.toLowerCase().indexOf(q) !== -1 || (p.nickname || "").toLowerCase().indexOf(q) !== -1;
-      });
-    }
+    if (filterText.trim()) list = list.filter(function (p) { return FH.nameMatches(p, filterText); });
     list.sort(sortKey === "name"
       ? function (a, b) { return a.name.localeCompare(b.name); }
       : FH.byBirth);
@@ -31,8 +26,9 @@
     document.getElementById("people-body").innerHTML = list.map(function (p) {
       var stories = (p.storyIds || []).length;
       var places = (p.placeIds || []).length;
+      var nick = FH.matchedName(p, filterText) || FH.nickname(p);
       return "<tr><td>" + FH.personLink(p, { dates: false }) +
-        (p.nickname ? ' <span class="muted small">“' + FH.esc(p.nickname) + "”</span>" : "") +
+        (nick ? ' <span class="muted small" data-no-names>“' + FH.esc(nick) + "”</span>" : "") +
         (p.relation !== "blood" ? ' <span class="chip">' + FH.esc(p.relation) + "</span>" : "") +
         '</td><td class="yr">' + FH.esc(p.birthLabel || "—") +
         '</td><td class="yr">' + FH.esc(p.deathLabel && p.deathLabel !== "living" ? p.deathLabel : "—") +

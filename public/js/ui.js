@@ -49,11 +49,7 @@
 
   /* Shared person search — used by the tree page and the all-people page. */
   FH.matchPeople = function (query) {
-    var q = query.trim().toLowerCase();
-    if (!q) return [];
-    return FH.people.filter(function (p) {
-      return p.name.toLowerCase().indexOf(q) !== -1 ||
-        (p.nickname || "").toLowerCase().indexOf(q) !== -1;
-    }).sort(FH.byBirth);
+    if (!query.trim()) return [];
+    return FH.people.filter(function (p) { return FH.nameMatches(p, query); }).sort(FH.byBirth);
   };
 })();

@@ -4,13 +4,14 @@
 (function () {
   var FH = window.FH;
 
-  var GEN_YEARS = {
-    1: "b. 1789–1815",
-    2: "b. 1819–1861",
-    3: "b. 1862–1898",
-    4: "b. 1901–1923",
-    5: "b. 1923–1968",
-  };
+  /* "b. 1789–1815": first and last birth year known in a generation. */
+  function genYears(g) {
+    var years = FH.people.filter(function (p) { return p.gen === g && p.birthYear; })
+      .map(function (p) { return p.birthYear; });
+    if (!years.length) return "";
+    var lo = Math.min.apply(null, years), hi = Math.max.apply(null, years);
+    return "b. " + (lo === hi ? lo : lo + "–" + hi);
+  }
 
   // Marked on the chart as the direct line this history follows forward.
   var DIRECT = {
@@ -54,7 +55,8 @@
     }
 
     html += '<div class="row"><a class="name" href="' + FH.personHref(p.id) + '">' + FH.esc(p.name) + "</a>";
-    if (p.nickname) html += '<span class="nick">“' + FH.esc(p.nickname) + "”</span>";
+    var nick = FH.nickname(p);
+    if (nick) html += '<span class="nick" data-no-names>“' + FH.esc(nick) + "”</span>";
     html += "</div>";
     var span = FH.yearSpan(p);
     if (span) html += '<div class="row"><span class="dates">' + FH.esc(span) + "</span></div>";
@@ -84,7 +86,7 @@
         var inGen = units.filter(function (u) { return u.gen === g; });
         return '<div class="gen-col" data-gen="' + g + '">' +
           '<div class="gen-head"><span class="n">Generation ' + g + '</span>' +
-          '<span class="yrs">' + FH.esc(GEN_YEARS[g] || "") + "</span></div>" +
+          '<span class="yrs">' + FH.esc(genYears(g)) + "</span></div>" +
           inGen.map(function (u) {
             var direct = u.members.some(function (m) { return DIRECT[m.id]; });
             return '<div class="unit' + (direct ? " direct" : "") + '" id="' + u.id +
@@ -143,8 +145,9 @@
       var matches = FH.matchPeople(input.value).slice(0, 12);
       if (!matches.length) return close();
       box.innerHTML = matches.map(function (p) {
+        var also = FH.matchedName(p, input.value);
         return '<a href="' + FH.personHref(p.id) + '" data-id="' + FH.esc(p.id) + '">' +
-          FH.esc(p.name) + ' <span class="dates">' + FH.esc(FH.yearSpan(p)) + "</span></a>";
+          FH.esc(p.name) + (also ? ' <span class="muted small">' + FH.esc(also) + "</span>" : "") + ' <span class="dates">' + FH.esc(FH.yearSpan(p)) + "</span></a>";
       }).join("");
       var r = input.getBoundingClientRect();
       box.style.left = r.left + window.scrollX + "px";

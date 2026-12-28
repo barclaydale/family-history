@@ -50,7 +50,7 @@
       var place = FH.place(pr.placeId);
       if (!place) return;
       if (!byPlace[place.id]) byPlace[place.id] = { place: place, entries: [] };
-      byPlace[place.id].entries.push({ people: people, label: pr.label, kind: pr.kind, src: pr.src, c: pr.c });
+      byPlace[place.id].entries.push({ people: people, label: pr.label, kind: pr.kind, src: pr.src, c: pr.c, n: pr.n });
     });
     return byPlace;
   }
@@ -76,7 +76,7 @@
       html += '<div class="muted small">' + FH.esc(place.modern) + "</div>";
     }
     group.entries.forEach(function (e) {
-      html += "<div style='margin-top:8px'><b>" + FH.esc(e.label) + "</b> " + FH.conf(e) + "<ul>" +
+      html += "<div style='margin-top:8px' data-ctx='rec:" + e.n + "'><b>" + FH.esc(e.label) + "</b> " + FH.conf(e) + "<ul>" +
         e.people.map(function (id) {
           var p = FH.person(id);
           return "<li>" + FH.personLink(p) + "</li>";
@@ -152,8 +152,8 @@
         var p = FH.person(id);
         return '<a href="' + FH.personHref(id) + '">' + FH.esc(p.name) + "</a>";
       });
-      return '<li><span class="pl">' + FH.esc(g.place.name) + '</span><span class="who">' +
-        list.join(", ") + '</span><span class="lbl">' + FH.esc(g.entries[0].label) + "</span> " + FH.conf(g.entries[0]) + "</li>";
+      return '<li><span class="pl" data-ctx="place:' + g.place.id + '">' + FH.esc(g.place.name) + '</span><span class="who">' +
+        list.join(", ") + '</span><span class="lbl" data-ctx="rec:' + g.entries[0].n + '">' + FH.esc(g.entries[0].label) + "</span> " + FH.conf(g.entries[0]) + "</li>";
     }).join("");
   }
 
@@ -204,8 +204,8 @@
       return '<li class="gen-label">Generation ' + FH.esc(g) +
         '<button type="button" class="btn" data-gen="' + FH.esc(g) + '">only</button></li>' +
         byGen[g].map(function (p) {
-          return "<li><label><input type=\"checkbox\" data-person=\"" + FH.esc(p.id) + "\"" +
-            (state.selected[p.id] ? " checked" : "") + "><span>" + FH.esc(p.name) +
+          return '<li><label><input type="checkbox" data-person="' + FH.esc(p.id) + '"' +
+            (state.selected[p.id] ? " checked" : "") + '><span data-pid="' + FH.esc(p.id) + '" data-no-names>' + FH.esc(p.name) +
             ' <span class="dates">' + FH.esc(FH.yearSpan(p)) + "</span></span></label></li>";
         }).join("");
     }).join("");

@@ -45,7 +45,7 @@
         '<a href="' + FH.placeHref(place.id) + '">' +
         FH.esc(place.name) + "</a> " + FH.conf(pr) +
         (place.modern && place.modern !== place.name ? ' <span class="muted small">· ' + FH.esc(place.modern) + "</span>" : "") +
-        '<span class="sub">' + FH.esc(pr.label) + (place.approx ? " · location approximate" : "") +
+        '<span class="sub" data-ctx="rec:' + pr.n + '">' + FH.esc(pr.label) + (place.approx ? " · location approximate" : "") +
         "</span></span></div></li>";
     }).join("") + "</ul>";
   }
@@ -69,6 +69,17 @@
     if ((p.parentIds || []).length) row("Parents", FH.parents(p).map(function (x) { return FH.personLink(x, { dates: false }); }).join(" and "), e.parents);
     (e.marriages || []).forEach(function (m) { row("Married", FH.esc(m.text), m); });
     return rows.length ? '<table class="facts">' + rows.join("") + "</table>" : "";
+  }
+
+  /* Every other name on record, the everyday one first. */
+  function namesSection(p) {
+    var list = FH.otherNames(p);
+    if (!list.length) return "";
+    return '<div class="other-names" data-no-names><h3>Other names</h3><ul>' + list.map(function (o) {
+      return (o.p ? '<li class="went-by"><span>' + FH.esc(o.k) + " <b>" + FH.esc(o.n) + "</b></span>"
+        : "<li><span><b>" + FH.esc(o.n) + '</b> <span class="muted">' + FH.esc(o.k) + "</span></span>") +
+        FH.conf(o, true) + "</li>";
+    }).join("") + "</ul></div>";
   }
 
   document.addEventListener("DOMContentLoaded", function () {
@@ -96,8 +107,8 @@
           (portrait ? '<img class="portrait" src="' + FH.esc(portrait.src) + '" alt="' + FH.esc(portrait.caption) + '">' : "") +
           '<div class="head-text">' +
             '<p class="eyebrow">' + FH.esc(gen) + "</p>" +
-            "<h1>" + FH.esc(p.name) + "</h1>" +
-            (p.nickname ? '<p class="life">Known as “' + FH.esc(p.nickname) + "”</p>" : "") +
+            "<h1 data-no-names>" + FH.esc(p.name) + "</h1>" +
+            (FH.preferredName(p) ? '<p class="life" data-no-names>Went by <b>' + FH.esc(FH.preferredName(p)) + "</b></p>" : "") +
             '<p class="life">' + FH.esc(FH.lifespan(p) || "Dates not recorded") + "</p>" +
             '<div class="meta">' +
               (relation ? '<span class="chip">' + FH.esc(relation) + "</span>" : "") +
@@ -113,6 +124,7 @@
             '<div class="section">' +
               (p.note ? '<div class="note">' + FH.esc(p.note) + "</div>" : "") +
               factsTable(p, ev) +
+              namesSection(p) +
               '<div class="prose">' +
                 (ev.bio && ev.bio.length ? FH.claimProse(ev.bio) : p.bio ? p.bio.split("\n").map(function (par) { return "<p>" + FH.esc(par) + "</p>"; }).join("")
                        : '<p class="empty">No biography written yet — what the record holds for this person is the ' +

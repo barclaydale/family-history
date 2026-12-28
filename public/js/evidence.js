@@ -85,7 +85,7 @@
         if (s) bits.push('<a href="' + FH.storyHref(s.id) + '">' + FH.esc(s.title) + "</a>");
         if (pl) bits.push('<a href="' + FH.placeHref(pl.id) + '">' + FH.esc(pl.name) + "</a>");
       }
-      return '<figure><a href="' + FH.esc(ph.src) + '" target="_blank" rel="noopener"><img src="' + FH.esc(ph.src) + '" alt="' +
+      return '<figure data-ctx="photo:' + FH.esc(ph.id) + '"><a href="' + FH.esc(ph.src) + '" target="_blank" rel="noopener"><img src="' + FH.esc(ph.src) + '" alt="' +
         FH.esc(ph.caption) + '" loading="lazy"></a><figcaption>' + FH.esc(ph.caption) + " " + FH.conf(EV.photos[ph.id]) +
         (ph.note ? ' <span class="muted">' + FH.esc(ph.note) + "</span>" : "") +
         (bits.length ? '<span class="muted" style="display:block;margin-top:3px">' + bits.join(" · ") + "</span>" : "") + "</figcaption></figure>";
@@ -115,6 +115,7 @@
     opener = btn;
     pop = document.createElement("div");
     pop.className = "conf-pop";
+    pop._ctxFrom = btn; // names in here belong to whatever the marker sits beside
     pop.setAttribute("role", "dialog");
     pop.setAttribute("aria-label", "Sources");
     pop.innerHTML = '<div class="conf-pop-head"><span class="conf-key ' + level + '"><i></i>' + NAMES[level] +

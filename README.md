@@ -12,8 +12,8 @@ family-uploaded photos, that's when to add Postgres back (see *Where a database 
 
 | Page | What it does |
 |---|---|
-| `index.html` | The family tree: one column per generation, couples on a single card. Hover any card to trace its line; search jumps to a person. |
-| `person.html?id=eh-mueller` | One person: facts, biography, close family, stories, places, tags and photographs, each statement with its confidence. |
+| `index.html` | The family tree: one column per generation, couples on a single card. Hover any card to trace its line; search jumps to a person, by any name they used. |
+| `person.html?id=eh-mueller` | One person: facts, other names, biography, close family, stories, places, tags and photographs, each statement with its confidence. |
 | `stories.html` / `story.html?id=civil-war` | The narrative sections of the history, each linked to its people, places, tags and photos. |
 | `places.html` / `place.html?id=mueller-farm` | Every place: who was there, when, and how sure we are. |
 | `map.html` | The playable map. Press play and the year advances. |
@@ -22,6 +22,8 @@ family-uploaded photos, that's when to add Postgres back (see *Where a database 
 | `confidence.html` | How confidence works, and every point where sources disagree. |
 | `archive-plan.html` | How the archive is organized and what is left to do. |
 | `restructure.html` | Open questions for the family, with an export of the answers. |
+
+Hovering or focusing any person's name shows a short biography (`js/names.js`, text in `data/names.js`).
 
 ## The content
 
@@ -34,6 +36,7 @@ drive of about 5,700 files that is **not** in this repo. The site never reads ei
 | `places.js` | Places, and presence records: these people were here between these years |
 | `stories.js` | Titles, summaries and links between people, places and photos |
 | `evidence.js` | The text of every biography and story, sentence by sentence, with its sources |
+| `names.js` | Other names and the one-line biographies |
 | `photos.js` | Captions and who is pictured; files are in `public/photos/` |
 | `tags.js` | Archive subjects for each person, story and place |
 | `questions.js` | Open questions for the family |
@@ -101,7 +104,7 @@ Without `FAMILY_CODE` set, you'll be stuck at the sign-in page — that's the ga
 
 The data files are plain JS and can be edited by hand, with no build step.
 
-- **A person**: add to `people.js`, keeping `parentIds` and `childIds` in step.
+- **A person**: add to `people.js`, keeping `parentIds` and `childIds` in step, and give them a line in `names.js`.
 - **A sentence in a biography or story**: add `{"t": "...", "src": [...]}` to the right entry in `evidence.js`.
 - **A place and who was there**: add to `window.FH.places`, then to `window.FH.presence`, with sources.
 - **A photo**: put it in `public/photos/` with its metadata removed, and add it to `photos.js`.

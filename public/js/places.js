@@ -29,7 +29,7 @@
       '<p class="muted">' + FH.esc(pl.modern) + (pl.approx ? " · Map position is approximate" : "") + "</p>" + FH.tallyBar(recs) +
       '</div><hr class="rule-orn"><div class="cols"><div><div class="section"><h2>Who was here, and when</h2>' +
       (recs.length ? '<ul class="linklist">' + recs.map(function (r) {
-        return '<li><div class="place-row"><span class="yrs">' + years(r) + '</span><span><span class="title">' + FH.esc(r.label) + "</span> " +
+        return '<li data-ctx="rec:' + r.n + '"><div class="place-row"><span class="yrs">' + years(r) + '</span><span><span class="title">' + FH.esc(r.label) + "</span> " +
           FH.conf(r, true) + '<span class="sub">' + r.personIds.map(FH.person).filter(Boolean).map(function (p) {
             return FH.personLink(p, { dates: false });
           }).join(", ") + "</span></span></div></li>";

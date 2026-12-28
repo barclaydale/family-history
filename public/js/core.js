@@ -7,6 +7,7 @@
   FH.placesById = {};
   FH.storiesById = {};
   FH.photosById = {};
+  (FH.presence || []).forEach(function (r, i) { r.n = i; }); // so a clamped copy can point back to its record
   (FH.people || []).forEach(function (p) { FH.peopleById[p.id] = p; });
   (FH.places || []).forEach(function (p) { FH.placesById[p.id] = p; });
   (FH.stories || []).forEach(function (s) { FH.storiesById[s.id] = s; });
@@ -40,6 +41,37 @@
   };
 
   FH.isLiving = function (p) { return !!p.birthYear && !p.deathYear; };
+
+  /* ---------- other names (data/names.js) ---------- */
+  FH.otherNames = function (p) {
+    var list = ((FH.names || {})[p.id] || {}).names || [];
+    return list.filter(function (o) { return o.p; }).concat(list.filter(function (o) { return !o.p; }));
+  };
+
+  /* What everyone called them, when it is not simply the first word of their name. */
+  FH.preferredName = function (p) {
+    var first = FH.otherNames(p)[0];
+    return first && first.p && first.n !== p.name && first.n !== p.name.split(" ")[0] ? first.n : "";
+  };
+  /* The same, for lists: skipped when the name already shows it in quotes. */
+  FH.nickname = function (p) {
+    var n = FH.preferredName(p);
+    return n && p.name.indexOf('"' + n + '"') === -1 ? n : "";
+  };
+
+  function plain(s) { return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f"“”]/g, ""); }
+  FH.nameMatches = function (p, query) {
+    var q = plain(query).trim();
+    return [p.name, p.nickname || ""].concat(FH.otherNames(p).map(function (o) { return o.n; }))
+      .some(function (n) { return plain(n).indexOf(q) !== -1; });
+  };
+  /* The other name that made a search match, when the main name does not show why. */
+  FH.matchedName = function (p, query) {
+    var q = plain(query).trim();
+    if (!q || plain(p.name).indexOf(q) !== -1) return "";
+    var hit = FH.otherNames(p).filter(function (o) { return plain(o.n).indexOf(q) !== -1; })[0];
+    return hit ? hit.n : "";
+  };
 
   /* ---------- relationships ---------- */
   FH.parents = function (p) { return (p.parentIds || []).map(FH.person).filter(Boolean); };
@@ -93,7 +125,7 @@
     if (person.birthYear && start < person.birthYear) start = person.birthYear;
     if (person.deathYear && pr.kind !== "grave" && end > person.deathYear) end = person.deathYear;
     if (start > end) return null;
-    return { placeId: pr.placeId, startYear: start, endYear: end, label: pr.label, kind: pr.kind, src: pr.src, c: pr.c };
+    return { placeId: pr.placeId, startYear: start, endYear: end, label: pr.label, kind: pr.kind, src: pr.src, c: pr.c, n: pr.n };
   };
 
   FH.presenceFor = function (id) {

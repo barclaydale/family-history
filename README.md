@@ -8,6 +8,9 @@ A static site (plain HTML/CSS/JS, in `public/`) on **Vercel**. The history itsel
 family adds (notes, approvals, answers to contradictions, photo details) lives in a free **Neon Postgres** database in the same
 Vercel account, so every device shows the same thing and nothing is kept in a browser. See *The family database*.
 
+The menu is People, Stories, Places, Documents, Map and Tasks (Photo details, Approvals, Contradictions). The site name opens the family tree.
+It is set in `NAV` in `js/ui.js`.
+
 | Page | What it does |
 |---|---|
 | `index.html` | The family tree: one column per generation, couples on a single card. Hover any card to trace its line; search jumps to a person, by any name they used. |

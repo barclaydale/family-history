@@ -20,7 +20,7 @@ Vercel account, so every device shows the same thing and nothing is kept in a br
 | `confidence.html` | How confidence works, and every point where sources disagree. |
 | `document.html` / `document.html?id=2351` | Every document behind the confidence levels, and one document to read, with where the site uses it. The "View document" links open these. |
 | `photos.html` | Archive photos that are missing a person, place, date or description, one large photo at a time with a form under it. Answers save to the family database. |
-| `approvals.html` | Every person, story and place page and whether someone has verified it, the log of notes on what is wrong, and one export for both. |
+| `approvals.html` | Every person, story and place page and whether someone has verified it, and the log of notes on what is wrong. Both save to the family database. |
 | `restructure.html` | Contradictions: every place the documents disagree, each side’s documents linked. Answers save to the family database. |
 
 Hovering or focusing any person's name shows a short biography (`js/names.js`, text in `data/names.js`).
@@ -42,7 +42,7 @@ drive of about 5,700 files that is **not** in this repo. The site never reads ei
 | `questions.js` | The contradictions, and the ones already answered |
 | `photo-list.js` | The photos on `photos.html`: catalog details, and each file's name and folder before and now. Pictures are in `public/photos/list/`, by file number. |
 | `documents.js` | The document behind each source, by archive file number: title, kind, pictures and text. Files are in `public/documents/`. |
-| `reviews.js` | Pages the family has verified and notes that have been dealt with, from the `family-review.json` they export |
+| `reviews.js` | Pages the family has verified and notes that have been dealt with, from `family-review.json` |
 
 ### Confidence
 
@@ -136,8 +136,8 @@ document, ask first.
 ### Applying a review file
 
 On any person, story or place page, highlighting words offers **Revise** and **Incorrect** and a box for a note
-(`js/notes.js`). Notes and approvals stay in that browser until someone exports `family-review.json` from
-`approvals.html`. To apply one:
+(`js/notes.js`). Notes and approvals save to the family database; `scripts/get-saved.mjs` writes them to
+`family-review.json`. To apply them:
 
 1. For each entry in `notes`, find the words in `quote` (with `context` and `section` around them) in the data files,
    check the note against the sources, and correct every place that says the same thing. The note is itself a source:

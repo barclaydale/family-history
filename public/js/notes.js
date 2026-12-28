@@ -19,10 +19,10 @@
   R.noteHtml = function (n) {
     var said = n.was || n.quote;
     return '<li class="rv-item" data-note="' + FH.esc(n.id) + '"><p class="rv-top"><span class="rv-kind ' + n.kind + '">' + KIND[n.kind] + '</span><span class="rv-status ' + n.status + '">' + STATUS[n.status] + "</span>" +
-      '<span class="muted small">' + FH.esc(n.by) + ", " + R.day(n.when) + (n.section ? " · " + FH.esc(n.section) : "") + "</span></p>" +
+      '<span class="muted small">' + R.day(n.when) + (n.section ? " · " + FH.esc(n.section) : "") + "</span></p>" +
       (n.now ? '<dl><dt>It said</dt><dd class="was">' + FH.esc(said) + '</dd><dt>Now it says</dt><dd class="now">' + FH.esc(n.now) + "</dd></dl>"
         : n.quote ? "<blockquote>" + FH.esc(n.quote) + "</blockquote>" : '<p class="muted small">About the whole page</p>') +
-      '<p class="rv-text"><b>' + FH.esc(n.by) + " wrote:</b> " + FH.esc(n.note) + "</p>" +
+      '<p class="rv-text"><b>Note:</b> ' + FH.esc(n.note) + "</p>" +
       (n.reply ? '<p class="rv-text"><b>Reply' + (n.updated ? ", " + R.day(n.updated) : "") + ":</b> " + FH.esc(n.reply) + "</p>" : "") +
       '<p class="rv-acts">' + (n.quote || n.now ? '<button type="button" class="linkish" data-note-show>Show it on the page</button>' : "") +
       (n.sent ? "" : '<button type="button" class="linkish" data-note-edit>Edit</button><button type="button" class="linkish" data-note-delete>Delete</button>') + "</p></li>";
@@ -171,13 +171,11 @@
     place(p.rect);
   }
   function write(kind) {
-    var name = R.load().name;
     if (!writing) {
       writing = true;
       pop.classList.add("writing");
       pop.insertAdjacentHTML("beforeend", "<form>" + (pick.quote ? "<blockquote>" + FH.esc(pick.quote.length > 260 ? pick.quote.slice(0, 260) + "…" : pick.quote) + "</blockquote>" : "") +
         '<label for="rv-words"></label><textarea id="rv-words" rows="7"></textarea>' +
-        (name ? "" : '<label for="rv-who">Your name</label><input type="text" id="rv-who" maxlength="40" autocomplete="given-name">') +
         '<p class="rv-note small" role="alert"></p><div class="rv-choose"><button type="submit" class="btn primary">Save note</button><button type="button" class="btn" data-close>Cancel</button></div></form>');
       if (pick.range) paint("fh-now", [pick.range]);
     }
@@ -188,14 +186,13 @@
     pop.querySelector("textarea").focus({ preventScroll: true });
   }
   function keep() {
-    var text = pop.querySelector("textarea").value.trim(), who = pop.querySelector("#rv-who"), name = who ? who.value.trim() : R.load().name, err = pop.querySelector(".rv-note");
+    var text = pop.querySelector("textarea").value.trim(), err = pop.querySelector(".rv-note");
     if (!text) { err.textContent = "Please type a note first."; pop.querySelector("textarea").focus(); return; }
-    if (!name) { err.textContent = "Please type your name."; who.focus(); return; }
     var n = { id: "n" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), page: here.key, title: here.title, kind: pick.kind, quote: pick.quote || "", nth: pick.nth || 0,
-      section: pick.section || "", context: pick.context || "", note: text, by: name, when: new Date().toISOString() };
+      section: pick.section || "", context: pick.context || "", note: text, when: new Date().toISOString() };
     closePop();
     window.getSelection().removeAllRanges();
-    var ok = R.saveNotes(function (list, s) { s.name = name; return list.concat(n); });
+    var ok = R.saveNotes(function (list) { return list.concat(n); });
     var d = panel.querySelector("details"); if (d) d.open = true;
     panel.querySelector(".rv-note").textContent = ok ? "" : "This browser can’t keep this note after you close the page. Export it from Approvals first.";
     toast(ok ? "Note saved." : "Note saved for now. Export it before you close the page.");

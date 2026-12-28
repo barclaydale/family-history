@@ -469,15 +469,6 @@
   }
 
   /* ---------- export ---------- */
-  function who() { try { return (JSON.parse(localStorage.getItem("fh-reviews")) || {}).name || S.name || ""; } catch (e) { return S.name || ""; } }
-  function keepName(name) {
-    S.name = name;
-    try {
-      var s = JSON.parse(localStorage.getItem("fh-reviews")) || {};
-      s.approved = s.approved || {}; s.name = name;
-      localStorage.setItem("fh-reviews", JSON.stringify(s));
-    } catch (e) { /* asked again next time */ }
-  }
   function record(n) {
     var d = S.store.photos[n], r = Object.assign({ n: +n }, d.rec, byN[n] || {}), changes = {}, note = [d.note || ""];
     FIELDS.forEach(function (k) { if (k in d) changes[k] = { from: r[k], to: d[k] }; });
@@ -488,9 +479,6 @@
   function exportAll() {
     commitAll();
     if (!Object.keys(S.store.photos).length) { $("export-note").textContent = "There is nothing to export yet. Fill in a photo first."; return; }
-    var name = who() || $("name").value.trim();
-    if (!name) { $("name-box").hidden = false; $("name").focus(); $("export-note").textContent = "Please type your name, then press the button again."; return; }
-    if (!who()) keepName(name);
     var at = new Date().toISOString();
     store(function (s) {
       Object.keys(s.photos).forEach(function (n) { /* the list may have changed since these names were worked out */
@@ -500,11 +488,10 @@
       s.exported = at;
     });
     var photos = Object.keys(S.store.photos).map(record), a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([JSON.stringify({ kind: "mueller-photo-updates", exported: at, by: name, photos: photos }, null, 2)], { type: "application/json" }));
+    a.href = URL.createObjectURL(new Blob([JSON.stringify({ kind: "mueller-photo-updates", exported: at, photos: photos }, null, 2)], { type: "application/json" }));
     a.download = "photo-updates.json";
     a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
-    $("name-box").hidden = true;
     $("export-note").textContent = "Saved photo-updates.json with " + count(photos.length, "photo", "photos") + ". Look for it in your Downloads folder and give it to Claude, which updates the files on the computer and the website.";
     refresh();
   }

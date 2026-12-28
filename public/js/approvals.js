@@ -19,7 +19,7 @@
       var t = FH.tally(R.claims(p)), weak = t.low + t.none, when = p.item.years || (p.kind === "person" ? FH.yearSpan(p.item) : "");
       return '<li><div><a class="title" href="' + p.href + '">' + FH.esc(p.title) + "</a>" + (when ? ' <span class="dates">' + FH.esc(when) + "</span>" : "") +
         '<span class="sub">' + R.KINDS[p.kind] + " · " + t.all + (t.all === 1 ? " statement" : " statements") + (weak ? ", " + weak + " low confidence" : "") + (p.open ? " · " + p.open + (p.open === 1 ? " note" : " notes") + " waiting" : "") + "</span></div><div>" +
-        R.badge(p.st) + (p.st.by ? '<span class="sub">' + FH.esc(p.st.by) + ", " + R.day(p.st.when) + "</span>" : "") + "</div></li>";
+        R.badge(p.st) + (p.st.when ? '<span class="sub">' + R.day(p.st.when) + "</span>" : "") + "</div></li>";
     }).join("") || '<li class="empty">' + (words || kind ? "No pages match." : show === "verified" ? "No pages have been verified yet." : "Every page has been verified.") + "</li>";
   }
 
@@ -44,16 +44,16 @@
   function exportAll() {
     var s = R.load(), note = $("ap-note"), notes = waiting().map(function (n) {
       var pg = R.pageOf(n.page), o = Object.assign({}, n, { link: pg ? pg.href : "" });
-      delete o.status;
+      delete o.status; delete o.by;
       return o;
     });
     var approved = Object.keys(s.approved).map(function (k) {
       var a = s.approved[k], p = R.pageOf(k);
-      return { page: k, title: p ? p.title : k, by: a.by, when: a.when, print: a.print, withdrawn: !!a.off };
+      return { page: k, title: p ? p.title : k, when: a.when, print: a.print, withdrawn: !!a.off };
     });
     if (!approved.length && !notes.length) { note.textContent = "Nothing to export yet. Verify a page or leave a note first."; return; }
     var a = document.createElement("a"), now = new Date().toISOString();
-    a.href = URL.createObjectURL(new Blob([JSON.stringify({ kind: "mueller-family-review", exported: now, by: s.name,
+    a.href = URL.createObjectURL(new Blob([JSON.stringify({ kind: "mueller-family-review", exported: now,
       about: "Notes and approvals from the family history website. Each note quotes the words on the page, gives the text around them, and says what should change. See 'Applying a review file' in README.md.",
       notes: notes, approved: approved }, null, 2)], { type: "application/json" }));
     a.download = "family-review.json";
@@ -67,7 +67,7 @@
     if (!list.length) { note.textContent = "There are no new notes to copy."; return; }
     var text = "Notes from the Mueller family history website\n\n" + list.map(function (n, i) {
       return (i + 1) + ". " + n.kind.toUpperCase() + ": " + n.title + " (" + n.page + ")\n" + (n.section ? "Section: " + n.section + "\n" : "") + (n.quote ? 'The page says: "' + n.quote + '"\n' : "About the whole page\n") +
-        (n.context && n.context !== n.quote ? 'In context: "' + n.context + '"\n' : "") + n.by + " wrote: " + n.note + "\nNote id: " + n.id + ", " + n.when;
+        (n.context && n.context !== n.quote ? 'In context: "' + n.context + '"\n' : "") + "Note: " + n.note + "\nNote id: " + n.id + ", " + n.when;
     }).join("\n\n");
     navigator.clipboard.writeText(text).then(function () { note.textContent = "Copied " + list.length + (list.length === 1 ? " note." : " notes.") + " Paste into Claude."; },
       function () { note.textContent = "This browser would not copy. Use the export button instead."; });

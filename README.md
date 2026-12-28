@@ -129,7 +129,7 @@ On any person, story or place page, highlighting words offers **Revise** and **I
 2. Copy the note into `notes` in `data/reviews.js`, keeping its `id`, `page` and `quote`, and add `status`
    (`"updated"`, `"kept"` or `"question"`), `was` and `now` (the exact words on the page, for `"updated"`), `reply`
    (one sentence: what changed and why) and `updated` (the time, as an ISO date).
-3. Copy each entry in `approved` into `approved` in `data/reviews.js` as `"page": { by, when, print }`, unless it is `withdrawn`.
+3. Copy each entry in `approved` into `approved` in `data/reviews.js` as `"page": { when, print }`, unless it is `withdrawn`.
    Keep `print` as it is: a page whose words have changed since will ask to be verified again.
 
 This file is public. Leave out anything in a note about living people's health, addresses or contact details.

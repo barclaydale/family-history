@@ -77,7 +77,6 @@
 .ph-send p { max-width: 72ch; }
 #ph-since { font-weight: 600; }
 #ph-export-form { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
-#ph-name-box { flex: 0 1 260px; }
 #ph-export-note { margin: 12px 0 0; }
 #ph-export-note:empty { display: none; }
 

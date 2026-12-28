@@ -11,7 +11,7 @@
     var s = memory;
     if (!s) try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) { /* private browsing */ }
     s = s || {};
-    s.approved = s.approved || {}; s.name = s.name || "";
+    s.approved = s.approved || {};
     return s;
   };
   /* False when the browser will not keep it past this visit. */
@@ -83,17 +83,16 @@
     if (R.notes(pg.key).some(function (n) { return R.isNews(pg, n); })) return { status: "updated" };
     if (!a || a.off) return { status: "waiting" };
     if (R.notes(pg.key).some(function (n) { return n.status === "open" && n.when > a.when; })) return { status: "waiting" }; // someone found a problem since
-    return { status: a.print === R.print(pg) ? "verified" : "changed", by: a.by, when: a.when };
+    return { status: a.print === R.print(pg) ? "verified" : "changed", when: a.when };
   };
-  R.approve = function (pg, name) {
+  R.approve = function (pg) {
     var s = R.load();
-    s.name = name;
-    s.approved[pg.key] = { by: name, when: new Date().toISOString(), print: R.print(pg) };
+    s.approved[pg.key] = { when: new Date().toISOString(), print: R.print(pg) };
     return R.save(s);
   };
   R.undo = function (pg) {
     var s = R.load();
-    if (SENT.approved[pg.key]) s.approved[pg.key] = { off: true, when: new Date().toISOString(), by: s.name };
+    if (SENT.approved[pg.key]) s.approved[pg.key] = { off: true, when: new Date().toISOString() };
     else delete s.approved[pg.key];
     return R.save(s);
   };
@@ -103,21 +102,20 @@
 
   /* ---------- the bar on each wiki page ---------- */
   function bar(box, pg, note) {
-    var st = R.state(pg), name = R.load().name, next = null, wait = R.notes(pg.key).filter(function (n) { return n.status === "open"; }).length;
+    var st = R.state(pg), next = null, wait = R.notes(pg.key).filter(function (n) { return n.status === "open"; }).length;
     if (st.status === "verified") {
       var all = R.pages(), at = all.map(function (p) { return p.key; }).indexOf(pg.key);
       next = all.slice(at + 1).concat(all.slice(0, at)).filter(function (p) { return R.state(p).status !== "verified"; })[0];
     }
     box.className = "rv-bar " + st.status;
     box.innerHTML = '<div class="rv-say">' + R.badge(st) + "<span>" +
-      (st.status === "verified" ? "Checked by " + FH.esc(st.by) + " on " + R.day(st.when) + "."
-        : st.status === "changed" ? FH.esc(st.by) + " approved this on " + R.day(st.when) + ", and it has changed since. Please look again."
+      (st.status === "verified" ? "Checked on " + R.day(st.when) + "."
+        : st.status === "changed" ? "Approved on " + R.day(st.when) + ", but it has changed since. Please look again."
         : st.status === "updated" ? "This page has new information from a family note. See what changed below, then approve it if it is right."
         : "Is everything on this page right?") + (wait ? " " + wait + (wait === 1 ? " note is" : " notes are") + " waiting for an update." : "") + "</span></div>" +
       '<form class="rv-do">' + (st.status === "verified"
         ? '<button type="button" class="linkish" data-undo>Undo</button>' + (next ? '<a class="btn" href="' + next.href + '">Next page to check</a>' : "")
-        : (name ? "" : '<label for="rv-name">Your name</label><input type="text" id="rv-name" autocomplete="given-name" maxlength="40">') +
-          '<button type="submit" class="btn primary">Mark as verified</button>') +
+        : '<button type="submit" class="btn primary">Mark as verified</button>') +
       '<a href="approvals.html">All approvals</a></form><p class="rv-note small" role="status">' + FH.esc(note || "") + "</p>";
   }
   document.addEventListener("DOMContentLoaded", function () {
@@ -133,15 +131,13 @@
     var lost = "This browser can’t keep this after you close the page. Export it from All approvals first.";
     box.addEventListener("submit", function (e) {
       e.preventDefault();
-      var input = box.querySelector("#rv-name"), name = input ? input.value.trim() : R.load().name;
-      if (!name) { box.querySelector(".rv-note").textContent = "Please type your name first."; input.focus(); return; }
-      bar(box, pg, R.approve(pg, name) ? "" : lost);
+      bar(box, pg, R.approve(pg) ? "" : lost);
       box.querySelector("a, button").focus();
     });
     box.addEventListener("click", function (e) {
       if (!e.target.closest("[data-undo]")) return;
       bar(box, pg, R.undo(pg) ? "" : lost);
-      box.querySelector("input, button").focus();
+      box.querySelector("button").focus();
     });
   });
 })();

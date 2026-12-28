@@ -430,7 +430,7 @@ window.FH.people = [
    "charles-henry-mueller",
    "mary-helen-catharine-mueller"
   ],
-  "bio": "Her name was Frances Helena, but she went by Helen. Studied midwifery in the 1870s to help support the family, and by her own licensing application (midwife licenses became mandatory in Wisconsin in 1905) had trained under a physician and personally delivered over 2,000 babies with no deaths — including nearly all of her own grandchildren, and many nieces and nephews. Her grandchildren recalled that she also counseled Native American families about midwifery and gave them food. After her husband's death she founded and led the Julius Mueller Circle No. 20, Ladies of the Grand Army of the Republic, in Milwaukee, which raised money to support a room at the Waupaca Home in northern Wisconsin for veterans and their wives during illness.",
+  "bio": "Her name was Frances Helena, but she went by Helen. Studied midwifery in the 1870s to help support the family, and by her own 1909 licensing application had trained under a physician and personally delivered about 2,000 babies — including nearly all of her own grandchildren, and many nieces and nephews. Her grandchildren recalled that she also counseled Native American families about midwifery and gave them food. After her husband's death she founded and led the Julius Mueller Circle No. 20, Ladies of the Grand Army of the Republic, in Milwaukee, and she supported a room at the Waupaca Home in northern Wisconsin for veterans and their wives during illness.",
   "note": null,
   "relation": "blood",
   "photoIds": [
@@ -681,7 +681,7 @@ window.FH.people = [
    "george-alfred-mueller",
    "eileen-anne-mueller"
   ],
-  "bio": "Known as EH. Born at 561 3rd Street in Milwaukee. First married Minnie Weber on April 24, 1890; she died of tuberculosis on March 2, 1892, and their son Eddie Robert died of measles and croup in February 1894, at three. On September 1, 1901, EH married Anna Dietrich, nearly nineteen years his junior, before a justice of the peace in St. Joseph, Berrien County, Michigan, with no family present; the family history notes this looks like an elopement. He worked as a plumber (1885–1912, and again 1924–25 in sales), Milwaukee County Recorder of Deeds (1913–18 and 1921–22), in real estate (1919–20), and as a city health inspector (1926–c.1937). He was an original member of the German social club that became the Comet Benevolent Society in 1886, serving continuously on its board and as its first president, alongside his brother-in-law John Saxer. He lived at a series of Milwaukee addresses over his life — 1301 3rd St., 474 24th St., 710 Walnut St., 559 40th St., 2447 Grand Ave., 838 27th St., and finally 2352 27th St., where he died in 1944.",
+  "bio": "Known as EH. Born at 561 3rd Street in Milwaukee. First married Minnie Weber on April 24, 1890; she died of tuberculosis on March 2, 1892, and their son Eddie Robert died of measles and croup in February 1894, at three. On September 1, 1901, EH married Anna Dietrich, nearly nineteen years his junior, before a justice of the peace in St. Joseph, Berrien County, Michigan, with no family present; the family history notes this looks like an elopement. He worked as a plumber (1885–1912, and again 1924–25 in sales), Milwaukee County Recorder of Deeds (1913–18 and 1921–22), in real estate (1919–20), and as a city health inspector (1926–c.1939). He was an original member of the German social club that became the Comet Benevolent Society in 1886, serving continuously on its board and as its first president, alongside his brother-in-law John Saxer. He lived at a series of Milwaukee addresses over his life — 1301 3rd St., 474 24th St., 710 Walnut St., 559 40th St., 2447 Grand Ave., 838 27th St., and finally 2352 27th St., where he died in 1944.",
   "note": "",
   "relation": "blood",
   "photoIds": [
@@ -1652,7 +1652,7 @@ window.FH.people = [
    "shirley-louise-mueller",
    "edward-albert-mueller-jr"
   ],
-  "bio": "Known as Ed. Attended Layton School of Art, like his brother Art, and worked across photography, oils, and other media — he photographed the Beaver Lake Dinghy Club races for nearly a decade. Owned a third of Mueller Engraving / Mueller Krus Company (founded by his brother Julie) and ran its sales side; became company president after Julie's death in 1970, with his children Bim and Bob Jr. as co-owners. Purchased the family's house on Beaver Lake in 1955. One of the four Mueller brothers still living at the 1983 family reunion.",
+  "bio": "Known as Ed. Worked across photography, oils, and other media — he photographed the Beaver Lake Dinghy Club races for nearly a decade. Owned a third of Mueller Engraving / Mueller Krus Company (founded by his brother Julie) and ran its sales side; became company president after Julie's death in 1970, with his children Bim and Bob Jr. as co-owners. Purchased the family's house on Beaver Lake in 1955. One of the four Mueller brothers still living at the 1983 family reunion.",
   "note": null,
   "relation": "blood",
   "photoIds": [
@@ -2012,7 +2012,7 @@ window.FH.people = [
    "christian-mueller",
    "mary-angel-mueller"
   ],
-  "bio": "Attended dental school at Northwestern University, paying off his education by teaching dentistry in Texas and Arkansas during World War II. Also painted in watercolor and belonged to a watercolor club in California, where several of his paintings depict San Diego and Santa Barbara scenes. One of the four Mueller brothers still living at the 1983 family reunion.",
+  "bio": "Attended dental school at Northwestern University, starting in 1944. Also painted in watercolor and belonged to a watercolor club in California, where several of his paintings depict San Diego and Santa Barbara scenes. One of the four Mueller brothers still living at the 1983 family reunion.",
   "note": null,
   "relation": "blood",
   "photoIds": [

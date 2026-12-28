@@ -33,8 +33,10 @@
     return '<article class="question" id="q-' + q.id + '"><h3 id="h-' + q.id + '">' + esc(q.q) + "</h3>" +
       (q.tip ? '<p class="muted small">' + esc(q.tip) + "</p>" : "") +
       (sides.length ? '<ul class="sides" role="radiogroup" aria-labelledby="h-' + q.id + '">' + sides.map(function (s) {
-        return option(s.says, "<ul>" + (s.docs || []).map(function (d) { return "<li>" + docLink(d[0], d[2]) + (d[1] ? "<span>" + esc(d[1]) + "</span>" : "") + "</li>"; }).join("") +
-          (s.missing ? "<li>" + esc(s.missing) + "<span>Not on the site</span></li>" : "") + "</ul>");
+        var row = function (d) { return "<li>" + docLink(d[0], d[2]) + (d[1] ? "<span>" + esc(d[1]) + "</span>" : "") + "</li>"; }, told = FH.retold(s.docs);
+        return option(s.says, "<ul>" + FH.real(s.docs).map(row).join("") +
+          (s.missing ? "<li>" + esc(s.missing) + "<span>Not on the site</span></li>" : "") +
+          (told.length ? '<li class="muted">Also in the family’s write-ups, which don’t count as evidence:<ul>' + told.map(row).join("") + "</ul></li>" : "") + "</ul>");
       }).join("") + option(UNSURE) + "</ul>" : (q.docs ? '<p class="small">Look at: ' + q.docs.map(function (d) { return docLink(d); }).join(", ") + "</p>" : "")) +
       '<label class="small" for="n-' + q.id + '">' + (sides.length ? "Another answer, or how you know" : "Your answer") + '</label><textarea id="n-' + q.id +
       '" data-q="' + q.id + '" rows="2">' + esc(notes[q.id] || "") + "</textarea>" +

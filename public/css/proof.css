@@ -1,0 +1,20 @@
+/* Needs proof page. */
+.topic-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 22px; }
+.topic-nav button { padding: 9px 16px; border: 1px solid var(--rule-strong); border-radius: 999px; background: #fff; font: inherit; font-size: 15px; color: var(--ink); cursor: pointer; }
+.topic-nav button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.pf-list { list-style: none; margin: 0; padding: 0; max-width: 76ch; }
+.pf-list > li > a { display: flex; flex-wrap: wrap; gap: 2px 16px; justify-content: space-between; align-items: baseline; padding: 13px 4px; border-top: 1px solid var(--rule); text-decoration: none; }
+.pf-list > li > a:hover { background: var(--paper-3); }
+.pf-list > li > a b { font-weight: 600; }
+.pf-list > li > a span { font-size: 14px; color: var(--ink-2); }
+.pf-topic { max-width: 76ch; }
+.pf-topic h2 { margin: 12px 0 4px; }
+.pf-topic h3 { margin: 26px 0 4px; }
+.pf-item { padding: 15px 0; border-top: 1px solid var(--rule); }
+.pf-item p { margin: 0 0 6px; }
+.pf-item dl { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 5px 12px; margin: 0; font-size: 14.5px; }
+.pf-item dt { color: var(--ink-2); }
+.pf-item dd { margin: 0; overflow-wrap: anywhere; }
+.pf-item dd span { display: block; }
+.pf-foot { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 0; padding-top: 18px; border-top: 1px solid var(--rule); }
+@media (max-width: 560px) { .pf-item dl { grid-template-columns: 1fr; gap: 1px; } .pf-item dd { margin-bottom: 7px; } }

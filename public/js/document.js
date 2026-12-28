@@ -47,6 +47,7 @@
     var pics = d.p || [], many = pics.length > 6;
     main.innerHTML = '<div class="page-head"><p class="eyebrow"><a href="document.html">All documents</a></p><h1>' + esc(d.t) + "</h1>" +
       '<p class="lede">' + esc([d.k, d.d].filter(Boolean).join(", ")) + '</p><p class="doc-file"><span class="muted">File in the family archive:</span> ' + esc(d.f) + "</p></div>" +
+      (FH.isRetelling(id) ? '<p class="doc-only">This was written by the family from other documents. It helps show where to look, but this site does not count it as evidence.</p>' : "") +
       (d.only ? '<p class="doc-only">' + esc(d.only) + "</p>" : "") + (d.u ? '<p><a href="' + esc(d.u) + '" target="_blank" rel="noopener">Read the original article</a></p>' : "") + (d.cut ? '<p class="doc-only">' + esc(d.cut) + "</p>" : "") +
       (many && d.words ? '<div class="doc-find"><label for="doc-q">Find words in these pages</label><input type="search" id="doc-q" autocomplete="off"><p id="doc-n" role="status"></p></div>' : "") +
       '<div id="doc-text" class="doc-text" hidden></div><div class="doc-pages">' + pics.map(function (p, i) {
@@ -88,7 +89,7 @@
       var list = ids.filter(function (i) { return (!k || DOCS[i].k === k) && w.every(function (x) { return hay[i].indexOf(x) >= 0; }); });
       document.getElementById("dl-n").textContent = list.length + (list.length === 1 ? " document" : " documents");
       document.getElementById("dl").innerHTML = list.map(function (i) {
-        return '<li><a class="title" href="' + FH.docHref(i) + '">' + esc(DOCS[i].t) + '</a><span class="sub">' + esc([DOCS[i].k, DOCS[i].d].filter(Boolean).join(", ")) + (DOCS[i].only ? " · only the facts used are shown" : "") + "</span></li>";
+        return '<li><a class="title" href="' + FH.docHref(i) + '">' + esc(DOCS[i].t) + '</a><span class="sub">' + esc([DOCS[i].k, DOCS[i].d].filter(Boolean).join(", ")) + (FH.isRetelling(i) ? " · a family write-up, not counted as evidence" : "") + (DOCS[i].only ? " · only the facts used are shown" : "") + "</span></li>";
       }).join("") || '<li class="empty">No documents match.</li>';
     }
     main.addEventListener("input", draw); draw();

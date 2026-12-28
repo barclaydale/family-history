@@ -7,7 +7,8 @@
    Levels are worked out here, never stored, so adding a source updates the level by itself:
      High      one proof, or three different sources
      Moderate  two different sources
-     Low       one source */
+     Low       one source
+   Retellings (window.FH.retellings: slides, family log, outlines) are never counted; they are shown as leads only. */
 (function () {
   var FH = window.FH;
   var EV = (FH.evidence = FH.evidence || { people: {}, stories: {}, photos: {}, items: {} });
@@ -16,24 +17,33 @@
     research: "Family research", book: "Book or article" };
   var registry = [];
 
+  var RETOLD = {};
+  (FH.retellings || []).forEach(function (id) { RETOLD[id] = 1; });
+  FH.isRetelling = function (id) { return !!RETOLD[id]; };
+  /* The sources that count, and the retellings that do not. */
+  FH.real = function (src) { return (src || []).filter(function (s) { return !RETOLD[s[0]]; }); };
+  FH.retold = function (src) { return (src || []).filter(function (s) { return RETOLD[s[0]]; }); };
+
   FH.origins = function (src) {
     var seen = {};
-    (src || []).forEach(function (s) { seen[s[3]] = 1; });
+    FH.real(src).forEach(function (s) { seen[s[3]] = 1; });
     return Object.keys(seen).length;
   };
   FH.level = function (src) {
-    if (!src || !src.length) return "none";
+    src = FH.real(src);
+    if (!src.length) return "none";
     if (src.some(function (s) { return s[1] === "proof"; })) return "high";
     var n = FH.origins(src);
     return n >= 3 ? "high" : n === 2 ? "moderate" : "low";
   };
-  function why(src) {
-    var n = FH.origins(src);
-    if (!n) return "Nothing in the archive has been matched to this yet.";
+  FH.why = why;
+  function why(all) {
+    var src = FH.real(all), n = FH.origins(src);
+    if (!n) return FH.retold(all).length ? "Only the family’s own write-ups say this. They retell other documents, so they do not count as evidence." : "Nothing in the archive has been matched to this yet.";
     if (src.some(function (s) { return s[1] === "proof"; })) return "At least one source proves this on its own.";
     var hearsay = src.every(function (s) { return s[4] === "memory" || s[4] === "research"; });
     return (n === 1 ? "One source supports this." : n + " different sources support this.") +
-      (hearsay ? " It rests on family memory and family research, not on a record." : "");
+      (hearsay ? " It rests on family memory, not on a record." : "");
   }
 
   /* The marker shown beside a statement. Shape as well as colour carries the level. */
@@ -130,14 +140,17 @@
         (claim.q ? ' <a href="' + FH.questionHref(claim.q) + '">Compare them and answer</a>' : "") + "</p>" : "") +
       (claim.r ? '<p class="settled"><b>Note.</b> ' + FH.esc(claim.r) + (claim.rd ? " See also " + claim.rd.map(function (d) {
         return '<a href="' + FH.docHref(d) + '" target="_blank" rel="noopener">' + (d === "deck" ? "the slides" : "no. " + d) + "</a>"; }).join(", ") + "." : "") + "</p>" : "") +
-      "<ul>" + src.map(function (s) {
+      list(FH.real(src)) + (FH.retold(src).length ? '<p class="retold"><b>Also in the family’s write-ups.</b> Not counted as evidence.</p>' + list(FH.retold(src)) : "") +
+      (FH.real(src).length > FH.origins(src) ? '<p class="muted small">Copies and retellings from the same origin count once.</p>' : "") +
+      '<a class="small" href="confidence.html">How confidence works</a> · <a class="small" href="document.html">All documents</a>';
+    function list(some) {
+      return "<ul>" + some.map(function (s) {
         var it = EV.items[s[0]];
         return "<li><b>" + FH.esc(s[2]) + "</b><span>" + (KIND[s[4]] || "Source") + (s[1] === "proof" ? ", proof on its own" : "") +
           (it ? ' · <code>' + FH.esc(it) + "</code>" : s[0] === "deck" ? " · <i>Mueller History</i> slides (v.1)" : "") + "</span>" +
           (s[0] === null ? "" : '<a class="conf-doc" href="' + FH.docHref(s[0]) + '" target="_blank" rel="noopener">' + (s[0] === "deck" ? "View the slides" : "View document") + "</a>") + "</li>";
-      }).join("") + "</ul>" +
-      (src.length > FH.origins(src) ? '<p class="muted small">Copies and retellings from the same origin count once.</p>' : "") +
-      '<a class="small" href="confidence.html">How confidence works</a> · <a class="small" href="document.html">All documents</a>';
+      }).join("") + "</ul>";
+    }
     document.body.appendChild(pop);
     var r = btn.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
     pop.style.left = Math.max(10, Math.min(r.left - 20, document.documentElement.clientWidth - w - 10)) + window.scrollX + "px";

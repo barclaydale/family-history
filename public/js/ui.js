@@ -10,6 +10,7 @@
     { href: "document.html", label: "Documents", page: "documents" },
     { href: "map.html", label: "Map", page: "map" },
     { label: "Tasks", items: [
+      { href: "proof.html", label: "Needs proof", page: "proof" },
       { href: "photos.html", label: "Photo details", page: "photos" },
       { href: "approvals.html", label: "Approvals", page: "approvals" },
       { href: "restructure.html", label: "Contradictions", page: "review" },

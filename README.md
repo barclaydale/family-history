@@ -8,7 +8,7 @@ A static site (plain HTML/CSS/JS, in `public/`) on **Vercel**. The history itsel
 family adds (notes, approvals, answers to contradictions, photo details) lives in a free **Neon Postgres** database in the same
 Vercel account, so every device shows the same thing and nothing is kept in a browser. See *The family database*.
 
-The menu is People, Stories, Places, Documents, Map and Tasks (Photo details, Approvals, Contradictions). The site name opens the family tree.
+The menu is People, Stories, Places, Documents, Map and Tasks (Needs proof, Photo details, Approvals, Contradictions). The site name opens the family tree.
 It is set in `NAV` in `js/ui.js`.
 
 | Page | What it does |
@@ -24,6 +24,7 @@ It is set in `NAV` in `js/ui.js`.
 | `document.html` / `document.html?id=2351` | Every document behind the confidence levels, and one document to read, with where the site uses it. The "View document" links open these. |
 | `photos.html` | Archive photos that are missing a person, place, date or description, one large photo at a time with a form under it. Answers save to the family database. |
 | `approvals.html` | Every person, story and place page and whether someone has verified it, and the log of notes on what is wrong. Both save to the family database. |
+| `proof.html` | Needs proof: every statement with no source or only one, a single person, story, place or photo at a time. Built from the confidence levels, so it updates itself. |
 | `restructure.html` | Contradictions: every place the documents disagree, each side’s documents linked. Answers save to the family database. |
 
 Hovering or focusing any person's name shows a short biography (`js/names.js`, text in `data/names.js`).
@@ -56,8 +57,13 @@ in `js/evidence.js` and never stored, so adding a source updates it.
 - **Moderate**: two different sources.
 - **Low**: one source.
 
-Sources with the same origin count once. The family's trees, notes, write-ups and slides share one origin
-because they were built from each other. Memories and family research are never proof alone. Where sources
+- **No source yet**: nothing counts for it. It appears first on the Needs proof page.
+
+**The slides, the family log and the family's other write-ups are never evidence.** They retell other documents. They are listed in
+`window.FH.retellings` at the top of `evidence.js`; add any new write-up there. They stay in a statement's `src` as leads, but the site
+does not count them, and a disagreement with only a write-up is not a contradiction: follow the document.
+
+Sources with the same origin count once. Memories are never proof alone. Where sources
 disagree, the statement carries a note.
 
 ### What stays off the site

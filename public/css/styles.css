@@ -261,6 +261,7 @@ input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible
 .conf-pop p { margin: 0 0 8px; }
 .conf-pop ul { list-style: none; margin: 0 0 8px; padding: 0; }
 .conf-pop li { padding: 7px 0; border-top: 1px solid var(--rule); }
+.conf-pop .retold { margin: 10px 0 6px; padding-top: 10px; border-top: 1px solid var(--rule-strong); }
 .conf-pop li b { display: block; font-weight: 500; }
 .conf-pop .conf-doc { display: inline-block; padding: 5px 0 3px; font-weight: 600; font-size: 14px; }
 .conf-pop li span { font-size: 12.5px; color: var(--ink-2); overflow-wrap: anywhere; }

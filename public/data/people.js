@@ -24,7 +24,7 @@ window.FH.people = [
    "robert-edward-mueller-captain",
    "rudolph-o-mueller"
   ],
-  "bio": "Born in the town of Wangten, Silesia (present-day Wągrodno, Poland). Arrived in New York with his wife Elisabeth and their six children on July 26, 1842, and traveled to Milwaukee by way of the Great Lakes, a trip of about ten days. On August 25, 1842 he purchased 80 acres of land in Milwaukee County (the southwest quarter of Section 6, Township 7N, Range 22E) and farmed it, growing wheat, until his death in 1863. Milwaukee's population was about 1,700 people when the family arrived, and Wisconsin was still four years from statehood. He sold off parcels of the original 80 acres through the 1850s, and died intestate, which led to two lawsuits among his descendants decades later over the remaining land.",
+  "bio": "Born in the town of Wangten, Silesia (present-day Wągrodno, Poland). Arrived in New York with his wife Elisabeth and seven younger people on July 26, 1842, and traveled to Milwaukee by way of the Great Lakes, a trip of about ten days. On August 25, 1842 he purchased 80 acres of land in Milwaukee County (the southwest quarter of Section 6, Township 7N, Range 22E) and farmed it, growing wheat, until his death in 1863. Milwaukee's population was about 1,700 people when the family arrived, and Wisconsin was still four years from statehood. He sold off parcels of the original 80 acres through the 1850s, and died intestate, which led to two lawsuits among his descendants decades later over the remaining land.",
   "note": null,
   "relation": "blood",
   "photoIds": [
@@ -73,7 +73,7 @@ window.FH.people = [
    "robert-edward-mueller-captain",
    "rudolph-o-mueller"
   ],
-  "bio": "Wife of Charles Gottfried Mueller. Emigrated with him and their six children from Silesia to Milwaukee in 1842. Outlived her husband by more than twenty years; her death in 1888 (also intestate) set off the first of two lawsuits over the family's farmland.",
+  "bio": "Wife of Charles Gottfried Mueller. Emigrated with him and seven younger people from Silesia to Milwaukee in 1842. Outlived her husband by more than twenty years; her death in 1888 (also intestate) set off the first of two lawsuits over the family's farmland.",
   "note": null,
   "relation": "blood",
   "photoIds": [
@@ -576,7 +576,7 @@ window.FH.people = [
   "birthYear": 1843,
   "deathYear": 1931,
   "birthLabel": "3 Oct 1843",
-  "deathLabel": "3 Nov 1931",
+  "deathLabel": "30 Nov 1931",
   "nickname": null,
   "parentIds": [],
   "spouseIds": [
@@ -681,7 +681,7 @@ window.FH.people = [
    "george-alfred-mueller",
    "eileen-anne-mueller"
   ],
-  "bio": "Known as EH. Born at 561 3rd Street in Milwaukee. First married Minnie Weber on April 24, 1890; she died in 1902, and their son Eddie Robert died of tuberculosis in 1904 at not quite three years old. On September 1, 1901 — while still married to Minnie — EH married Anna Dietrich, seventeen years his junior, before a justice of the peace in St. Joseph, Berrien County, Michigan, with no family present; the family history notes this looks like an elopement. He worked as a plumber (1885–1912, and again 1924–25 in sales), Milwaukee County Recorder of Deeds (1913–18 and 1921–22), in real estate (1919–20), and as a city health inspector (1926–c.1937). He was an original member of the German social club that became the Comet Benevolent Society in 1886, serving continuously on its board and as its first president, alongside his brother-in-law John Saxer. He lived at a series of Milwaukee addresses over his life — 1301 3rd St., 474 24th St., 710 Walnut St., 559 40th St., 2447 Grand Ave., 838 27th St., and finally 2352 27th St., where he died in 1944.",
+  "bio": "Known as EH. Born at 561 3rd Street in Milwaukee. First married Minnie Weber on April 24, 1890; she died of tuberculosis on March 2, 1892, and their son Eddie Robert died of measles and croup in February 1894, at three. On September 1, 1901, EH married Anna Dietrich, seventeen years his junior, before a justice of the peace in St. Joseph, Berrien County, Michigan, with no family present; the family history notes this looks like an elopement. He worked as a plumber (1885–1912, and again 1924–25 in sales), Milwaukee County Recorder of Deeds (1913–18 and 1921–22), in real estate (1919–20), and as a city health inspector (1926–c.1937). He was an original member of the German social club that became the Comet Benevolent Society in 1886, serving continuously on its board and as its first president, alongside his brother-in-law John Saxer. He lived at a series of Milwaukee addresses over his life — 1301 3rd St., 474 24th St., 710 Walnut St., 559 40th St., 2447 Grand Ave., 838 27th St., and finally 2352 27th St., where he died in 1944.",
   "note": "",
   "relation": "blood",
   "photoIds": [
@@ -757,7 +757,7 @@ window.FH.people = [
   ],
   "spouseIds": [],
   "childIds": [],
-  "bio": "Son of EH Mueller and his first wife, Minnie Weber. Died of tuberculosis in 1904, not yet three years old.",
+  "bio": "Son of EH Mueller and his first wife, Minnie Weber. Died of measles and croup in February 1894, at three.",
   "note": null,
   "relation": "blood",
   "photoIds": [
@@ -984,7 +984,7 @@ window.FH.people = [
   "birthYear": 1872,
   "deathYear": 1932,
   "birthLabel": "29 Sep 1872",
-  "deathLabel": "11 May 1932",
+  "deathLabel": "May 1932",
   "nickname": null,
   "parentIds": [
    "julius-mueller-sr",
@@ -1041,7 +1041,7 @@ window.FH.people = [
   "gen": 3,
   "birthYear": 1867,
   "deathYear": 1923,
-  "birthLabel": "1867",
+  "birthLabel": "30 Mar 1867",
   "deathLabel": "13 Jan 1923",
   "nickname": null,
   "parentIds": [],
@@ -1534,7 +1534,7 @@ window.FH.people = [
   "birthYear": 1893,
   "deathYear": 1927,
   "birthLabel": "22 Feb 1893",
-  "deathLabel": "19 Jul 1927",
+  "deathLabel": "18 Jul 1927",
   "nickname": null,
   "parentIds": [],
   "spouseIds": [

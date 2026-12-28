@@ -5,11 +5,11 @@
   var FH = window.FH;
 
   var GEN_YEARS = {
-    1: "b. 1789–1799",
-    2: "b. 1819–1849",
-    3: "b. 1864–1898",
-    4: "b. 1901–1922",
-    5: "b. 1929–1968",
+    1: "b. 1789–1815",
+    2: "b. 1819–1861",
+    3: "b. 1862–1898",
+    4: "b. 1901–1923",
+    5: "b. 1923–1968",
   };
 
   // Marked on the chart as the direct line this history follows forward.

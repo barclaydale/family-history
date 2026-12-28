@@ -93,7 +93,7 @@
     if (person.birthYear && start < person.birthYear) start = person.birthYear;
     if (person.deathYear && pr.kind !== "grave" && end > person.deathYear) end = person.deathYear;
     if (start > end) return null;
-    return { placeId: pr.placeId, startYear: start, endYear: end, label: pr.label, kind: pr.kind };
+    return { placeId: pr.placeId, startYear: start, endYear: end, label: pr.label, kind: pr.kind, src: pr.src, c: pr.c };
   };
 
   FH.presenceFor = function (id) {
@@ -140,6 +140,7 @@
   /* ---------- links ---------- */
   FH.personHref = function (id) { return "person.html?id=" + encodeURIComponent(id); };
   FH.storyHref = function (id) { return "story.html?id=" + encodeURIComponent(id); };
+  FH.placeHref = function (id) { return "place.html?id=" + encodeURIComponent(id); };
   FH.mapHref = function (opts) {
     var q = [];
     if (opts && opts.person) q.push("person=" + encodeURIComponent(opts.person));
@@ -169,9 +170,10 @@
     return { min: min === 9999 ? 1789 : min, max: max || new Date().getFullYear() };
   };
 
-  /* Thumbnail for a person: the first photo that names them. */
+  /* Thumbnail for a person: a picture of them (not a document), with as few others in it as possible. */
   FH.portrait = function (p) {
-    var photos = FH.photosFor(p);
-    return photos.length ? photos[0] : null;
+    var photos = FH.photosFor(p).filter(function (ph) { return ph.portrait; });
+    photos.sort(function (a, b) { return a.peopleIds.length - b.peopleIds.length; });
+    return photos[0] || null;
   };
 })();

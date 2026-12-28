@@ -1,577 +1,4313 @@
-/* The narrative sections of the family history, each linked to the people, places, and photos
-   it involves. Adapted from Mueller History in Milwaukee (v.1). */
+/* Generated from the tagged family archive, then edited by hand as needed. */
 window.FH = window.FH || {};
+/* The text of each story is in evidence.js, one entry per sentence with its sources. */
 window.FH.stories = [
-  {
-    "id": "arrival-and-farm",
-    "title": "Arrival and the Farm",
-    "years": "1842–1893",
-    "yearStart": 1842,
-    "yearEnd": 1893,
-    "summary": "Six children, ten days across the Great Lakes, and eighty acres bought a month after landing.",
-    "body": [
-      "Carl and Elizabeth Muller arrived in New York on July 26, 1842 with six children, and traveled on to Milwaukee by way of the Great Lakes — a trip of roughly ten days. Their son JG Carl followed in 1850 with his fiancée, Henriette Boothe. The family came from the town of Wangten in Silesia, today Wągrodno in southwestern Poland.",
-      "On August 25, 1842, barely a month after landing, they purchased 80 acres in Milwaukee County: the east half of the southwest quarter of Section 6, Township 7 North, Range 22 East. Milwaukee City had about 1,700 people. Wisconsin was still a territory of Michigan, six years from statehood.",
-      "They farmed it — wheat, by family account — and sold off parcels throughout the 1850s. Carl lived there until his death in 1863. In 1860 a quit claim deed placed the land in a bond held by JF William and Matilda, stating that after Carl and Elizabeth's deaths it would be divided among all of their children except Charles G. Both Carl and Elizabeth died intestate, in 1863 and 1885, which is where the trouble started."
-    ],
-    "peopleIds": [
-      "charles-gottfried-mueller",
-      "elisabeth-elgner",
-      "august-mueller",
-      "jf-william-mueller",
-      "amalia-louise-mueller",
-      "julius-mueller-sr",
-      "paulina-mueller",
-      "robert-edward-mueller-captain",
-      "johan-gottfried-carl-mueller",
-      "christiana-henriette-boothe"
-    ],
-    "placeIds": [
-      "wagrodno-silesia",
-      "new-york-arrival",
-      "mueller-farm",
-      "milwaukee-city"
-    ],
-    "photoIds": [
-      "farm-deed-1842-p1",
-      "farm-deed-1842-p2"
+ {
+  "id": "arrival-and-farm",
+  "title": "Arrival and the Farm",
+  "years": "1842–1893",
+  "yearStart": 1842,
+  "yearEnd": 1893,
+  "summary": "Seven younger people, ten days by way of the Great Lakes, and eighty acres bought a month after landing.",
+  "peopleIds": [
+   "charles-gottfried-mueller",
+   "elisabeth-elgner",
+   "august-mueller",
+   "jf-william-mueller",
+   "amalia-louise-mueller",
+   "julius-mueller-sr",
+   "paulina-mueller",
+   "robert-edward-mueller-captain",
+   "johan-gottfried-carl-mueller",
+   "christiana-henriette-boothe"
+  ],
+  "placeIds": [
+   "wagrodno-silesia",
+   "new-york-arrival",
+   "mueller-farm",
+   "milwaukee-city"
+  ],
+  "photoIds": [
+   "farm-deed-1842-p1",
+   "farm-deed-1842-p2",
+   "archive-2068",
+   "archive-2067",
+   "archive-188",
+   "archive-2092",
+   "archive-2086"
+  ],
+  "peopleSrc": {
+   "charles-gottfried-mueller": {
+    "src": [
+     [
+      2068,
+      "proof",
+      "Passenger list names the whole household from Wangten",
+      "passenger-list-1842",
+      "record"
+     ],
+     [
+      2067,
+      "proof",
+      "Index card: Carl Moller, 52, farmer, ship Stephani, New York, 7-26-1842",
+      "passenger-list-1842",
+      "record"
+     ],
+     [
+      2092,
+      "proof",
+      "Ten names, Charles 61 down to Charles 2",
+      "census-1850",
+      "record"
+     ],
+     [
+      188,
+      "proof",
+      "Tract book: Charles Mueller, 280 acres, 19 August 1842",
+      "section-36-purchase",
+      "record"
+     ],
+     [
+      5115,
+      "proof",
+      "1844 patent for 240 of those acres",
+      "section-36-purchase",
+      "record"
+     ],
+     [
+      2093,
+      "proof",
+      "Carl Miller, 71, farmer, Town of Milwaukee",
+      "census-1860-farm",
+      "record"
+     ],
+     [
+      2150,
+      "proof",
+      "Parents keep rents; divided after death, excepting Charles G.",
+      "bond-1860",
+      "record"
+     ],
+     [
+      234,
+      "proof",
+      "Court recites the same bond terms",
+      "supreme-court-1892",
+      "book"
+     ]
     ]
-  },
-  {
-    "id": "civil-war",
-    "title": "The German Volunteer Corps",
-    "years": "1861–1865",
-    "yearStart": 1861,
-    "yearEnd": 1865,
-    "summary": "Four of the six Mueller brothers enlisted. One came home whole.",
-    "body": [
-      "Charles G. Mueller joined the 1st Wisconsin Cavalry, Company L, on December 14, 1861, at 43. He was promoted to sergeant, was wounded in the back and kept fighting, served three years and one month, and mustered out January 8, 1866. He went back to work as a carpenter and died in 1875 at 56.",
-      "JF William Mueller mustered into the 9th Wisconsin Volunteer Infantry on October 26, 1861 at 37, convening at Camp Sigel in Milwaukee, and made sergeant in 1862. At Newtonia, Missouri that fall he was shot in the right arm, hospitalized, and discharged with disability on January 11, 1863. He applied for and received a pension. In 1880, at 56, he was admitted to the Soldiers Home, where he died a year later.",
-      "Julius Mueller had farmed before the war and listed his occupation as \"distiller\" when he enlisted on August 16, 1862 at 26. He married F. Helen Alter on October 2 and deployed five days later with the 26th Wisconsin Volunteer Regiment — the \"Milwaukee Guards\" — alongside his brother Robert. He fought at Chancellorsville, Gettysburg, and through the Chattanooga and Knoxville campaigns, did a recruiting term in Milwaukee from January to March 1864 (his son EH was born nine months later), then marched with Sherman through the Atlanta campaign, Peachtree Creek, and the Carolinas. After Christmas 1864 came Averasboro and Bentonville, and weeks in cold and wet that left him ill with rheumatism. He was treated by Dr. Heubschman, promoted to 1st Lieutenant in April 1865, and came home with his regiment that May.",
-      "Robert Edward Mueller married Agnes Feuser in March 1862; their son Edward Robert was born that May. He enlisted that July at 21 into the 26th Wisconsin, Company C, with Julius. He was appointed 2nd Lieutenant in January 1863, wounded at Chancellorsville that May, and made Captain of Company C that December — the family traditionally gives the Captain his sword. He was killed on July 20, 1864 at Peachtree Creek, near Atlanta.",
-      "F. Helen Mueller visited the soldiers at the Home, and brought Anna Dietrich along once she was in the family."
-    ],
-    "peopleIds": [
-      "julius-mueller-sr",
-      "robert-edward-mueller-captain",
-      "jf-william-mueller",
-      "frances-helena-alter",
-      "agnes-feuser",
-      "anna-dietrich"
-    ],
-    "placeIds": [
-      "camp-sigel",
-      "newtonia-mo",
-      "chancellorsville-va",
-      "gettysburg-pa",
-      "chattanooga-tn",
-      "knoxville-tn",
-      "atlanta-ga",
-      "peachtree-creek-ga",
-      "averysboro-nc",
-      "bentonville-nc",
-      "soldiers-home-milwaukee"
-    ],
-    "photoIds": [
-      "julius-mueller-fire-watchman-clipping"
+   },
+   "elisabeth-elgner": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
     ]
-  },
-  {
-    "id": "captain-robert",
-    "title": "Captain Robert Mueller",
-    "years": "1862–1907",
-    "yearStart": 1862,
-    "yearEnd": 1907,
-    "summary": "Killed at Peachtree Creek at 23, buried beside the captain who fell next to him — and a pocketbook returned forty-three years later.",
-    "body": [
-      "Robert Edward Mueller was made Captain of Company C, 26th Wisconsin, on December 1, 1863, and killed on July 20, 1864 at the Battle of Peachtree Creek near Atlanta. Captain John Seemann of Company I died beside him. The two were buried side by side at Marietta National Cemetery in Georgia.",
-      "A surviving family relic carries his initials beneath an eagle's head — the \"R\" upright, the umlauted \"M\" upside down.",
-      "In 1907, the Watertown Weekly Leader reported what it called a memorable incident of the forty-first Wisconsin GAR encampment at Oshkosh. After the fight at Peach Tree Creek, a private had picked up a pocketbook from the field that had belonged to Captain Mueller. Forty-three years later he presented it to the Captain's widow, who had come to the city as a delegate of the Woman's Relief Corps, and who was, the paper said, greatly gratified at coming into possession of the relic."
-    ],
-    "peopleIds": [
-      "robert-edward-mueller-captain",
-      "agnes-feuser"
-    ],
-    "placeIds": [
-      "peachtree-creek-ga",
-      "marietta-national-cemetery",
-      "oshkosh-wi"
-    ],
-    "photoIds": []
-  },
-  {
-    "id": "gar",
-    "title": "The Grand Army of the Republic",
-    "years": "1866–1923",
-    "yearStart": 1866,
-    "yearEnd": 1923,
-    "summary": "Veterans' posts, a ladies' circle named for Julius, and a room kept at the Waupaca Home.",
-    "body": [
-      "After the war Julius was an influential member of the Robert Chivas Post 2 of Milwaukee, chartered June 9, 1875, turning out in Union dress with a dress sword. He died in 1886.",
-      "The Grand Army of the Republic began forming posts in 1866, giving veterans a reason to gather regularly. Captain Robert Mueller Post 250 was organized in Milwaukee on April 8, 1889 and disbanded in 1923.",
-      "F. Helen Mueller founded the Julius Mueller Circle, No. 20, Ladies of the Grand Army of the Republic, in Milwaukee. The circle raised money to support one of the rooms of Marston Hall at the Waupaca Home in northern Wisconsin, which accommodated soldiers and their wives through illness and failing health."
-    ],
-    "peopleIds": [
-      "julius-mueller-sr",
-      "frances-helena-alter",
-      "robert-edward-mueller-captain"
-    ],
-    "placeIds": [
-      "milwaukee-city",
-      "waupaca-wi"
-    ],
-    "photoIds": []
-  },
-  {
-    "id": "midwife",
-    "title": "F. Helen Mueller, Midwife",
-    "years": "1870s–1921",
-    "yearStart": 1870,
-    "yearEnd": 1921,
-    "summary": "Over 2,000 babies delivered, with no deaths — including nearly all of her own grandchildren.",
-    "body": [
-      "Helen studied midwifery in the 1870s to help support the family. She delivered all of her grandchildren except Eileen, as well as many of her nieces and nephews.",
-      "Wisconsin began requiring midwife licenses in 1905. Her application stated that she had trained under a physician and had helped deliver over 2,000 babies, with no deaths.",
-      "Her grandchildren Art and Bob recalled that she counseled Native American families about midwifery and gave them food."
-    ],
-    "peopleIds": [
-      "frances-helena-alter",
-      "arthur-andrew-mueller",
-      "robert-edward-mueller-sr",
-      "eileen-anne-mueller"
-    ],
-    "placeIds": [
-      "milwaukee-city"
-    ],
-    "photoIds": []
-  },
-  {
-    "id": "early-deaths",
-    "title": "Early Deaths Among the Mueller Men",
-    "years": "1863–1886",
-    "yearStart": 1863,
-    "yearEnd": 1886,
-    "summary": "All six brothers of the second generation died young. Their wives lived into their seventies and eighties.",
-    "body": [
-      "Charles G., the eldest, was a contractor who flipped houses and bought wheat. He died at 56, carrying a back wound from the war.",
-      "August, a contractor, died at 43. JF William, a wheat buyer shot in the right arm and disabled in the war, died at 57 in the Soldiers Home. Julius, a constable and fire watchman, was in a wheelchair by the time he died at 50, of rheumatism traced to the war. Robert, a farmer, was killed in action at 23. Rudolph, a construction worker, died at 26 of causes unknown.",
-      "Their spouses all lived much longer — between 67 and 88 years."
-    ],
-    "peopleIds": [
-      "august-mueller",
-      "jf-william-mueller",
-      "julius-mueller-sr",
-      "robert-edward-mueller-captain",
-      "rudolph-o-mueller"
-    ],
-    "placeIds": [
-      "milwaukee-city",
-      "soldiers-home-milwaukee"
-    ],
-    "photoIds": []
-  },
-  {
-    "id": "farmland-lawsuits",
-    "title": "The Fight Over the Farmland",
-    "years": "1890–1893",
-    "yearStart": 1890,
-    "yearEnd": 1893,
-    "summary": "Two lawsuits, a brewery, a tax title, and a public auction of what was left of the original 80 acres.",
-    "body": [
-      "In March 1890, after Elizabeth's death, Amalia \"Louise\" Hannig sued the estate of Carl Mueller over the bond on the land created April 25, 1860. Carl had died intestate. She argued that she was a rightful beneficiary — JF William's daughter Eliza had been listed by mistake — since Carl had intended seven of his children to benefit, all except Charles G. She also claimed title by virtue of a tax title executed October 2, 1882 and recorded in October 1883, and a February 10, 1890 deed with the Joseph Schlitz Brewing Company for $4,400, with $1,000 down and the balance due once title was obtained.",
-      "The court entered its decision on December 17, 1892: Louise was a rightful beneficiary, but she had no individual right to sell the land, even though all the other beneficiaries were by then deceased and each had died intestate.",
-      "A second suit followed on July 14, 1892 — Edward R. Miller and Frank A. Miller as plaintiffs, against some thirty named defendants plus the Joseph Schlitz Brewing Company and the unknown owners of Lot 23 in Koenemann's subdivision. Edward R. was Captain Robert Edward's son; Frank A. was Charles G. Mueller's son. They sued for partition, since multiple parcels had been sold without proper titling. The court ordered Lot 23 sold at public auction on April 8, 1893, at two o'clock."
-    ],
-    "peopleIds": [
-      "amalia-louise-mueller",
-      "august-hannig",
-      "charles-gottfried-mueller",
-      "elisabeth-elgner",
-      "jf-william-mueller",
-      "robert-edward-mueller-captain"
-    ],
-    "placeIds": [
-      "mueller-farm",
-      "milwaukee-city"
-    ],
-    "photoIds": []
-  },
-  {
-    "id": "eh-mueller",
-    "title": "EH Mueller",
-    "years": "1864–1944",
-    "yearStart": 1864,
-    "yearEnd": 1944,
-    "summary": "Plumber, Recorder of Deeds, city health inspector — and a marriage in Michigan with no family present.",
-    "body": [
-      "Ed Henry Mueller was born on the farm on September 30, 1864 and was living in Milwaukee City by age three.",
-      "His first marriage, at 25, was to Minnie Weber on April 24, 1890; she died in 1902. Their son Eddie Robert, born 1901, died of tuberculosis in 1904. On September 1, 1901, at 35, he married 17-year-old Anna Dietrich before a justice of the peace in St. Joseph, Berrien County, Michigan, with no family present — Wisconsin's marriage age was 18, and the family history wonders whether they eloped.",
-      "His working life ran through several careers: plumber from 1885 to 1912 and again in sales in 1924–25; Recorder of Deeds 1913–18 and 1921–22; real estate 1919–20; and city health inspector from 1926 until about 1937.",
-      "The addresses track the decades: the farm at birth, then 1301 3rd Street during his first marriage, 474 24th Street in 1895 with Helen Alter, 710 Walnut in 1900 with Helen and Anna, 559 40th Street in 1913 with Helen, 2447 Grand Avenue in 1921, 838 27th Street in 1922, and 2352 27th Street from 1931 until his death there in 1944."
-    ],
-    "peopleIds": [
-      "eh-mueller",
-      "anna-dietrich",
-      "minnie-weber",
-      "eddie-robert-mueller",
-      "frances-helena-alter"
-    ],
-    "placeIds": [
-      "mueller-farm",
-      "milwaukee-city",
-      "st-joseph-mi",
-      "eh-27th-st"
-    ],
-    "photoIds": [
-      "1911-family-portrait"
+   },
+   "august-mueller": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Family history slides say so",
+      "family-research",
+      "research"
+     ]
     ]
-  },
-  {
-    "id": "comet-club",
-    "title": "The Comet Benevolent Society",
-    "years": "1882–1925",
-    "yearStart": 1882,
-    "yearEnd": 1925,
-    "summary": "A German social club that bought a hall, a lake place, and threw a masquerade ball for 2,000 people.",
-    "body": [
-      "EH Mueller was 22 and part of the original organization — a German social club formed in Milwaukee in 1882 around baseball and bowling. It incorporated on November 18, 1886 as the Comet Benevolent Society, Wisconsin Chapter 86, with six men including EHM and John Saxer, who had married EHM's sister Amanda.",
-      "Its stated purpose was to practice benevolence among members and their families in sickness, misfortune, poverty, or death, contributing toward medical and burial costs or other aid. Membership was open to men 18 and older who could pay dues of at least 15 cents weekly. EHM and John Saxer served continuously on the board; EHM was its first president.",
-      "Fundraisers — an annual masquerade ball in January and a theatre event in October, both open to the public — paid for a building at 3rd and Chestnut in 1899 and a place on Pewaukee Lake around 1895, held until about 1925. By 1910 the 27th annual masquerade ball drew a crowd of 2,000, most in costume. Events were often held at Turner Hall, known in German as Turnverein Hall, which still stands on 4th Street."
-    ],
-    "peopleIds": [
-      "eh-mueller",
-      "john-saxer",
-      "amanda-theresia-mueller"
-    ],
-    "placeIds": [
-      "comet-club-hall",
-      "turner-hall-milwaukee",
-      "comet-club-pewaukee",
-      "milwaukee-city"
-    ],
-    "photoIds": [
-      "comet-club-house-1911",
-      "comet-club-house-2026"
+   },
+   "jf-william-mueller": {
+    "src": [
+     [
+      3443,
+      "proof",
+      "Quitclaim to Victor Koenemann for $1, 25 April 1860",
+      "quitclaim-1860",
+      "record"
+     ],
+     [
+      2150,
+      "proof",
+      "Will not sell or lease without their written consent",
+      "bond-1860",
+      "record"
+     ],
+     [
+      "deck",
+      "mention",
+      "Slides tell of the deed and bond",
+      "family-research",
+      "research"
+     ]
     ]
-  },
-  {
-    "id": "pewaukee-memories",
-    "title": "Pewaukee Lake Memories",
-    "years": "1900s–1925",
-    "yearStart": 1900,
-    "yearEnd": 1925,
-    "summary": "Bob Sr. on night crabbing by lantern, three-inch fish fried with breakfast eggs, and a penny-a-piece scheme at Wegerman's saloon.",
-    "body": [
-      "Each family got a two-week allotment of vacation time on Pewaukee Lake. The trip out was about an hour and twenty miles: the train from Milwaukee to the Pewaukee depot, where Dad claimed the family's things and hired a dray for the last mile to the Comet Clubhouse. The Dentingers always shared the vacations.",
-      "Bob Sr. remembered the frequent swims, the crabbing, the fishing, and the boating. On night crabbing parties they waded barefoot along the shore with lanterns, turning stones in the water where the crabs lurked, and the women boiled a big pot of water with caraway seeds and salt to dump them into — a feast assembled from miniscule chunks of meat cracked out of small claws and tails. A three-inch fish caught off the pier would be cleaned and fried alongside the breakfast eggs by an understanding mother.",
-      "Wegerman's Resort, a block down the dusty Park Avenue, was really nothing more than a saloon on the waterfront. Safaris to the village would be interrupted by a stop there: the boys chipped in a penny apiece to buy a 3-cent soda pop at one end of the bar, distracting Mr. Wegerman while candy went into pockets at the other.",
-      "\"How to explain the impact of rural grandeur to the mind of a city bred boy?\""
-    ],
-    "peopleIds": [
-      "robert-edward-mueller-sr",
-      "robert-edward-mueller-sr",
-      "edward-albert-mueller-sr",
-      "julius-theodore-mueller",
-      "arthur-andrew-mueller",
-      "charles-benjamin-mueller",
-      "george-alfred-mueller",
-      "eh-mueller",
-      "anna-dietrich",
-      "mary-helen-catharine-mueller",
-      "alfred-dentinger",
-      "dorothy-dentinger",
-      "jack-dentinger"
-    ],
-    "placeIds": [
-      "comet-club-pewaukee"
-    ],
-    "photoIds": [
-      "comet-club-house-1911",
-      "comet-club-house-2026",
-      "pewaukee-lake-postcard",
-      "dentinger-family-1920s"
+   },
+   "amalia-louise-mueller": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
     ]
-  },
-  {
-    "id": "pewaukee-house",
-    "title": "The Pewaukee Lake House",
-    "years": "1930–1945",
-    "yearStart": 1930,
-    "yearEnd": 1945,
-    "summary": "EH bought his own place on the lake in 1930; it was sold the year after he died.",
-    "body": [
-      "EH Mueller purchased property on Pewaukee Lake in the summer of 1930 — W278 N2433 Prospect — and it was sold on June 15, 1945, after his death.",
-      "The Seeboth and Mueller lots sat near the Little Pewaukee inlet. Home movies survive from 1929 onward: Bob Mueller Sr.'s 8mm reels, and footage of Shirley and Bim through 1939 and 1943."
-    ],
-    "peopleIds": [
-      "eh-mueller",
-      "anna-dietrich",
-      "shirley-louise-mueller",
-      "edward-albert-mueller-jr",
-      "robert-edward-mueller-sr",
-      "edward-albert-mueller-sr",
-      "julius-theodore-mueller",
-      "arthur-andrew-mueller",
-      "charles-benjamin-mueller",
-      "george-alfred-mueller"
-    ],
-    "placeIds": [
-      "eh-pewaukee-property",
-      "comet-club-pewaukee"
-    ],
-    "photoIds": [
-      "shirley-bim-1931",
-      "shirley-mueller-pewaukee-1943",
-      "pewaukee-lake-postcard"
+   },
+   "julius-mueller-sr": {
+    "src": [
+     [
+      2093,
+      "proof",
+      "Julius 24, Robert 19, Rudolph 15, farmers",
+      "census-1860-farm",
+      "record"
+     ]
     ]
-  },
-  {
-    "id": "shirley-polio",
-    "title": "Shirley and Polio",
-    "years": "1937–1938",
-    "yearStart": 1937,
-    "yearEnd": 1938,
-    "summary": "Three weeks in the hospital with parents allowed to stand at the door — then a year of her uncles carrying her around the house.",
-    "body": [
-      "Shirley came home from Pewaukee Lake over Labor Day weekend in September 1937, at age 8, with a fever.",
-      "She spent three weeks in the hospital. Her parents could visit once a week for thirty minutes, but only stand at the door. Her grandfather EH Mueller, as city health inspector, could visit any time — and often did.",
-      "She then went to Anna and EH's home for a year, along with Julie, George, and Eileen. Anna exercised her legs; the brothers massaged them and carried her around until she could walk again. Ed, Helen, and Bim lived down the street at the Leinss home.",
-      "Late in life, Shirley experienced post-polio syndrome — similar symptoms, trouble breathing, and loss of leg strength."
-    ],
-    "peopleIds": [
-      "shirley-louise-mueller",
-      "eh-mueller",
-      "anna-dietrich",
-      "julius-theodore-mueller",
-      "george-alfred-mueller",
-      "eileen-anne-mueller",
-      "edward-albert-mueller-sr",
-      "helen-leinss",
-      "edward-albert-mueller-jr"
-    ],
-    "placeIds": [
-      "comet-club-pewaukee",
-      "anna-46th-st",
-      "milwaukee-city"
-    ],
-    "photoIds": [
-      "shirley-bim-1931",
-      "shirley-mueller-pewaukee-1943"
+   },
+   "paulina-mueller": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
     ]
-  },
-  {
-    "id": "art-and-photography",
-    "title": "The Brothers, Art, and Photography",
-    "years": "1920s–1990s",
-    "yearStart": 1920,
-    "yearEnd": 1996,
-    "summary": "A darkroom in the attic, lithography school, Layton School of Art, and a family full of painters.",
-    "body": [
-      "There was a dark room for processing film in the attic on 27th Street. Many of the brothers went to lithography school — Julie, George, and Charles — or to the Layton School of Art, like Ed and Art.",
-      "Many worked in art-related jobs. Charles did commercial art work. Art, George, and Julie worked in lithography. Julie ran a lithography business, Mueller Krus Co., with Ed in sales. Ed did photography for the Beaver Lake Dinghy for nearly a decade. A generation earlier, August Mueller's sons Hermann and Robert J. ran Miller Brothers Photography in Milwaukee City from 1889 to 1922.",
-      "They painted in oils, watercolors, and other media, and belonged to art organizations: Art served as president of the Men's Sketch Club of Milwaukee and of the Wisconsin Watercolor Society, and George was a member of a watercolor club in California. Charles preferred watercolor; Julie used oils; Bob Sr. painted after retirement."
-    ],
-    "peopleIds": [
-      "robert-edward-mueller-sr",
-      "edward-albert-mueller-sr",
-      "julius-theodore-mueller",
-      "arthur-andrew-mueller",
-      "charles-benjamin-mueller",
-      "george-alfred-mueller",
-      "august-mueller"
-    ],
-    "placeIds": [
-      "eh-27th-st",
-      "layton-school-of-art",
-      "san-diego-ca",
-      "beaver-lake-ed"
-    ],
-    "photoIds": [
-      "julius-mueller-home-painting",
-      "charles-watercolor-boat",
-      "bob-sr-painting-mountains",
-      "ed-rose-photograph"
+   },
+   "robert-edward-mueller-captain": {
+    "src": [
+     [
+      2093,
+      "proof",
+      "Julius 24, Robert 19, Rudolph 15, farmers",
+      "census-1860-farm",
+      "record"
+     ]
     ]
-  },
-  {
-    "id": "world-war-ii",
-    "title": "World War II",
-    "years": "1943–1945",
-    "yearStart": 1943,
-    "yearEnd": 1945,
-    "summary": "George taught dentistry stateside; Julie went to England, France, Belgium, and Germany with the Ordnance Department.",
-    "body": [
-      "George attended dental school at Northwestern University and paid it back by teaching dentistry in Texas and Arkansas.",
-      "Julie — service ID 36835163 — started boot camp on October 21, 1943 and was overseas from July 1944 to November 12, 1945, assigned to the Army Ordnance Department, Regiment 835, Company C, the support arm providing equipment, supplies, and services, as part of the European Theatre of Operations. He landed in Manchester, England in July 1944, then moved into France following the Normandy invasion, on into Belgium and then Germany — sixteen months overseas.",
-      "Most of the original military records burned in a 1973 fire in St. Louis, so piecing together Julie's military journey will take more work."
-    ],
-    "peopleIds": [
-      "george-alfred-mueller",
-      "julius-theodore-mueller"
-    ],
-    "placeIds": [
-      "northwestern-dental",
-      "manchester-england",
-      "normandy-france"
-    ],
-    "photoIds": []
-  },
-  {
-    "id": "mueller-krus",
-    "title": "Mueller Krus Company",
-    "years": "1948–1970s",
-    "yearStart": 1948,
-    "yearEnd": 1980,
-    "summary": "Founded in 1948, burned in 1956, bought out its own former employer in 1968.",
-    "body": [
-      "Mueller Engraving Co. opened in 1948 at 632 N. 8th Street. Julie started the company and did all the lithography work; Ed owned a third and did sales; Helen Leinss kept the books. They lived together on 46th Street with Anna.",
-      "By 1953 it was making fine art prints, including Balke and Gromme. In 1956 a fire destroyed much of the building and many of the fine art plates — about $200,000 in damage, with 32 employees, and the fourth fire in that building since 1949.",
-      "In 1964 the company purchased Krus Co., was renamed Mueller Krus Company, and relocated to 240 N. Milwaukee Street with about 50 employees, Julie as president and Ed as treasurer-secretary. In 1968 it purchased National Engraving Co. — Julie's own employer back in 1941.",
-      "After Julie's car crash in 1970, Ed became president, with Ed, Bim, and Bob Jr. as co-owners."
-    ],
-    "peopleIds": [
-      "julius-theodore-mueller",
-      "edward-albert-mueller-sr",
-      "helen-leinss",
-      "edward-albert-mueller-jr",
-      "anna-dietrich"
-    ],
-    "placeIds": [
-      "mueller-engraving-8th",
-      "mueller-krus-milwaukee-st",
-      "anna-46th-st"
-    ],
-    "photoIds": []
-  },
-  {
-    "id": "julie-accident",
-    "title": "Julie's Crash, the Civil Suits, and Probate",
-    "years": "1970–1999",
-    "yearStart": 1970,
-    "yearEnd": 1999,
-    "summary": "A tire caught the shoulder on Highway 16 — and the question of whose insurance covered it went to the Wisconsin Supreme Court.",
-    "body": [
-      "On July 22, 1970, driving to work on Highway 16, Julie passed a car and returned to his lane, but the right tire hit the shoulder. He over-corrected — he wasn't used to automatic steering — swerved across oncoming traffic, and was hit head-on in the passenger side door. Julie died instantly. The other driver, Knutson, was seriously injured; his passenger, Rajchel, died.",
-      "The insurance question turned on a week of paperwork. Genevieve had bought a new car on Wednesday, July 15, and brought it home that Friday. On Saturday the 18th she signed the title of her former car — a 1968 Olds with automatic transmission — over to Julie, who was founder, president, chairman of the board, and majority stockholder of Mueller Krus. On Monday the 20th Julie gave the title to Earl Johnson, the company's controller, who put it in the safe but did not contact the insurer. Julie drove the car to work Monday and Tuesday. The accident was Wednesday.",
-      "Mueller-Krus was insured by Aetna with a $300,000 liability limit; Julie and Genevieve carried $30,000 of personal coverage with Allstate. The jury found that Mueller Krus owned the automobile, and the appeal upheld it: Aetna was the insurer. The combined cases reached the Wisconsin Supreme Court as 68 Wis.2d 199 (1975), 228 N.W.2d 342.",
-      "Julie's will, updated January 10, 1970, left half the residual estate to Genevieve, with control over all funds and $750 per month from the date of death until the end of probate. The remainder was to pay, after Genevieve's death and for ten years, $1,500 a year to his 22 nieces and nephews and their roughly 40 children, for any attending an accredited college full-time at least five months a year — with the remainder going to the American Heart Association and the American Cancer Society.",
-      "The court ordered the lake property sold in spring 1971; the Beaver Lake house went on June 22, 1971 for $120,000. The final estate valuation was $381,127.30, with $62,165.99 in taxes, $12,417.29 in administration, $27,710 in attorney's fees, and $10,000 paid to Knutson. Genevieve received about $200,000; the trust share about $120,000, which paid out roughly $44,000 to family across 29 payouts to 13 people between 1990 and 1999, and about $25,000 each to the two charities."
-    ],
-    "peopleIds": [
-      "julius-theodore-mueller",
-      "genevieve-strong",
-      "edward-albert-mueller-sr"
-    ],
-    "placeIds": [
-      "highway-16-crash",
-      "beaver-lake-julie",
-      "mueller-krus-milwaukee-st"
-    ],
-    "photoIds": []
-  },
-  {
-    "id": "beaver-lake",
-    "title": "Beaver Lake",
-    "years": "1955–1971",
-    "yearStart": 1955,
-    "yearEnd": 1971,
-    "summary": "Ed bought in 1955, Julie in 1957, and Bob Sr. moved into the second house on Julie's property.",
-    "body": [
-      "Ed and Helen Mueller purchased their house on Beaver Lake in 1955 — 5918 N. Highway 83, Hartland.",
-      "Julie purchased his Beaver Lake lot in May 1957 and married Genevieve Strong that November 30 in Los Angeles. Genevieve had been born and raised in Wisconsin and worked as a clerk and stenographer in Milwaukee and Chicago. Bob Sr. moved into the second house on the property.",
-      "The lake shows up constantly in the family's home movies and photographs through the 1950s and 60s — Ebel movies from 1955 to 1967, the Ebel kids at Beaver Lake in 1959, Julie's picnic in 1967. Julie's property was sold out of probate in 1971, the year after his death."
-    ],
-    "peopleIds": [
-      "edward-albert-mueller-sr",
-      "helen-leinss",
-      "julius-theodore-mueller",
-      "genevieve-strong",
-      "robert-edward-mueller-sr"
-    ],
-    "placeIds": [
-      "beaver-lake-ed",
-      "beaver-lake-julie"
-    ],
-    "photoIds": [
-      "beaver-lake-winter"
+   },
+   "johan-gottfried-carl-mueller": {
+    "src": [
+     [
+      2092,
+      "proof",
+      "Ten names, Charles 61 down to Charles 2",
+      "census-1850",
+      "record"
+     ],
+     [
+      234,
+      "proof",
+      "Court recites the same bond terms",
+      "supreme-court-1892",
+      "book"
+     ],
+     [
+      235,
+      "proof",
+      "Both died intestate; Elizabeth November 5, 1885",
+      "supreme-court-1892",
+      "book"
+     ],
+     [
+      "deck",
+      "mention",
+      "Slides give the route and ten days",
+      "family-research",
+      "research"
+     ],
+     [
+      2351,
+      "mention",
+      "Immigrated 9 Sept 1847, married 9 Oct 1847",
+      "family-research",
+      "research"
+     ]
     ]
-  },
-  {
-    "id": "holidays-at-annas",
-    "title": "Holidays at Anna's",
-    "years": "1940s–1973",
-    "yearStart": 1944,
-    "yearEnd": 1973,
-    "summary": "46th Street was where the family gathered, for decades.",
-    "body": [
-      "After EH's death, holidays centered on Anna's house on 46th Street. Julie and Ed lived there with her while running Mueller Engraving, along with bookkeeper Helen Leinss.",
-      "Gertrude Wagner Poetz — brought into the Mueller home at about 13 to help with the children, and no blood relation — was still at Thanksgiving dinner at Ed and Helen's home in 1956. Home movies survive of Anna's Thanksgiving and Christmas in 1958.",
-      "In 1959 Anna married George M. Memmel at St. Matthias in West Allis. She lived until 1973."
-    ],
-    "peopleIds": [
-      "anna-dietrich",
-      "george-memmel",
-      "gertrude-wagner-poetz",
-      "julius-theodore-mueller",
-      "edward-albert-mueller-sr",
-      "helen-leinss"
-    ],
-    "placeIds": [
-      "anna-46th-st",
-      "west-allis-st-matthias"
-    ],
-    "photoIds": [
-      "anna-george-memmel-wedding-1959"
+   },
+   "christiana-henriette-boothe": {
+    "src": [
+     [
+      2092,
+      "mention",
+      "Both on the farm in 1850 with a two-year-old",
+      "census-1850",
+      "record"
+     ]
     ]
-  },
-  {
-    "id": "gertrude-wagner",
-    "title": "Gertrude Wagner Poetz",
-    "years": "1898–1988",
-    "yearStart": 1898,
-    "yearEnd": 1988,
-    "summary": "An orphan brought into the house at 13 to help with the children, and part of the family for the next fifty years.",
-    "body": [
-      "Gertrude was an orphan; her parents had been born in the U.S. She had no education, and was brought into the Mueller home at about age 13 to help with the children.",
-      "She married Henry G. Poetz on May 21, 1919. He died eight years later, in July 1927.",
-      "From after Henry's death until at least 1959 she worked for the Milwaukee County Home for Dependent Children. She remained part of the family's gatherings — she is in the photographs from Thanksgiving dinner at Ed and Helen's home in 1956."
-    ],
-    "peopleIds": [
-      "gertrude-wagner-poetz",
-      "henry-poetz",
-      "eh-mueller",
-      "anna-dietrich"
-    ],
-    "placeIds": [
-      "eh-27th-st",
-      "milwaukee-city"
-    ],
-    "photoIds": []
-  },
-  {
-    "id": "reunions",
-    "title": "Reunions",
-    "years": "1983–",
-    "yearStart": 1983,
-    "yearEnd": 1983,
-    "summary": "Four brothers, still standing together in 1983.",
-    "body": [
-      "The family has gathered for reunions to share its history. At the 1983 reunion, four of the brothers were photographed together: Bob Sr., Art, Ed, and George.",
-      "Julie had died in the 1970 crash; Charles in 1967. Of the four in the photograph, Bob Sr. died in 1987, Art in 1996, Ed in 1997, and George — the last of them — in 2006."
-    ],
-    "peopleIds": [
-      "robert-edward-mueller-sr",
-      "arthur-andrew-mueller",
-      "edward-albert-mueller-sr",
-      "george-alfred-mueller",
-      "julius-theodore-mueller",
-      "charles-benjamin-mueller"
-    ],
-    "placeIds": [
-      "beaver-lake-ed"
-    ],
-    "photoIds": [
-      "1983-reunion-four-brothers"
-    ]
+   }
   }
+ },
+ {
+  "id": "andreas-dietrich-wood-carver",
+  "title": "The Wood Carver",
+  "years": "1849–1941",
+  "yearStart": 1849,
+  "yearEnd": 1941,
+  "summary": "Anna's father came from Bavaria and carved for churches. One corner shelf is what the family has left of his work.",
+  "peopleIds": [
+   "andreas-dietrich",
+   "victoria-reiss",
+   "anna-dietrich",
+   "andrew-dietrich",
+   "louise-grieme",
+   "maria-reiss-memmel",
+   "george-memmel-sr"
+  ],
+  "placeIds": [
+   "cherry-street-milwaukee",
+   "milwaukee-city",
+   "st-paul-mn"
+  ],
+  "photoIds": [
+   "archive-3618",
+   "archive-3629",
+   "archive-532",
+   "archive-1932"
+  ],
+  "peopleSrc": {
+   "andreas-dietrich": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Andrew born 1890, mother Louise",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "victoria-reiss": {
+    "src": [
+     [
+      1856,
+      "proof",
+      "Church register: Andreas Dietrich and Victoria Reiss married Nov 14, 1882",
+      "dietrich-reiss-marriage",
+      "record"
+     ],
+     [
+      "deck",
+      "mention",
+      "Sep 1886",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "anna-dietrich": {
+    "src": [
+     [
+      2191,
+      "proof",
+      "Birth registration: Anna Mary Dietrich, Sept 12, 1883, Andrew Dietrich and Victoria Reiss",
+      "2191",
+      "record"
+     ],
+     [
+      2351,
+      "mention",
+      "Born July 1849 Bavaria; arrived July 25, 1879",
+      "family-research",
+      "research"
+     ],
+     [
+      2352,
+      "mention",
+      "1883 directory: Dietrich and Memmel both at 2107 Cherry",
+      "family-research",
+      "research"
+     ],
+     [
+      "deck",
+      "mention",
+      "Andrew born 1890, mother Louise",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "andrew-dietrich": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Andrew born 1890, mother Louise",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "louise-grieme": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Andrew born 1890, mother Louise",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "maria-reiss-memmel": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "george-memmel-sr": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "id": "hannig-saloon-years",
+  "title": "Louise Hannig and the Third Street Saloon",
+  "years": "1860–1909",
+  "yearStart": 1860,
+  "yearEnd": 1909,
+  "summary": "Louise Mueller Hannig went from a farm at Stockbridge to a saloon on Third Street, and outlived all her brothers and her sister.",
+  "peopleIds": [
+   "amalia-louise-mueller",
+   "august-hannig",
+   "elisabeth-elgner"
+  ],
+  "placeIds": [
+   "stockbridge-wi",
+   "hannig-saloon",
+   "mueller-farm",
+   "milwaukee-city"
+  ],
+  "photoIds": [
+   "archive-3592",
+   "archive-4"
+  ],
+  "peopleSrc": {
+   "amalia-louise-mueller": {
+    "src": [
+     [
+      2181,
+      "proof",
+      "August Hannig, farmer; Lillie 9, Bertha 5, Paulina 2",
+      "census-1860-hannig",
+      "record"
+     ],
+     [
+      2177,
+      "proof",
+      "Elizabeth Mueller, 71, in the household",
+      "census-1870-hannig",
+      "record"
+     ],
+     [
+      1852,
+      "proof",
+      "Will: wife Louise has use of estate in widowhood",
+      "august-hannig-probate",
+      "record"
+     ],
+     [
+      232,
+      "proof",
+      "Action commenced March 5, 1890",
+      "supreme-court-1892",
+      "book"
+     ],
+     [
+      234,
+      "proof",
+      "All the other children had died",
+      "supreme-court-1892",
+      "book"
+     ]
+    ]
+   },
+   "august-hannig": {
+    "src": [
+     [
+      2181,
+      "proof",
+      "August Hannig, farmer; Lillie 9, Bertha 5, Paulina 2",
+      "census-1860-hannig",
+      "record"
+     ],
+     [
+      1451,
+      "proof",
+      "1867 directory: saloon, 401 3d, residence same",
+      "city-directories",
+      "book"
+     ],
+     [
+      1852,
+      "proof",
+      "Will: wife Louise has use of estate in widowhood",
+      "august-hannig-probate",
+      "record"
+     ],
+     [
+      139,
+      "proof",
+      "Lot 10 Block 125 sold by sheriff 30 August 1884",
+      "august-hannig-probate",
+      "record"
+     ]
+    ]
+   },
+   "elisabeth-elgner": {
+    "src": [
+     [
+      2177,
+      "proof",
+      "Elizabeth Mueller, 71, in the household",
+      "census-1870-hannig",
+      "record"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "id": "civil-war",
+  "title": "The German Volunteer Corps",
+  "years": "1861–1865",
+  "yearStart": 1861,
+  "yearEnd": 1865,
+  "summary": "Four of the six Mueller brothers enlisted. One came home whole.",
+  "peopleIds": [
+   "julius-mueller-sr",
+   "robert-edward-mueller-captain",
+   "jf-william-mueller",
+   "frances-helena-alter",
+   "agnes-feuser",
+   "anna-dietrich"
+  ],
+  "placeIds": [
+   "camp-sigel",
+   "newtonia-mo",
+   "chancellorsville-va",
+   "gettysburg-pa",
+   "chattanooga-tn",
+   "atlanta-ga",
+   "peachtree-creek-ga",
+   "averysboro-nc",
+   "bentonville-nc",
+   "soldiers-home-milwaukee"
+  ],
+  "photoIds": [
+   "julius-mueller-fire-watchman-clipping",
+   "archive-2337"
+  ],
+  "peopleSrc": {
+   "julius-mueller-sr": {
+    "src": [
+     [
+      2123,
+      "proof",
+      "Julius Mueller, 26, distiller",
+      "state-roll-julius",
+      "record"
+     ],
+     [
+      2114,
+      "proof",
+      "Enrolled August 16 1862 at Milwaukee",
+      "wardept-1882",
+      "record"
+     ],
+     [
+      2113,
+      "proof",
+      "Whole regiment stood in water, 16-19 March 1865",
+      "julius-pension-1880",
+      "record"
+     ],
+     [
+      "deck",
+      "mention",
+      "Family history slides say so",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "robert-edward-mueller-captain": {
+    "src": [
+     [
+      2169,
+      "proof",
+      "Married 9 March 1862; son Edward born 30 May 1862",
+      "agnes-pension-1864",
+      "record"
+     ],
+     [
+      2175,
+      "proof",
+      "Robert E. Miller and Agnes Feuser, March 9 1862",
+      "robert-marriage-1862",
+      "record"
+     ],
+     [
+      2170,
+      "proof",
+      "Eduard Robert Müller born 30 May 1862",
+      "edward-baptism-1862",
+      "record"
+     ],
+     [
+      2172,
+      "proof",
+      "Robert Müller enlisted April 16 1861, 1st Wisconsin Infantry",
+      "state-roll-1861",
+      "record"
+     ],
+     [
+      2171,
+      "mention",
+      "Robert mustered with Company C, September 17 1862",
+      "state-roll-robert",
+      "record"
+     ],
+     [
+      "deck",
+      "mention",
+      "Family history slides say so",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "jf-william-mueller": {
+    "src": [
+     [
+      2151,
+      "mention",
+      "Enlisted October 14 1861, Milwaukee",
+      "soldiers-home-register",
+      "record"
+     ],
+     [
+      2153,
+      "mention",
+      "First sergeant, 9th Wisconsin",
+      "9th-wis-roll",
+      "record"
+     ],
+     [
+      "deck",
+      "mention",
+      "Family history slides say so",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "frances-helena-alter": {
+    "src": [
+     [
+      2107,
+      "proof",
+      "Married Helen Alter 2 Oct 1862 at Racine",
+      "julius-widow-pension",
+      "record"
+     ],
+     [
+      "deck",
+      "mention",
+      "Family history slides say so",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "agnes-feuser": {
+    "src": [
+     [
+      2169,
+      "proof",
+      "Married 9 March 1862; son Edward born 30 May 1862",
+      "agnes-pension-1864",
+      "record"
+     ],
+     [
+      2175,
+      "proof",
+      "Robert E. Miller and Agnes Feuser, March 9 1862",
+      "robert-marriage-1862",
+      "record"
+     ],
+     [
+      2170,
+      "proof",
+      "Eduard Robert Müller born 30 May 1862",
+      "edward-baptism-1862",
+      "record"
+     ],
+     [
+      "deck",
+      "mention",
+      "Family history slides say so",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "anna-dietrich": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Family history slides say so",
+      "family-research",
+      "research"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "id": "captain-robert",
+  "title": "Captain Robert Mueller",
+  "years": "1862–1907",
+  "yearStart": 1862,
+  "yearEnd": 1907,
+  "summary": "Killed at Peachtree Creek at 23, buried beside the captain who fell next to him — and a pocketbook returned forty-three years later.",
+  "peopleIds": [
+   "robert-edward-mueller-captain",
+   "agnes-feuser"
+  ],
+  "placeIds": [
+   "peachtree-creek-ga",
+   "marietta-national-cemetery",
+   "oshkosh-wi"
+  ],
+  "photoIds": [
+   "archive-2173",
+   "archive-2176",
+   "archive-343",
+   "archive-344",
+   "archive-348",
+   "archive-3108",
+   "archive-2439"
+  ],
+  "peopleSrc": {
+   "robert-edward-mueller-captain": {
+    "src": [
+     [
+      2176,
+      "proof",
+      "Captain December 1 1863; killed Peach Tree Creek July 20 1864",
+      "adjutant-general-1864",
+      "record"
+     ],
+     [
+      2171,
+      "proof",
+      "Captain, Company C; killed July 20 1864",
+      "state-roll-robert",
+      "record"
+     ],
+     [
+      2172,
+      "proof",
+      "1st Wisconsin, 1861; roll says see Captain, 26th",
+      "state-roll-1861",
+      "record"
+     ],
+     [
+      "deck",
+      "mention",
+      "Family history slides say so",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "agnes-feuser": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "id": "early-deaths",
+  "title": "Early Deaths Among the Mueller Men",
+  "years": "1863–1886",
+  "yearStart": 1863,
+  "yearEnd": 1886,
+  "summary": "All six brothers of the second generation died young. Their wives lived into their seventies and eighties.",
+  "peopleIds": [
+   "august-mueller",
+   "jf-william-mueller",
+   "julius-mueller-sr",
+   "robert-edward-mueller-captain",
+   "rudolph-o-mueller"
+  ],
+  "placeIds": [
+   "milwaukee-city",
+   "soldiers-home-milwaukee"
+  ],
+  "photoIds": [
+   "archive-2158"
+  ],
+  "peopleSrc": {
+   "august-mueller": {
+    "src": [
+     [
+      2125,
+      "proof",
+      "August Miller, contractor",
+      "census-1860-august",
+      "record"
+     ],
+     [
+      "deck",
+      "mention",
+      "Slides give death at 43",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "jf-william-mueller": {
+    "src": [
+     [
+      2151,
+      "proof",
+      "Gunshot wound right arm; died on furlough Nov 27, 81",
+      "soldiers-home-register",
+      "record"
+     ],
+     [
+      2180,
+      "proof",
+      "Grain-dealer",
+      "census-1860-william",
+      "record"
+     ],
+     [
+      "deck",
+      "mention",
+      "Family history slides say so",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "julius-mueller-sr": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Slides give his work, illness and age",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "robert-edward-mueller-captain": {
+    "src": [
+     [
+      2093,
+      "proof",
+      "Robert, 19, farmer",
+      "census-1860-farm",
+      "record"
+     ],
+     [
+      "deck",
+      "mention",
+      "Slides give death in action at 23",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "rudolph-o-mueller": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Slides give death at 26",
+      "family-research",
+      "research"
+     ],
+     [
+      2094,
+      "mention",
+      "Settler notes say carpenter",
+      "bird-settlers",
+      "record"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "id": "eh-mueller",
+  "title": "EH Mueller",
+  "years": "1864–1944",
+  "yearStart": 1864,
+  "yearEnd": 1944,
+  "summary": "Plumber, Register of Deeds, city health inspector, and a marriage in Michigan with no family present.",
+  "peopleIds": [
+   "eh-mueller",
+   "anna-dietrich",
+   "minnie-weber",
+   "eddie-robert-mueller",
+   "frances-helena-alter"
+  ],
+  "placeIds": [
+   "milwaukee-city",
+   "st-joseph-mi",
+   "eh-27th-st",
+   "anna-46th-st"
+  ],
+  "photoIds": [
+   "1911-family-portrait",
+   "archive-3804",
+   "archive-3675",
+   "archive-3679"
+  ],
+  "peopleSrc": {
+   "eh-mueller": {
+    "src": [
+     [
+      2199,
+      "proof",
+      "Birth registration: 561 3rd St., Milwaukee; first child",
+      "2199",
+      "record"
+     ],
+     [
+      3803,
+      "mention",
+      "Born in Milwaukee 30 September 1864",
+      "history-of-wisconsin-1914",
+      "book"
+     ]
+    ]
+   },
+   "anna-dietrich": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Married Sept 1, 1901 in St. Joseph, MI",
+      "family-research",
+      "research"
+     ],
+     [
+      287,
+      "mention",
+      "Second marriage to Anna Dietrich, 1 September 1901",
+      "history-of-wisconsin-1914",
+      "book"
+     ],
+     [
+      2191,
+      "mention",
+      "Born September 12, 1883",
+      "2191",
+      "record"
+     ]
+    ]
+   },
+   "minnie-weber": {
+    "src": [
+     [
+      2352,
+      "mention",
+      "Minnie Mueller died March 2, 1892 in Milwaukee",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "eddie-robert-mueller": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "frances-helena-alter": {
+    "src": [
+     [
+      2102,
+      "proof",
+      "1900 census, 710 Walnut: Helen Mueller with Edward (plumber), Elenora, Charles, Helen",
+      "2102",
+      "record"
+     ],
+     [
+      2199,
+      "mention",
+      "Birthplace 561 3rd St.",
+      "2199",
+      "record"
+     ],
+     [
+      "deck",
+      "mention",
+      "1301 3rd; 1895, 474 24th St.",
+      "family-research",
+      "research"
+     ],
+     [
+      2200,
+      "mention",
+      "1921 letter names both 559 40th and 2447 Grand Ave.",
+      "2200",
+      "record"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "id": "agnes-relief-corps",
+  "title": "Agnes and the Captain's Corps",
+  "years": "1864–1931",
+  "yearStart": 1864,
+  "yearEnd": 1931,
+  "summary": "Widowed at 20, Captain Robert's wife spent decades among the veterans who carried his name.",
+  "peopleIds": [
+   "agnes-feuser",
+   "robert-edward-mueller-captain",
+   "frances-helena-alter",
+   "edward-robert-mueller"
+  ],
+  "placeIds": [
+   "milwaukee-city",
+   "oshkosh-wi",
+   "peachtree-creek-ga",
+   "wesley-ia"
+  ],
+  "photoIds": [],
+  "peopleSrc": {
+   "agnes-feuser": {
+    "src": [
+     [
+      2169,
+      "proof",
+      "Aged twenty; husband killed about 20 July 1864",
+      "agnes-pension-1864",
+      "record"
+     ],
+     [
+      2450,
+      "proof",
+      "Bound history, gift of Mrs. Agnes Mueller, June 1890",
+      "journal-1890-06",
+      "newspaper"
+     ],
+     [
+      2474,
+      "proof",
+      "Treasurer, Mrs. Agnes Mueller",
+      "journal-1899-12",
+      "newspaper"
+     ],
+     [
+      2490,
+      "proof",
+      "Mrs. Agnes Mueller acted as installing officer",
+      "sentinel-1912-01",
+      "newspaper"
+     ],
+     [
+      2494,
+      "proof",
+      "Mrs. Agnes Mueller, conductor",
+      "sentinel-1914-12",
+      "newspaper"
+     ]
+    ]
+   },
+   "robert-edward-mueller-captain": {
+    "src": [
+     [
+      2169,
+      "proof",
+      "Son Edward born 30 May 1862",
+      "agnes-pension-1864",
+      "record"
+     ],
+     [
+      2170,
+      "proof",
+      "Eduard Robert Müller born 30 May 1862",
+      "edward-baptism-1862",
+      "record"
+     ],
+     [
+      2447,
+      "proof",
+      "Robert Mueller Post No. 250 officers installed",
+      "journal-1889-04-09",
+      "newspaper"
+     ],
+     [
+      1880,
+      "proof",
+      "Disbanded March quarter 1975; 19 members transferred",
+      "wrc-128-roll",
+      "record"
+     ],
+     [
+      2514,
+      "proof",
+      "Widow, a delegate, given Captain Mueller's pocketbook",
+      "pocketbook-1907",
+      "newspaper"
+     ],
+     [
+      1455,
+      "mention",
+      "Agnes, widow, res. 724 Galena",
+      "directory-1868",
+      "book"
+     ],
+     [
+      2450,
+      "mention",
+      "Post named after Captain Robert Mueller",
+      "journal-1890-06",
+      "newspaper"
+     ]
+    ]
+   },
+   "frances-helena-alter": {
+    "src": [
+     [
+      5399,
+      "proof",
+      "Helena Mueller, junior vice president, January 1886",
+      "chivas-wrc-minutes",
+      "record"
+     ]
+    ]
+   },
+   "edward-robert-mueller": {
+    "src": [
+     [
+      2170,
+      "proof",
+      "Eduard Robert Müller born 30 May 1862",
+      "edward-baptism-1862",
+      "record"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "id": "gar",
+  "title": "The Grand Army of the Republic",
+  "years": "1866–1923",
+  "yearStart": 1866,
+  "yearEnd": 1923,
+  "summary": "Veterans' posts, a ladies' circle named for Julius, and a room kept at the Waupaca Home.",
+  "peopleIds": [
+   "julius-mueller-sr",
+   "frances-helena-alter",
+   "robert-edward-mueller-captain"
+  ],
+  "placeIds": [
+   "milwaukee-city",
+   "waupaca-wi"
+  ],
+  "photoIds": [
+   "archive-5399",
+   "archive-1047"
+  ],
+  "peopleSrc": {
+   "julius-mueller-sr": {
+    "src": [
+     [
+      1926,
+      "proof",
+      "Julius Mueller's sketch; joined Robert Chivas Post February 13 1882",
+      "chivas-war-sketches",
+      "book"
+     ],
+     [
+      2122,
+      "proof",
+      "Influential and valued member of Robert Chivas Post",
+      "history-of-wisconsin",
+      "book"
+     ],
+     [
+      2487,
+      "proof",
+      "Circle No. 20 organized by Mrs. Helen Mueller",
+      "sentinel-1910-11",
+      "newspaper"
+     ],
+     [
+      2486,
+      "proof",
+      "Helen F. Mueller, organizer of the circle",
+      "sentinel-1910-01",
+      "newspaper"
+     ],
+     [
+      2118,
+      "proof",
+      "Born Feb 28 1836, died July 31 1886; parents Charles and Elizabeth",
+      "julius-death-1886",
+      "record"
+     ],
+     [
+      1047,
+      "mention",
+      "Sword hilt labeled as Julius's dress sword",
+      "sword-photo",
+      "picture"
+     ],
+     [
+      "deck",
+      "mention",
+      "Family history slides say so",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "frances-helena-alter": {
+    "src": [
+     [
+      2487,
+      "proof",
+      "Circle No. 20 organized by Mrs. Helen Mueller",
+      "sentinel-1910-11",
+      "newspaper"
+     ],
+     [
+      2486,
+      "proof",
+      "Helen F. Mueller, organizer of the circle",
+      "sentinel-1910-01",
+      "newspaper"
+     ],
+     [
+      5331,
+      "proof",
+      "Mrs. Hellen Mueller initiated April 10 1885",
+      "chivas-wrc-minutes",
+      "record"
+     ],
+     [
+      "deck",
+      "mention",
+      "Family history slides say so",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "robert-edward-mueller-captain": {
+    "src": [
+     [
+      2122,
+      "proof",
+      "Influential and valued member of Robert Chivas Post",
+      "history-of-wisconsin",
+      "book"
+     ],
+     [
+      2447,
+      "proof",
+      "Post No. 250 officers installed last night, April 9 1889",
+      "journal-1889-04-09",
+      "newspaper"
+     ],
+     [
+      "deck",
+      "mention",
+      "Family history slides say so",
+      "family-research",
+      "research"
+     ],
+     [
+      2446,
+      "mention",
+      "To be mustered in next Monday at Zellmann's hall",
+      "journal-1889-04-06",
+      "newspaper"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "id": "midwife",
+  "title": "F. Helen Mueller, Midwife",
+  "years": "1870s–1921",
+  "yearStart": 1870,
+  "yearEnd": 1921,
+  "summary": "About 2,000 babies delivered, including nearly all of her own grandchildren.",
+  "peopleIds": [
+   "frances-helena-alter",
+   "arthur-andrew-mueller",
+   "robert-edward-mueller-sr",
+   "eileen-anne-mueller"
+  ],
+  "placeIds": [
+   "milwaukee-city"
+  ],
+  "photoIds": [
+   "archive-1043",
+   "archive-565"
+  ],
+  "peopleSrc": {
+   "frances-helena-alter": {
+    "src": [
+     [
+      1042,
+      "proof",
+      "Graduated March 8 1876 after study with Dr. Graettinger",
+      "midwife-application",
+      "record"
+     ],
+     [
+      "deck",
+      "mention",
+      "Family history slides say so",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "arthur-andrew-mueller": {
+    "src": [
+     [
+      1901,
+      "mention",
+      "Researcher relays Annie's mother: pies on the windowsill for the Potawatomi",
+      "eileen-mueller",
+      "memory"
+     ],
+     [
+      "deck",
+      "mention",
+      "Family history slides say so",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "robert-edward-mueller-sr": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Family history slides say so",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "eileen-anne-mueller": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Family history slides say so",
+      "family-research",
+      "research"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "id": "dorothys-letter",
+  "title": "Dorothy Remembers the Aunts and Uncles",
+  "years": "1965",
+  "yearStart": 1880,
+  "yearEnd": 1965,
+  "summary": "A four-page letter on puppy-dog stationery brings EH Mueller's brothers and sisters to life.",
+  "peopleIds": [
+   "dorothy-dentinger",
+   "eh-mueller",
+   "robert-julius-mueller",
+   "charles-henry-mueller",
+   "julius-s-mueller-kilroy",
+   "amanda-theresia-mueller",
+   "elenora-elisa-franziska-mueller",
+   "mary-helen-catharine-mueller",
+   "frances-helena-alter",
+   "jeanne-ann-mueller"
+  ],
+  "placeIds": [
+   "milwaukee-city",
+   "old-haymarket-milwaukee",
+   "chicago-kilroy"
+  ],
+  "photoIds": [
+   "archive-3614",
+   "archive-3624",
+   "archive-377",
+   "archive-3626"
+  ],
+  "peopleSrc": {
+   "dorothy-dentinger": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "eh-mueller": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "robert-julius-mueller": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "charles-henry-mueller": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "julius-s-mueller-kilroy": {
+    "src": [
+     [
+      377,
+      "mention",
+      "Would only hire Irish fellows; became Kilroy",
+      "dorothy-letter-1965",
+      "record"
+     ]
+    ]
+   },
+   "amanda-theresia-mueller": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "elenora-elisa-franziska-mueller": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "mary-helen-catharine-mueller": {
+    "src": [
+     [
+      376,
+      "proof",
+      "Letter dated 4/26/65 to Jeanne",
+      "dorothy-letter-1965",
+      "record"
+     ],
+     [
+      378,
+      "mention",
+      "I think she was the best",
+      "dorothy-letter-1965",
+      "record"
+     ]
+    ]
+   },
+   "frances-helena-alter": {
+    "src": [
+     [
+      378,
+      "mention",
+      "I think she was the best",
+      "dorothy-letter-1965",
+      "record"
+     ],
+     [
+      377,
+      "mention",
+      "Very active in the G.A.R.; an officer many years",
+      "dorothy-letter-1965",
+      "record"
+     ],
+     [
+      2507,
+      "mention",
+      "1919: Mrs. Helen Mueller always an active worker",
+      "sentinel-1919-09-28",
+      "newspaper"
+     ]
+    ]
+   },
+   "jeanne-ann-mueller": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "id": "comet-club",
+  "title": "The Comet Benevolent Society",
+  "years": "1882–1925",
+  "yearStart": 1882,
+  "yearEnd": 1925,
+  "summary": "A German social club with its own hall, a lake place, and a masquerade ball for 2,000 people.",
+  "peopleIds": [
+   "eh-mueller",
+   "john-saxer",
+   "amanda-theresia-mueller"
+  ],
+  "placeIds": [
+   "comet-club-hall",
+   "turner-hall-milwaukee",
+   "comet-club-pewaukee",
+   "milwaukee-city"
+  ],
+  "photoIds": [
+   "comet-club-house-1911",
+   "comet-club-house-2026",
+   "archive-570",
+   "archive-572",
+   "archive-360",
+   "archive-448",
+   "archive-2221",
+   "archive-1925",
+   "archive-366"
+  ],
+  "peopleSrc": {
+   "eh-mueller": {
+    "src": [
+     [
+      350,
+      "proof",
+      "Six signers acknowledged 9 Nov, recorded 10 Nov 1886",
+      "comet-incorporation-1886",
+      "record"
+     ],
+     [
+      802,
+      "proof",
+      "Names the six incorporators",
+      "sentinel-1886-11-11",
+      "newspaper"
+     ],
+     [
+      805,
+      "proof",
+      "New officers: President, E. H. Mueller",
+      "journal-1886-12",
+      "newspaper"
+     ],
+     [
+      "deck",
+      "mention",
+      "Both served continuously on the board",
+      "family-research",
+      "research"
+     ],
+     [
+      851,
+      "mention",
+      "1912: Saxer president, Mueller vice-president",
+      "leader-1912",
+      "newspaper"
+     ],
+     [
+      859,
+      "mention",
+      "1915: Saxer president, Mueller vice president",
+      "sentinel-1915",
+      "newspaper"
+     ]
+    ]
+   },
+   "john-saxer": {
+    "src": [
+     [
+      350,
+      "proof",
+      "Six signers acknowledged 9 Nov, recorded 10 Nov 1886",
+      "comet-incorporation-1886",
+      "record"
+     ],
+     [
+      802,
+      "proof",
+      "Names the six incorporators",
+      "sentinel-1886-11-11",
+      "newspaper"
+     ],
+     [
+      "deck",
+      "mention",
+      "Both served continuously on the board",
+      "family-research",
+      "research"
+     ],
+     [
+      851,
+      "mention",
+      "1912: Saxer president, Mueller vice-president",
+      "leader-1912",
+      "newspaper"
+     ],
+     [
+      859,
+      "mention",
+      "1915: Saxer president, Mueller vice president",
+      "sentinel-1915",
+      "newspaper"
+     ],
+     [
+      839,
+      "mention",
+      "1900: Saxer trustee",
+      "journal-1900-12",
+      "newspaper"
+     ]
+    ]
+   },
+   "amanda-theresia-mueller": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "id": "annas-girlhood",
+  "title": "Anna Before the Muellers",
+  "years": "1883–1901",
+  "yearStart": 1883,
+  "yearEnd": 1901,
+  "summary": "A motherless girl passed between households, at work by her teens, and married at seventeen.",
+  "peopleIds": [
+   "anna-dietrich",
+   "victoria-reiss",
+   "andreas-dietrich",
+   "maria-reiss-memmel",
+   "george-memmel",
+   "eh-mueller",
+   "mary-helen-catharine-mueller"
+  ],
+  "placeIds": [
+   "milwaukee-city",
+   "cherry-street-milwaukee",
+   "st-joseph-mi"
+  ],
+  "photoIds": [
+   "archive-3646",
+   "archive-5108"
+  ],
+  "peopleSrc": {
+   "anna-dietrich": {
+    "src": [
+     [
+      2191,
+      "proof",
+      "Born Sept 12, 1883; signed Barbara Schmiedl, midwife",
+      "2191",
+      "record"
+     ],
+     [
+      2352,
+      "mention",
+      "Victoria died September 2, 1886",
+      "family-research",
+      "research"
+     ],
+     [
+      287,
+      "mention",
+      "An infant at the time of her mother's death",
+      "history-of-wisconsin-1914",
+      "book"
+     ],
+     [
+      1901,
+      "mention",
+      "Annie: Victoria died when Anna was about three",
+      "family-annie-ebmeier",
+      "memory"
+     ]
+    ]
+   },
+   "victoria-reiss": {
+    "src": [
+     [
+      2191,
+      "proof",
+      "Born Sept 12, 1883; signed Barbara Schmiedl, midwife",
+      "2191",
+      "record"
+     ]
+    ]
+   },
+   "andreas-dietrich": {
+    "src": [
+     [
+      2191,
+      "proof",
+      "Born Sept 12, 1883; signed Barbara Schmiedl, midwife",
+      "2191",
+      "record"
+     ]
+    ]
+   },
+   "maria-reiss-memmel": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "george-memmel": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "eh-mueller": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "mary-helen-catharine-mueller": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "id": "farmland-lawsuits",
+  "title": "The Fight Over the Farmland",
+  "years": "1890–1893",
+  "yearStart": 1890,
+  "yearEnd": 1893,
+  "summary": "Two lawsuits, a brewery, a tax title, and a public auction of what was left of the original 80 acres.",
+  "peopleIds": [
+   "amalia-louise-mueller",
+   "august-hannig",
+   "charles-gottfried-mueller",
+   "elisabeth-elgner",
+   "jf-william-mueller",
+   "robert-edward-mueller-captain"
+  ],
+  "placeIds": [
+   "mueller-farm",
+   "milwaukee-city"
+  ],
+  "photoIds": [
+   "archive-2150",
+   "archive-213"
+  ],
+  "peopleSrc": {
+   "amalia-louise-mueller": {
+    "src": [
+     [
+      232,
+      "proof",
+      "Action commenced March 5, 1890, over the 1860 bond",
+      "supreme-court-1892",
+      "book"
+     ],
+     [
+      231,
+      "proof",
+      "Heading: argued April 14, decided May 3, 1892",
+      "supreme-court-1892",
+      "book"
+     ],
+     [
+      236,
+      "proof",
+      "Schlitz deed void beyond her one-seventh",
+      "supreme-court-1892",
+      "book"
+     ],
+     [
+      "deck",
+      "mention",
+      "Family history slides say so",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "august-hannig": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Family history slides say so",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "charles-gottfried-mueller": {
+    "src": [
+     [
+      232,
+      "proof",
+      "Eliza was John's daughter; Louise was meant",
+      "supreme-court-1892",
+      "book"
+     ],
+     [
+      2150,
+      "proof",
+      "Bond lists Eliza, and excepts Charles G.",
+      "bond-1860",
+      "record"
+     ],
+     [
+      235,
+      "proof",
+      "Carl died intestate",
+      "supreme-court-1892",
+      "book"
+     ],
+     [
+      2070,
+      "proof",
+      "Says Carl died without a will",
+      "journal-14-jul-1892",
+      "newspaper"
+     ],
+     [
+      "deck",
+      "mention",
+      "Family history slides say so",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "elisabeth-elgner": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "jf-william-mueller": {
+    "src": [
+     [
+      232,
+      "proof",
+      "Eliza was John's daughter; Louise was meant",
+      "supreme-court-1892",
+      "book"
+     ],
+     [
+      2150,
+      "proof",
+      "Bond lists Eliza, and excepts Charles G.",
+      "bond-1860",
+      "record"
+     ],
+     [
+      "deck",
+      "mention",
+      "Family history slides say so",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "robert-edward-mueller-captain": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Family history slides say so",
+      "family-research",
+      "research"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "id": "gertrude-wagner",
+  "title": "Gertrude Wagner Poetz",
+  "years": "1898–1988",
+  "yearStart": 1898,
+  "yearEnd": 1988,
+  "summary": "An orphan brought into the house at 13 to help with the children, and part of the family for the next fifty years.",
+  "peopleIds": [
+   "gertrude-wagner-poetz",
+   "henry-poetz",
+   "eh-mueller",
+   "anna-dietrich"
+  ],
+  "placeIds": [
+   "eh-27th-st",
+   "milwaukee-city"
+  ],
+  "photoIds": [
+   "archive-2852"
+  ],
+  "peopleSrc": {
+   "gertrude-wagner-poetz": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Orphan; parents born in U.S.; no education",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "henry-poetz": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Married May 21, 1919",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "eh-mueller": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Married May 21, 1919",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "anna-dietrich": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "id": "pewaukee-memories",
+  "title": "Pewaukee Lake Memories",
+  "years": "1900s–1925",
+  "yearStart": 1900,
+  "yearEnd": 1925,
+  "summary": "Bob Sr. on night crabbing by lantern, three-inch fish fried with breakfast eggs, and a penny-a-piece scheme at Wegerman's saloon.",
+  "peopleIds": [
+   "robert-edward-mueller-sr",
+   "robert-edward-mueller-sr",
+   "edward-albert-mueller-sr",
+   "julius-theodore-mueller",
+   "arthur-andrew-mueller",
+   "charles-benjamin-mueller",
+   "george-alfred-mueller",
+   "eh-mueller",
+   "anna-dietrich",
+   "mary-helen-catharine-mueller",
+   "alfred-dentinger",
+   "dorothy-dentinger",
+   "jack-dentinger"
+  ],
+  "placeIds": [
+   "comet-club-pewaukee"
+  ],
+  "photoIds": [
+   "comet-club-house-1911",
+   "comet-club-house-2026",
+   "pewaukee-lake-postcard",
+   "dentinger-family-1920s",
+   "archive-497",
+   "archive-446",
+   "archive-445",
+   "archive-863",
+   "archive-520"
+  ],
+  "peopleSrc": {
+   "robert-edward-mueller-sr": {
+    "src": [
+     [
+      367,
+      "mention",
+      "Frequent swims, crabbing, fishing, boating",
+      "comet-stories",
+      "memory"
+     ]
+    ]
+   },
+   "edward-albert-mueller-sr": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "julius-theodore-mueller": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "arthur-andrew-mueller": {
+    "src": [
+     [
+      362,
+      "mention",
+      "Letter to Susie describing the clubhouse",
+      "art-letter-1983",
+      "record"
+     ],
+     [
+      2221,
+      "mention",
+      "Signed drawing of the clubhouse grounds",
+      "art-sketch",
+      "picture"
+     ]
+    ]
+   },
+   "charles-benjamin-mueller": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "george-alfred-mueller": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "eh-mueller": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "anna-dietrich": {
+    "src": [
+     [
+      570,
+      "proof",
+      "Postmarked Pewaukee July 2, 1911; signed Anna",
+      "anna-postcard-1911",
+      "picture"
+     ]
+    ]
+   },
+   "mary-helen-catharine-mueller": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "alfred-dentinger": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "dorothy-dentinger": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "jack-dentinger": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "id": "doremus-explosion",
+  "title": "The Doremus Laundry Explosion",
+  "years": "1901",
+  "yearStart": 1901,
+  "yearEnd": 1901,
+  "summary": "A Chicago boiler blast that appears to have taken Amanda Mueller's first husband.",
+  "peopleIds": [
+   "theodore-van-altena",
+   "amanda-theresia-mueller",
+   "john-saxer"
+  ],
+  "placeIds": [
+   "doremus-laundry-chicago"
+  ],
+  "photoIds": [],
+  "peopleSrc": {
+   "theodore-van-altena": {
+    "src": [
+     [
+      908,
+      "proof",
+      "Theodore Van Alten, internally hurt; serious",
+      "fort-wayne-1901",
+      "newspaper"
+     ],
+     [
+      "deck",
+      "mention",
+      "Theodore Van Altena died 12 Mar 1901",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "amanda-theresia-mueller": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Theodore Van Altena died 12 Mar 1901",
+      "family-research",
+      "research"
+     ],
+     [
+      377,
+      "mention",
+      "Two children, both died as babies",
+      "dorothy-letter-1965",
+      "record"
+     ],
+     [
+      376,
+      "mention",
+      "Then she married John Saxer",
+      "dorothy-letter-1965",
+      "record"
+     ],
+     [
+      861,
+      "mention",
+      "Saxer, husband of Amanda (nee Mueller)",
+      "saxer-death-notice-1923",
+      "newspaper"
+     ]
+    ]
+   },
+   "john-saxer": {
+    "src": [
+     [
+      376,
+      "mention",
+      "Then she married John Saxer",
+      "dorothy-letter-1965",
+      "record"
+     ],
+     [
+      861,
+      "mention",
+      "Saxer, husband of Amanda (nee Mueller)",
+      "saxer-death-notice-1923",
+      "newspaper"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "id": "leinss-family",
+  "title": "The Leinss Family: From the Klondike to Milwaukee",
+  "years": "1901–1961",
+  "yearStart": 1901,
+  "yearEnd": 1961,
+  "summary": "Helen's parents, a German miner and a young Austrian woman, met in the West and raised their family in Milwaukee.",
+  "peopleIds": [
+   "charles-leinss",
+   "mary-kosmatsch",
+   "helen-leinss",
+   "edward-albert-mueller-sr"
+  ],
+  "placeIds": [
+   "dawson-city-yukon",
+   "spokane-wa",
+   "milwaukee-city",
+   "beaver-lake-ed"
+  ],
+  "photoIds": [
+   "archive-3968",
+   "archive-2743",
+   "archive-2828",
+   "archive-2032"
+  ],
+  "peopleSrc": {
+   "charles-leinss": {
+    "src": [
+     [
+      5123,
+      "proof",
+      "Birth certificate: girl born 26 Feb 1907, Sacred Heart Hospital, Spokane; parents named",
+      "helen-birth-cert",
+      "record"
+     ],
+     [
+      2331,
+      "proof",
+      "Headstone: Leinss, Charles 1880 to 1954, Mary 1879 to 1961",
+      "leinss-headstone",
+      "record"
+     ],
+     [
+      1886,
+      "mention",
+      "Leinss outline lists the same birthplaces",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "mary-kosmatsch": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "helen-leinss": {
+    "src": [
+     [
+      5123,
+      "proof",
+      "Birth certificate: girl born 26 Feb 1907, Sacred Heart Hospital, Spokane; parents named",
+      "helen-birth-cert",
+      "record"
+     ],
+     [
+      1921,
+      "mention",
+      "Booklet: born in Württemberg",
+      "leinss-booklet",
+      "book"
+     ],
+     [
+      1886,
+      "mention",
+      "Leinss outline lists the same birthplaces",
+      "family-research",
+      "research"
+     ],
+     [
+      2349,
+      "mention",
+      "Inventory: Mary Leinss, Julius Mueller oil",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "edward-albert-mueller-sr": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "id": "arts-old-milwaukee",
+  "title": "Art Remembers Old Milwaukee",
+  "years": "1911–1920",
+  "yearStart": 1911,
+  "yearEnd": 1920,
+  "summary": "Frozen hockey pucks, band concerts and a side-curtained Ford: Art's boyhood, in his own 1983 account.",
+  "peopleIds": [
+   "arthur-andrew-mueller",
+   "eh-mueller",
+   "anna-dietrich",
+   "frances-helena-alter",
+   "julius-theodore-mueller",
+   "charles-benjamin-mueller"
+  ],
+  "placeIds": [
+   "milwaukee-city",
+   "soldiers-home-milwaukee"
+  ],
+  "photoIds": [],
+  "peopleSrc": {
+   "arthur-andrew-mueller": {
+    "src": [
+     [
+      2222,
+      "mention",
+      "Art Mueller Stories, dated Feb 28, 1983",
+      "comet-stories",
+      "memory"
+     ]
+    ]
+   },
+   "eh-mueller": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "anna-dietrich": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "frances-helena-alter": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "julius-theodore-mueller": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "charles-benjamin-mueller": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "id": "art-and-photography",
+  "title": "The Brothers, Art, and Photography",
+  "years": "1920s–1990s",
+  "yearStart": 1920,
+  "yearEnd": 1996,
+  "summary": "A darkroom in the attic, lithography school, Layton School of Art, and a family full of painters.",
+  "peopleIds": [
+   "robert-edward-mueller-sr",
+   "edward-albert-mueller-sr",
+   "julius-theodore-mueller",
+   "arthur-andrew-mueller",
+   "charles-benjamin-mueller",
+   "george-alfred-mueller",
+   "august-mueller"
+  ],
+  "placeIds": [
+   "eh-27th-st",
+   "layton-school-of-art",
+   "san-diego-ca",
+   "beaver-lake-ed"
+  ],
+  "photoIds": [
+   "julius-mueller-home-painting",
+   "charles-watercolor-boat",
+   "bob-sr-painting-mountains",
+   "ed-rose-photograph",
+   "archive-1946",
+   "archive-1952",
+   "archive-1953",
+   "archive-1974",
+   "archive-2007"
+  ],
+  "peopleSrc": {
+   "robert-edward-mueller-sr": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Slide deck states this",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "edward-albert-mueller-sr": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "julius-theodore-mueller": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Slide deck states this",
+      "family-research",
+      "research"
+     ],
+     [
+      1903,
+      "mention",
+      "Bud: Art worked for a living as a lithographer",
+      "bud-mueller",
+      "memory"
+     ],
+     [
+      1641,
+      "mention",
+      "Julie: photoengraving and lithographic plate company",
+      "obit-julius-1970",
+      "newspaper"
+     ],
+     [
+      1906,
+      "mention",
+      "Eddie's interview: grandfather Ed was a salesman",
+      "eddie-mueller",
+      "memory"
+     ],
+     [
+      1901,
+      "mention",
+      "Annie has a small oil by Bob",
+      "annie-ebmeier",
+      "memory"
+     ]
+    ]
+   },
+   "arthur-andrew-mueller": {
+    "src": [
+     [
+      1962,
+      "proof",
+      "Label: Arthur A. Mueller, member, Men's Sketch Club; watercolor",
+      "sketch-club-label",
+      "record"
+     ],
+     [
+      3564,
+      "proof",
+      "U.S. guide credits Arthur Mueller with each coin type",
+      "us-coin-guide",
+      "book"
+     ],
+     [
+      3569,
+      "proof",
+      "Canadian guide credits artist Arthur Mueller",
+      "canada-coin-guide",
+      "book"
+     ],
+     [
+      "deck",
+      "mention",
+      "Slide deck states this",
+      "family-research",
+      "research"
+     ],
+     [
+      2220,
+      "mention",
+      "Biography: Art attended Layton School of Art",
+      "art-plaque",
+      "record"
+     ],
+     [
+      1641,
+      "mention",
+      "Julie headed a photoengraving and plate company",
+      "obit-julius-1970",
+      "newspaper"
+     ],
+     [
+      1901,
+      "mention",
+      "Annie: probably the artist by profession",
+      "annie-ebmeier",
+      "memory"
+     ]
+    ]
+   },
+   "charles-benjamin-mueller": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Slide deck states this",
+      "family-research",
+      "research"
+     ],
+     [
+      1901,
+      "mention",
+      "Annie: probably the artist by profession",
+      "annie-ebmeier",
+      "memory"
+     ],
+     [
+      1974,
+      "mention",
+      "Signed watercolor by Charles",
+      "charles-paintings",
+      "picture"
+     ],
+     [
+      1973,
+      "mention",
+      "Margin: Homestead, Copyright 1977 Mueller Krus Corporation; artist from file name",
+      "homestead-print",
+      "picture"
+     ]
+    ]
+   },
+   "george-alfred-mueller": {
+    "src": [
+     [
+      2007,
+      "proof",
+      "Inscribed Geo. A. Mueller, Spanish Landing",
+      "george-paintings",
+      "picture"
+     ],
+     [
+      2000,
+      "proof",
+      "Inscribed Geo. A. Mueller, Balboa Park",
+      "george-paintings",
+      "picture"
+     ],
+     [
+      "deck",
+      "mention",
+      "Slide deck states this",
+      "family-research",
+      "research"
+     ],
+     [
+      1372,
+      "mention",
+      "George's employer in 1940: Litho Plate Co.",
+      "draft-card-george",
+      "record"
+     ],
+     [
+      1641,
+      "mention",
+      "Julie: photoengraving and lithographic plate company",
+      "obit-julius-1970",
+      "newspaper"
+     ],
+     [
+      1910,
+      "mention",
+      "John Ebel: he had displays and art shows in Las Vegas",
+      "john-ebel",
+      "memory"
+     ]
+    ]
+   },
+   "august-mueller": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Slide deck states this",
+      "family-research",
+      "research"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "id": "pewaukee-house",
+  "title": "The Pewaukee Lake House",
+  "years": "1930–1945",
+  "yearStart": 1930,
+  "yearEnd": 1945,
+  "summary": "A lake place of the family's own, bought in 1930 and sold the year after EH died.",
+  "peopleIds": [
+   "eh-mueller",
+   "anna-dietrich",
+   "shirley-louise-mueller",
+   "edward-albert-mueller-jr",
+   "robert-edward-mueller-sr",
+   "edward-albert-mueller-sr",
+   "julius-theodore-mueller",
+   "arthur-andrew-mueller",
+   "charles-benjamin-mueller",
+   "george-alfred-mueller"
+  ],
+  "placeIds": [
+   "eh-pewaukee-property",
+   "comet-club-pewaukee"
+  ],
+  "photoIds": [
+   "shirley-bim-1931",
+   "shirley-mueller-pewaukee-1943",
+   "pewaukee-lake-postcard",
+   "archive-3776"
+  ],
+  "peopleSrc": {
+   "eh-mueller": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "anna-dietrich": {
+    "src": [
+     [
+      1687,
+      "proof",
+      "Deed index: Kavelage estate to Anna Mueller, 31 July 1930",
+      "deed-index-1930",
+      "record"
+     ]
+    ]
+   },
+   "shirley-louise-mueller": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Home movies 1929 to 1943",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "edward-albert-mueller-jr": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Home movies 1929 to 1943",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "robert-edward-mueller-sr": {
+    "src": [
+     [
+      3776,
+      "proof",
+      "Caption: Bob Mueller, Pewaukee, Julie had remodeled, 1939",
+      "pewaukee-photo-1939",
+      "picture"
+     ],
+     [
+      5031,
+      "mention",
+      "1929 Bob Mueller Sr. 8mm film, converted",
+      "bob-sr-films",
+      "picture"
+     ],
+     [
+      "deck",
+      "mention",
+      "Home movies 1929 to 1943",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "edward-albert-mueller-sr": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "julius-theodore-mueller": {
+    "src": [
+     [
+      3776,
+      "proof",
+      "Caption: Bob Mueller, Pewaukee, Julie had remodeled, 1939",
+      "pewaukee-photo-1939",
+      "picture"
+     ]
+    ]
+   },
+   "arthur-andrew-mueller": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "charles-benjamin-mueller": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "george-alfred-mueller": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "id": "shirley-polio",
+  "title": "Shirley and Polio",
+  "years": "1937–1938",
+  "yearStart": 1937,
+  "yearEnd": 1938,
+  "summary": "Three weeks in the hospital with parents allowed to stand at the door — then a year of her uncles carrying her around the house.",
+  "peopleIds": [
+   "shirley-louise-mueller",
+   "eh-mueller",
+   "anna-dietrich",
+   "julius-theodore-mueller",
+   "george-alfred-mueller",
+   "eileen-anne-mueller",
+   "edward-albert-mueller-sr",
+   "helen-leinss",
+   "edward-albert-mueller-jr"
+  ],
+  "placeIds": [
+   "eh-pewaukee-property",
+   "eh-27th-st",
+   "milwaukee-city"
+  ],
+  "photoIds": [
+   "shirley-bim-1931",
+   "shirley-mueller-pewaukee-1943",
+   "archive-1753"
+  ],
+  "peopleSrc": {
+   "shirley-louise-mueller": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Family history slides",
+      "family-research",
+      "research"
+     ],
+     [
+      2350,
+      "mention",
+      "Her own account of the weekend and fever",
+      "family-research",
+      "research"
+     ],
+     [
+      1915,
+      "mention",
+      "Notes describe post-polio syndrome",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "eh-mueller": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "anna-dietrich": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Family history slides",
+      "family-research",
+      "research"
+     ],
+     [
+      2350,
+      "mention",
+      "Her own account of the year with her grandparents",
+      "family-research",
+      "research"
+     ],
+     [
+      1901,
+      "mention",
+      "Annie and Ann Marie discuss the year at Grandma's",
+      "annie-ebmeier",
+      "memory"
+     ]
+    ]
+   },
+   "julius-theodore-mueller": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Family history slides",
+      "family-research",
+      "research"
+     ],
+     [
+      1901,
+      "mention",
+      "Annie and Ann Marie discuss the year at Grandma's",
+      "annie-ebmeier",
+      "memory"
+     ]
+    ]
+   },
+   "george-alfred-mueller": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Family history slides",
+      "family-research",
+      "research"
+     ],
+     [
+      1901,
+      "mention",
+      "Annie and Ann Marie discuss the year at Grandma's",
+      "annie-ebmeier",
+      "memory"
+     ]
+    ]
+   },
+   "eileen-anne-mueller": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Family history slides",
+      "family-research",
+      "research"
+     ],
+     [
+      1901,
+      "mention",
+      "Annie and Ann Marie discuss the year at Grandma's",
+      "annie-ebmeier",
+      "memory"
+     ]
+    ]
+   },
+   "edward-albert-mueller-sr": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "helen-leinss": {
+    "src": [
+     [
+      2350,
+      "mention",
+      "Her own account: Helen took her to the doctor",
+      "family-research",
+      "research"
+     ],
+     [
+      "deck",
+      "mention",
+      "Family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "edward-albert-mueller-jr": {
+    "src": [
+     [
+      2350,
+      "mention",
+      "Her account: 2352 North 27th, not to expose Bim",
+      "family-research",
+      "research"
+     ],
+     [
+      1901,
+      "mention",
+      "Annie: the darkroom house came before 46th Street",
+      "annie-ebmeier",
+      "memory"
+     ],
+     [
+      "deck",
+      "mention",
+      "Family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "id": "ken-ebmeier-war",
+  "title": "Ken Ebmeier's War",
+  "years": "1942–1946",
+  "yearStart": 1942,
+  "yearEnd": 1946,
+  "summary": "From a college classroom to an engineer battalion in Europe, pieced together from a fire-scarred Army file.",
+  "peopleIds": [
+   "kenneth-ebmeier",
+   "eileen-anne-mueller"
+  ],
+  "placeIds": [
+   "camp-sibert-al",
+   "camp-grant-il"
+  ],
+  "photoIds": [],
+  "peopleSrc": {
+   "kenneth-ebmeier": {
+    "src": [
+     [
+      2294,
+      "proof",
+      "Discharge: born Sept 1922, student, Fort Sheridan, 25 Nov 1942",
+      "army-file-ebmeier",
+      "record"
+     ]
+    ]
+   },
+   "eileen-anne-mueller": {
+    "src": [
+     [
+      1901,
+      "mention",
+      "Annie: wedding on July 27, 1946",
+      "annie-ebmeier",
+      "memory"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "id": "world-war-ii",
+  "title": "World War II",
+  "years": "1943–1945",
+  "yearStart": 1943,
+  "yearEnd": 1945,
+  "summary": "George taught dentistry stateside. Julie went to England, France, Belgium and Germany, most of it with military government.",
+  "peopleIds": [
+   "george-alfred-mueller",
+   "julius-theodore-mueller"
+  ],
+  "placeIds": [
+   "northwestern-dental",
+   "manchester-england",
+   "normandy-france"
+  ],
+  "photoIds": [
+   "archive-3742"
+  ],
+  "peopleSrc": {
+   "george-alfred-mueller": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "The family slide deck says so",
+      "family-research",
+      "research"
+     ],
+     [
+      1915,
+      "mention",
+      "Interview notes: Army paid tuition; George trained dentists stateside",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "julius-theodore-mueller": {
+    "src": [
+     [
+      1379,
+      "proof",
+      "Army order: active duty effective October 21, 1943",
+      "induction-order-1943",
+      "record"
+     ],
+     [
+      2268,
+      "proof",
+      "Morning report, July 4 1944, Manchester, names him",
+      "manchester-report",
+      "record"
+     ],
+     [
+      1400,
+      "proof",
+      "Archivist's reply: record lost in the 1973 fire",
+      "archivist-email",
+      "record"
+     ],
+     [
+      "deck",
+      "mention",
+      "The family slide deck says so",
+      "family-research",
+      "research"
+     ],
+     [
+      1381,
+      "mention",
+      "Service write-up: discharged November 12, 1945",
+      "family-research",
+      "memory"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "id": "holidays-at-annas",
+  "title": "Holidays at Anna's",
+  "years": "1940s–1973",
+  "yearStart": 1944,
+  "yearEnd": 1973,
+  "summary": "46th Street was where the family gathered, for decades.",
+  "peopleIds": [
+   "anna-dietrich",
+   "george-memmel",
+   "gertrude-wagner-poetz",
+   "julius-theodore-mueller",
+   "edward-albert-mueller-sr",
+   "helen-leinss"
+  ],
+  "placeIds": [
+   "anna-46th-st",
+   "west-allis-st-matthias"
+  ],
+  "photoIds": [
+   "anna-george-memmel-wedding-1959",
+   "archive-3657"
+  ],
+  "peopleSrc": {
+   "anna-dietrich": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Holidays at Anna's House on 46th Street",
+      "family-research",
+      "research"
+     ],
+     [
+      1901,
+      "mention",
+      "Annie: Thanksgiving and Christmas at Grandma's",
+      "family-annie-ebmeier",
+      "memory"
+     ],
+     [
+      1641,
+      "mention",
+      "1970: Mrs. Anna Memmel, Timonium, Md.",
+      "julius-death-report-1970",
+      "newspaper"
+     ]
+    ]
+   },
+   "george-memmel": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Married June 3, 1959 at St. Mathias, West Allis",
+      "family-research",
+      "research"
+     ],
+     [
+      5653,
+      "mention",
+      "Memmel family chart: George, 3-8-1885 to 5-26-1964",
+      "family-research",
+      "record"
+     ]
+    ]
+   },
+   "gertrude-wagner-poetz": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Brought into the Mueller home about age 13",
+      "family-research",
+      "research"
+     ],
+     [
+      1888,
+      "mention",
+      "Labeled portrait cropped from dinner photograph",
+      "family-research",
+      "picture"
+     ]
+    ]
+   },
+   "julius-theodore-mueller": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Lived together on 46th street with Anna",
+      "family-research",
+      "research"
+     ],
+     [
+      1917,
+      "mention",
+      "Susie: Helen and Ed lived upstairs",
+      "susie-van-hecke",
+      "memory"
+     ],
+     [
+      1903,
+      "mention",
+      "Bud: Julius lived upstairs, she downstairs",
+      "bud-mueller",
+      "memory"
+     ]
+    ]
+   },
+   "edward-albert-mueller-sr": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "helen-leinss": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Lived together on 46th street with Anna",
+      "family-research",
+      "research"
+     ],
+     [
+      1917,
+      "mention",
+      "Susie: Helen and Ed lived upstairs",
+      "susie-van-hecke",
+      "memory"
+     ],
+     [
+      1903,
+      "mention",
+      "Bud: Julius lived upstairs, she downstairs",
+      "bud-mueller",
+      "memory"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "id": "julies-letter-1945",
+  "title": "Julie's Letter from Germany",
+  "years": "1945",
+  "yearStart": 1945,
+  "yearEnd": 1945,
+  "summary": "Two months after the war in Europe ended, Julie wrote five pages home to his sister Eileen.",
+  "peopleIds": [
+   "julius-theodore-mueller",
+   "eileen-anne-mueller",
+   "kenneth-ebmeier"
+  ],
+  "placeIds": [
+   "waldniel-germany"
+  ],
+  "photoIds": [],
+  "peopleSrc": {
+   "julius-theodore-mueller": {
+    "src": [
+     [
+      2252,
+      "proof",
+      "Letter dated July 15, 1945, to Eileen, signed Julie",
+      "julies-letter",
+      "record"
+     ]
+    ]
+   },
+   "eileen-anne-mueller": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "kenneth-ebmeier": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "id": "backyard-wedding-1946",
+  "title": "The Backyard Wedding",
+  "years": "1946",
+  "yearStart": 1946,
+  "yearEnd": 1946,
+  "summary": "Days before Eileen's wedding the caterer canceled. Her oldest brother had a backyard.",
+  "peopleIds": [
+   "eileen-anne-mueller",
+   "kenneth-ebmeier",
+   "robert-edward-mueller-sr",
+   "helen-sullivan",
+   "mary-suzanne-mueller"
+  ],
+  "placeIds": [
+   "milwaukee-city"
+  ],
+  "photoIds": [],
+  "peopleSrc": {
+   "eileen-anne-mueller": {
+    "src": [
+     [
+      862,
+      "proof",
+      "1944 obituary: one daughter, Eileen Ann, and six sons",
+      "obit-eh-1944",
+      "newspaper"
+     ],
+     [
+      1901,
+      "mention",
+      "Annie: her mother had to plan the wedding on her own",
+      "annie-ebmeier",
+      "memory"
+     ],
+     [
+      1915,
+      "mention",
+      "Notes: family brought food; wonderful wedding according to Eileen",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "kenneth-ebmeier": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "robert-edward-mueller-sr": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "helen-sullivan": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "mary-suzanne-mueller": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "id": "mueller-krus",
+  "title": "Mueller Krus Company",
+  "years": "1948–1970s",
+  "yearStart": 1948,
+  "yearEnd": 1980,
+  "summary": "Founded in 1948, burned in 1956, merged in 1964, and in 1968 the buyer of Julie's own former employer.",
+  "peopleIds": [
+   "julius-theodore-mueller",
+   "edward-albert-mueller-sr",
+   "helen-leinss",
+   "edward-albert-mueller-jr",
+   "anna-dietrich"
+  ],
+  "placeIds": [
+   "mueller-engraving-8th",
+   "mueller-krus-milwaukee-st",
+   "anna-46th-st"
+  ],
+  "photoIds": [
+   "archive-1624"
+  ],
+  "peopleSrc": {
+   "julius-theodore-mueller": {
+    "src": [
+     [
+      2248,
+      "proof",
+      "Court opinion: Julius T. Mueller, founder of Mueller-Krus",
+      "court-opinion",
+      "record"
+     ],
+     [
+      1638,
+      "proof",
+      "Journal, Aug 14 1964: Krus and Mueller Engraving form Mueller-Krus",
+      "journal-1964-08-14",
+      "newspaper"
+     ],
+     [
+      1657,
+      "proof",
+      "Sentinel, Aug 15 1964: Krus and Mueller Engraving merger",
+      "sentinel-1964-08-15",
+      "newspaper"
+     ],
+     [
+      1663,
+      "proof",
+      "Sentinel, Jan 28 1969: Mueller-Krus bought National Engraving in 1968",
+      "sentinel-1969-01-28",
+      "newspaper"
+     ],
+     [
+      1383,
+      "proof",
+      "1940 draft card: employer National Engraving Company",
+      "julie-draft-card",
+      "record"
+     ],
+     [
+      1667,
+      "proof",
+      "Sentinel, Sept 3 1970: Edward A. Mueller Sr. elected president and treasurer",
+      "sentinel-1970-09-03",
+      "newspaper"
+     ],
+     [
+      "deck",
+      "mention",
+      "The family slide deck says so",
+      "family-research",
+      "research"
+     ],
+     [
+      1910,
+      "mention",
+      "John: Julie did the engraving, Ed sales, Helen business",
+      "john-ebel",
+      "memory"
+     ]
+    ]
+   },
+   "edward-albert-mueller-sr": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "helen-leinss": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "The family slide deck says so",
+      "family-research",
+      "research"
+     ],
+     [
+      1902,
+      "mention",
+      "Bill: Ed part owner from 1948, Helen bookkeeper",
+      "bill-mueller",
+      "memory"
+     ],
+     [
+      1901,
+      "mention",
+      "Annie: Helen kept books; Ed the only other investor",
+      "annie-ebmeier",
+      "memory"
+     ]
+    ]
+   },
+   "edward-albert-mueller-jr": {
+    "src": [
+     [
+      1667,
+      "proof",
+      "Sentinel, Sept 3 1970: Edward A. Mueller Sr. elected president and treasurer",
+      "sentinel-1970-09-03",
+      "newspaper"
+     ],
+     [
+      1674,
+      "proof",
+      "Sentinel, Aug 12 1974: Bim president; nine national award winners",
+      "sentinel-1974-08-12",
+      "newspaper"
+     ],
+     [
+      "deck",
+      "mention",
+      "The family slide deck says so",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "anna-dietrich": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "The family slide deck says so",
+      "family-research",
+      "research"
+     ],
+     [
+      2351,
+      "mention",
+      "Family log: neighboring flats at 2166 and 2168 N. 46th",
+      "family-research",
+      "research"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "id": "shirley-gene-wedding",
+  "title": "Shirley and Gene: A Wedding and the Philippines",
+  "years": "1952–1954",
+  "yearStart": 1952,
+  "yearEnd": 1954,
+  "summary": "Shirley Mueller met a young St. Louis doctor during her hospital training, married him in Milwaukee, and followed him to an Air Force post across the Pacific.",
+  "peopleIds": [
+   "shirley-louise-mueller",
+   "eugene-ebel",
+   "edward-albert-mueller-sr",
+   "helen-leinss",
+   "edward-albert-mueller-jr",
+   "kenneth-ebmeier"
+  ],
+  "placeIds": [
+   "st-sebastian-milwaukee",
+   "manila-philippines",
+   "clark-air-base",
+   "st-louis-mo"
+  ],
+  "photoIds": [
+   "archive-4905",
+   "archive-4749",
+   "archive-4941",
+   "archive-2763",
+   "archive-4902",
+   "archive-4903"
+  ],
+  "peopleSrc": {
+   "shirley-louise-mueller": {
+    "src": [
+     [
+      4960,
+      "proof",
+      "Tells how the couple met at the hospital",
+      "wedding-notice-1952",
+      "newspaper"
+     ],
+     [
+      4959,
+      "proof",
+      "Describes gown, flowers and attendants' frocks",
+      "wedding-report-1952",
+      "newspaper"
+     ],
+     [
+      4905,
+      "mention",
+      "Labeled wedding party on the church steps, 1952",
+      "wedding-photos-1952",
+      "picture"
+     ]
+    ]
+   },
+   "eugene-ebel": {
+    "src": [
+     [
+      4960,
+      "proof",
+      "Tells how the couple met at the hospital",
+      "wedding-notice-1952",
+      "newspaper"
+     ],
+     [
+      1096,
+      "proof",
+      "Service record gives posts and dates",
+      "ebel-service-file",
+      "record"
+     ]
+    ]
+   },
+   "edward-albert-mueller-sr": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "helen-leinss": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "edward-albert-mueller-jr": {
+    "src": [
+     [
+      4959,
+      "proof",
+      "Names Rita Watry, Edward Mueller Jr., Kenneth Ebmeier",
+      "wedding-report-1952",
+      "newspaper"
+     ]
+    ]
+   },
+   "kenneth-ebmeier": {
+    "src": [
+     [
+      4959,
+      "proof",
+      "Names Rita Watry, Edward Mueller Jr., Kenneth Ebmeier",
+      "wedding-report-1952",
+      "newspaper"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "id": "beaver-lake",
+  "title": "Beaver Lake",
+  "years": "1955–1971",
+  "yearStart": 1955,
+  "yearEnd": 1971,
+  "summary": "Ed bought in 1955, Julie in 1957, and Bob Sr. moved into the second house on Julie's property.",
+  "peopleIds": [
+   "edward-albert-mueller-sr",
+   "helen-leinss",
+   "julius-theodore-mueller",
+   "genevieve-strong",
+   "robert-edward-mueller-sr"
+  ],
+  "placeIds": [
+   "beaver-lake-ed",
+   "beaver-lake-julie"
+  ],
+  "photoIds": [
+   "beaver-lake-winter",
+   "archive-3730",
+   "archive-144",
+   "archive-3706"
+  ],
+  "peopleSrc": {
+   "edward-albert-mueller-sr": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "helen-leinss": {
+    "src": [
+     [
+      99,
+      "proof",
+      "Deed, May 1955: Mertens to Edward A. and Helen Mueller, Beaver Lake",
+      "ed-1955-deed",
+      "record"
+     ],
+     [
+      5125,
+      "proof",
+      "Obituary: Helen active in Kettle Moraine Curling Club",
+      "ed-helen-obits",
+      "newspaper"
+     ],
+     [
+      "deck",
+      "mention",
+      "The family slide deck says so",
+      "family-research",
+      "research"
+     ],
+     [
+      1903,
+      "mention",
+      "Bud: Ed and Helen generous, always had guests",
+      "bud-mueller",
+      "memory"
+     ],
+     [
+      3706,
+      "mention",
+      "Photo labeled Ed and Helen; sign reads 1971 Bonspiel",
+      "3706",
+      "picture"
+     ],
+     [
+      1921,
+      "mention",
+      "Leinss booklet: died 18 July 1961 at Beaver Lake",
+      "leinss-booklet",
+      "book"
+     ],
+     [
+      1886,
+      "mention",
+      "Leinss outline: died at Beaver Lake, 18 July 1961",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "julius-theodore-mueller": {
+    "src": [
+     [
+      943,
+      "proof",
+      "Purchase offer signed by Julius T. Mueller, May 29, 1957",
+      "julie-1957-offer",
+      "record"
+     ],
+     [
+      955,
+      "proof",
+      "Court order confirming the sale, June 22, 1971",
+      "probate-sale-order",
+      "record"
+     ],
+     [
+      945,
+      "proof",
+      "Executrix's deed, June 30, 1971",
+      "executrix-deed-1971",
+      "record"
+     ],
+     [
+      "deck",
+      "mention",
+      "The family slide deck says so",
+      "family-research",
+      "research"
+     ],
+     [
+      1915,
+      "mention",
+      "Interview notes: bought summer 1957; married Nov 30",
+      "family-research",
+      "research"
+     ],
+     [
+      3730,
+      "mention",
+      "Photo labeled June 1959: Julie, Gen, Art and Eileen",
+      "3730",
+      "picture"
+     ],
+     [
+      3745,
+      "mention",
+      "Photo labeled 1966 picnic",
+      "3745",
+      "picture"
+     ],
+     [
+      1908,
+      "mention",
+      "Jim: Sunday picnics with about 100 people",
+      "jim-ebel",
+      "memory"
+     ]
+    ]
+   },
+   "genevieve-strong": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "The family slide deck says so",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "robert-edward-mueller-sr": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "The family slide deck says so",
+      "family-research",
+      "research"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "id": "bim-carol-wedding",
+  "title": "Bim and Carol: A Mobile Wedding",
+  "years": "1955",
+  "yearStart": 1955,
+  "yearEnd": 1955,
+  "summary": "A blind date at an Alabama college brought Bim Mueller and Carol Harkey together, and the Milwaukee Muellers went south for the wedding.",
+  "peopleIds": [
+   "edward-albert-mueller-jr",
+   "carol-harkey",
+   "robert-thomas-mueller",
+   "edward-albert-mueller-sr",
+   "helen-leinss",
+   "shirley-louise-mueller",
+   "julius-theodore-mueller"
+  ],
+  "placeIds": [
+   "spring-hill-college",
+   "anna-46th-st"
+  ],
+  "photoIds": [
+   "archive-4653"
+  ],
+  "peopleSrc": {
+   "edward-albert-mueller-jr": {
+    "src": [
+     [
+      4676,
+      "proof",
+      "Best man was Robert T. Mueller",
+      "wedding-report-1955",
+      "newspaper"
+     ],
+     [
+      4653,
+      "mention",
+      "Labeled studio picture of the couple",
+      "wedding-photos-1955",
+      "picture"
+     ]
+    ]
+   },
+   "carol-harkey": {
+    "src": [
+     [
+      4676,
+      "proof",
+      "Reception at Mauvila Mansion; grandmother cut the cake",
+      "wedding-report-1955",
+      "newspaper"
+     ],
+     [
+      4653,
+      "mention",
+      "Labeled studio picture of the couple",
+      "wedding-photos-1955",
+      "picture"
+     ]
+    ]
+   },
+   "robert-thomas-mueller": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "edward-albert-mueller-sr": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "helen-leinss": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "shirley-louise-mueller": {
+    "src": [
+     [
+      4069,
+      "proof",
+      "Signatures include Mrs. Eugene Ebel and Julie Mueller",
+      "signed-photo-1955",
+      "record"
+     ]
+    ]
+   },
+   "julius-theodore-mueller": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "id": "julie-accident",
+  "title": "Julie's Crash, the Civil Suits, and Probate",
+  "years": "1970–1999",
+  "yearStart": 1970,
+  "yearEnd": 1999,
+  "summary": "A tire caught the shoulder on Highway 16 — and the question of whose insurance covered it went to the Wisconsin Supreme Court.",
+  "peopleIds": [
+   "julius-theodore-mueller",
+   "genevieve-strong",
+   "edward-albert-mueller-sr"
+  ],
+  "placeIds": [
+   "highway-16-crash",
+   "beaver-lake-julie",
+   "mueller-krus-milwaukee-st"
+  ],
+  "photoIds": [],
+  "peopleSrc": {
+   "julius-theodore-mueller": {
+    "src": [
+     [
+      2249,
+      "proof",
+      "Sentinel: both men dead at the scene",
+      "sentinel-1970-07-23",
+      "newspaper"
+     ],
+     [
+      2248,
+      "proof",
+      "Court: Aetna $300,000, Allstate $30,000",
+      "court-opinion",
+      "record"
+     ],
+     [
+      "deck",
+      "mention",
+      "The family slide deck says so",
+      "family-research",
+      "research"
+     ],
+     [
+      1908,
+      "mention",
+      "Jim: right front went off the road",
+      "jim-ebel",
+      "memory"
+     ],
+     [
+      2365,
+      "mention",
+      "Freeman, July 1970: two trusts for Genevieve, executrix",
+      "freeman-1970-07",
+      "newspaper"
+     ]
+    ]
+   },
+   "genevieve-strong": {
+    "src": [
+     [
+      2248,
+      "proof",
+      "Court: Aetna $300,000, Allstate $30,000",
+      "court-opinion",
+      "record"
+     ],
+     [
+      "deck",
+      "mention",
+      "The family slide deck says so",
+      "family-research",
+      "research"
+     ],
+     [
+      2365,
+      "mention",
+      "Freeman, July 1970: two trusts for Genevieve, executrix",
+      "freeman-1970-07",
+      "newspaper"
+     ]
+    ]
+   },
+   "edward-albert-mueller-sr": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "id": "reunions",
+  "title": "Reunions",
+  "years": "1983–",
+  "yearStart": 1983,
+  "yearEnd": 1983,
+  "summary": "Four brothers, still standing together in 1983.",
+  "peopleIds": [
+   "robert-edward-mueller-sr",
+   "arthur-andrew-mueller",
+   "edward-albert-mueller-sr",
+   "george-alfred-mueller",
+   "julius-theodore-mueller",
+   "charles-benjamin-mueller"
+  ],
+  "placeIds": [],
+  "photoIds": [
+   "1983-reunion-four-brothers"
+  ],
+  "peopleSrc": {
+   "robert-edward-mueller-sr": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Slide deck states this",
+      "family-research",
+      "research"
+     ],
+     [
+      5109,
+      "mention",
+      "Photograph labeled 1983: Bob, Art, Ed, George; Art and Ed's name tags legible",
+      "reunion-photo-1983",
+      "picture"
+     ],
+     [
+      5010,
+      "mention",
+      "Name key places Bob, Art, Ed and George at the 1983 reunion",
+      "reunion-key-1983",
+      "record"
+     ],
+     [
+      2348,
+      "mention",
+      "Tree workbook gives these years",
+      "family-research",
+      "research"
+     ],
+     [
+      2222,
+      "mention",
+      "Bob's memories and Art's, dated February and June 1983",
+      "comet-stories",
+      "memory"
+     ]
+    ]
+   },
+   "arthur-andrew-mueller": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Slide deck states this",
+      "family-research",
+      "research"
+     ],
+     [
+      5109,
+      "mention",
+      "Photograph labeled 1983: Bob, Art, Ed, George; Art and Ed's name tags legible",
+      "reunion-photo-1983",
+      "picture"
+     ],
+     [
+      5010,
+      "mention",
+      "Name key places Bob, Art, Ed and George at the 1983 reunion",
+      "reunion-key-1983",
+      "record"
+     ],
+     [
+      2222,
+      "mention",
+      "Bob's memories and Art's, dated February and June 1983",
+      "comet-stories",
+      "memory"
+     ],
+     [
+      1902,
+      "mention",
+      "Bill: the memories were written as part of the reunion",
+      "bill-mueller",
+      "memory"
+     ],
+     [
+      366,
+      "mention",
+      "Print signed Arthur A. Mueller, titled Comet Benevolent Society Club House",
+      "comet-sketch",
+      "picture"
+     ]
+    ]
+   },
+   "edward-albert-mueller-sr": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Listed in this story by the family history slides",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "george-alfred-mueller": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Slide deck states this",
+      "family-research",
+      "research"
+     ],
+     [
+      5109,
+      "mention",
+      "Photograph labeled 1983: Bob, Art, Ed, George; Art and Ed's name tags legible",
+      "reunion-photo-1983",
+      "picture"
+     ],
+     [
+      5010,
+      "mention",
+      "Name key places Bob, Art, Ed and George at the 1983 reunion",
+      "reunion-key-1983",
+      "record"
+     ],
+     [
+      3538,
+      "mention",
+      "Grave record: George died December 2006",
+      "fort-rosecrans-grave",
+      "record"
+     ]
+    ]
+   },
+   "julius-theodore-mueller": {
+    "src": [
+     [
+      1641,
+      "proof",
+      "1970 obituary reports Julius's death in the crash",
+      "obit-julius-1970",
+      "newspaper"
+     ],
+     [
+      "deck",
+      "mention",
+      "Slide deck states this",
+      "family-research",
+      "research"
+     ]
+    ]
+   },
+   "charles-benjamin-mueller": {
+    "src": [
+     [
+      "deck",
+      "mention",
+      "Slide deck states this",
+      "family-research",
+      "research"
+     ]
+    ]
+   }
+  }
+ }
 ];

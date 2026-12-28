@@ -50,7 +50,7 @@
       var place = FH.place(pr.placeId);
       if (!place) return;
       if (!byPlace[place.id]) byPlace[place.id] = { place: place, entries: [] };
-      byPlace[place.id].entries.push({ people: people, label: pr.label, kind: pr.kind });
+      byPlace[place.id].entries.push({ people: people, label: pr.label, kind: pr.kind, src: pr.src, c: pr.c });
     });
     return byPlace;
   }
@@ -71,12 +71,12 @@
 
   function popupHtml(group) {
     var place = group.place;
-    var html = "<h4>" + FH.esc(place.name) + "</h4>";
+    var html = '<h4><a href="' + FH.placeHref(place.id) + '">' + FH.esc(place.name) + "</a></h4>";
     if (place.modern && place.modern !== place.name) {
       html += '<div class="muted small">' + FH.esc(place.modern) + "</div>";
     }
     group.entries.forEach(function (e) {
-      html += "<div style='margin-top:8px'><b>" + FH.esc(e.label) + "</b><ul>" +
+      html += "<div style='margin-top:8px'><b>" + FH.esc(e.label) + "</b> " + FH.conf(e) + "<ul>" +
         e.people.map(function (id) {
           var p = FH.person(id);
           return "<li>" + FH.personLink(p) + "</li>";
@@ -153,7 +153,7 @@
         return '<a href="' + FH.personHref(id) + '">' + FH.esc(p.name) + "</a>";
       });
       return '<li><span class="pl">' + FH.esc(g.place.name) + '</span><span class="who">' +
-        list.join(", ") + '</span><span class="lbl">' + FH.esc(g.entries[0].label) + "</span></li>";
+        list.join(", ") + '</span><span class="lbl">' + FH.esc(g.entries[0].label) + "</span> " + FH.conf(g.entries[0]) + "</li>";
     }).join("");
   }
 

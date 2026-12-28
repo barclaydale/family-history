@@ -104,3 +104,7 @@
 }
 .people-table td { padding: 7px 10px 7px 0; border-bottom: 1px dashed var(--rule); vertical-align: baseline; }
 .people-table td.yr { font-variant-numeric: tabular-nums; color: var(--ink-3); white-space: nowrap; }
+
+@media (max-width: 720px) {
+  .people-table { display: block; overflow-x: auto; }
+}

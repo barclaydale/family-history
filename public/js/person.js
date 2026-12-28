@@ -42,8 +42,8 @@
       if (!place) return "";
       var yrs = pr.startYear === pr.endYear ? String(pr.startYear) : pr.startYear + "–" + pr.endYear;
       return '<li><div class="place-row"><span class="yrs">' + FH.esc(yrs) + "</span><span>" +
-        '<a href="' + FH.mapHref({ person: p.id, year: pr.startYear, place: place.id }) + '">' +
-        FH.esc(place.name) + "</a>" +
+        '<a href="' + FH.placeHref(place.id) + '">' +
+        FH.esc(place.name) + "</a> " + FH.conf(pr) +
         (place.modern && place.modern !== place.name ? ' <span class="muted small">· ' + FH.esc(place.modern) + "</span>" : "") +
         '<span class="sub">' + FH.esc(pr.label) + (place.approx ? " · location approximate" : "") +
         "</span></span></div></li>";
@@ -60,28 +60,15 @@
     }).join("") + "</ul>";
   }
 
-  function gallery(photos, opts) {
-    if (!photos.length) return "";
-    return '<div class="gallery">' + photos.map(function (ph) {
-      var where = opts && opts.context ? contextLine(ph) : "";
-      return '<figure><a href="' + FH.esc(ph.src) + '" target="_blank" rel="noopener">' +
-        '<img src="' + FH.esc(ph.src) + '" alt="' + FH.esc(ph.caption) + '" loading="lazy"></a>' +
-        "<figcaption>" + FH.esc(ph.caption) +
-        (ph.note ? ' <span class="muted">' + FH.esc(ph.note) + "</span>" : "") +
-        where + "</figcaption></figure>";
-    }).join("") + "</div>";
-  }
-
-  /* For the related gallery: say where the photo comes from, so it's clear this is
-     context rather than a picture of the person. */
-  function contextLine(ph) {
-    var bits = [];
-    var s = ph.storyId && FH.story(ph.storyId);
-    if (s) bits.push('<a href="' + FH.storyHref(s.id) + '">' + FH.esc(s.title) + "</a>");
-    var pl = ph.placeId && FH.place(ph.placeId);
-    if (pl) bits.push(FH.esc(pl.name));
-    if (!bits.length) return "";
-    return '<span class="muted" style="display:block;margin-top:3px">' + bits.join(" · ") + "</span>";
+  /* The core facts, each with its own confidence. */
+  function factsTable(p, e) {
+    var rows = [];
+    var row = function (h, v, c) { rows.push("<tr><th>" + h + "</th><td>" + v + "</td><td>" + FH.conf(c, true) + "</td></tr>"); };
+    if (p.birthLabel) row("Born", FH.esc(p.birthLabel), e.birth);
+    if (p.deathLabel && p.deathLabel !== "living") row("Died", FH.esc(String(p.deathLabel).replace(/^d\. /, "")), e.death);
+    if ((p.parentIds || []).length) row("Parents", FH.parents(p).map(function (x) { return FH.personLink(x, { dates: false }); }).join(" and "), e.parents);
+    (e.marriages || []).forEach(function (m) { row("Married", FH.esc(m.text), m); });
+    return rows.length ? '<table class="facts">' + rows.join("") + "</table>" : "";
   }
 
   document.addEventListener("DOMContentLoaded", function () {
@@ -97,7 +84,8 @@
     document.title = p.name + " · Mueller Family History";
     var photos = FH.photosFor(p);
     var related = FH.relatedPhotos(p);
-    var portrait = photos.length ? photos[0] : null;
+    var portrait = FH.portrait(p);
+    var ev = FH.evidence.people[p.id] || {};
     var gen = p.gen ? "Generation " + p.gen : "";
     var relation = p.relation === "household" ? "Household member, not a blood relation"
       : p.relation === "half-sibling" ? "Half-sibling line" : "";
@@ -116,6 +104,7 @@
               (FH.isLiving(p) ? '<span class="chip">No death date recorded</span>' : "") +
               '<a class="chip accent" href="' + FH.mapHref({ person: p.id }) + '">Follow on the map →</a>' +
             "</div>" +
+            FH.tallyBar(FH.personClaims(p.id)) +
           "</div>" +
         "</div>" +
         '<hr class="rule-orn">' +
@@ -123,23 +112,25 @@
           "<div>" +
             '<div class="section">' +
               (p.note ? '<div class="note">' + FH.esc(p.note) + "</div>" : "") +
+              factsTable(p, ev) +
               '<div class="prose">' +
-                (p.bio ? p.bio.split("\n").map(function (par) { return "<p>" + FH.esc(par) + "</p>"; }).join("")
+                (ev.bio && ev.bio.length ? FH.claimProse(ev.bio) : p.bio ? p.bio.split("\n").map(function (par) { return "<p>" + FH.esc(par) + "</p>"; }).join("")
                        : '<p class="empty">No biography written yet — what the record holds for this person is the ' +
                          "family tree entry, plus any stories and places listed here.</p>") +
               "</div>" +
             "</div>" +
             '<div class="section"><h2>Stories</h2>' + storiesSection(p) + "</div>" +
-            (photos.length ? '<div class="section"><h2>Photographs</h2>' + gallery(photos) + "</div>" : "") +
+            (photos.length ? '<div class="section"><h2>Photographs</h2>' + FH.gallery(photos) + "</div>" : "") +
             (related.length
               ? '<div class="section"><h2>From their stories and places</h2>' +
                 '<p class="muted small" style="margin-top:-4px;margin-bottom:14px">Images tied to this ' +
                 "person's stories and the places they lived — they aren't necessarily pictured.</p>" +
-                gallery(related, { context: true }) + "</div>"
+                FH.gallery(related, { context: true }) + "</div>"
               : "") +
           "</div>" +
           "<div>" +
             '<div class="section"><h3>Close family</h3><div class="snapshot">' + snapshot(p) + "</div></div>" +
+            '<div class="section"><h3>Tags</h3>' + FH.tagsHtml("people", p.id) + "</div>" +
             '<div class="section"><h3>Places</h3>' + placesSection(p) + "</div>" +
           "</div>" +
         "</div>" +

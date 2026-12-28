@@ -6,7 +6,9 @@
     { href: "index.html", label: "Family tree", page: "tree" },
     { href: "stories.html", label: "Stories", page: "stories" },
     { href: "map.html", label: "Map", page: "map" },
+    { href: "places.html", label: "Places", page: "places" },
     { href: "people.html", label: "All people", page: "people" },
+    { href: "tags.html", label: "Tags", page: "tags" },
     { href: "archive-plan.html", label: "Archive plan", page: "plan" },
     { href: "restructure.html", label: "Review changes", page: "review" },
   ];
@@ -29,7 +31,7 @@
 
   function footer() {
     return '<div class="bar"><span>Compiled from <i>Mueller History in Milwaukee &amp; Waukesha ' +
-      "Counties</i> (v.1). Dates and details are as recorded there.</span>" +
+      "Counties</i> (v.1) and the family archive. <a href=\"confidence.html\">How sure are we?</a></span>" +
       '<span><button type="button" class="linkish" id="sign-out">Sign out</button></span></div>';
   }
 

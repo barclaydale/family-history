@@ -6,7 +6,7 @@
     var stories = FH.stories.slice().sort(function (a, b) { return (a.yearStart || 0) - (b.yearStart || 0); });
     main.innerHTML =
       '<div class="wrap page-head">' +
-        '<p class="eyebrow">Twenty pieces of the record</p>' +
+        '<p class="eyebrow">' + stories.length + ' pieces of the record</p>' +
         "<h1>Stories</h1>" +
         '<p class="lede">The narrative sections of the family history, in the order they happened. ' +
         "Each one links to the people it involves and the places it happened.</p>" +
@@ -21,7 +21,7 @@
               return '<a class="chip" href="' + FH.personHref(p.id) + '">' + FH.esc(p.name) + "</a>";
             }).join("") +
             (FH.peopleInStory(s).length > 6 ? '<span class="chip">+' + (FH.peopleInStory(s).length - 6) + " more</span>" : "") +
-            "</div></li>";
+            "</div>" + FH.tallyBar(FH.storyClaims(s.id)) + "</li>";
         }).join("") + "</ul>" +
         '<hr class="rule-orn">' +
       "</div>";
@@ -38,26 +38,23 @@
         '<div class="story-head">' +
           '<p class="eyebrow"><a href="stories.html">Stories</a> · <span class="story-years">' + FH.esc(s.years) + "</span></p>" +
           "<h1>" + FH.esc(s.title) + "</h1>" +
-          '<p class="lede">' + FH.esc(s.summary) + "</p>" +
+          '<p class="lede">' + FH.esc(s.summary) + "</p>" + FH.tallyBar(FH.storyClaims(s.id)) +
         "</div>" +
         '<hr class="rule-orn">' +
         '<div class="cols">' +
           '<div><div class="prose">' +
-            s.body.map(function (par) { return "<p>" + FH.esc(par) + "</p>"; }).join("") +
+            FH.claimProse(FH.evidence.stories[s.id] || []) +
           "</div>" +
-          (photos.length ? '<div class="section" style="margin-top:26px"><h3>Photographs</h3><div class="gallery">' +
-            photos.map(function (ph) {
-              return "<figure><img src=\"" + FH.esc(ph.src) + '" alt="' + FH.esc(ph.caption) + '" loading="lazy">' +
-                "<figcaption>" + FH.esc(ph.caption) + "</figcaption></figure>";
-            }).join("") + "</div></div>" : "") +
+          (photos.length ? '<div class="section" style="margin-top:26px"><h3>Photographs</h3>' + FH.gallery(photos) + "</div>" : "") +
           "</div>" +
           "<div>" +
             '<div class="section"><h3>People</h3><ul class="snap-list">' +
-              people.map(function (p) { return "<li>" + FH.personLink(p) + "</li>"; }).join("") +
+              people.map(function (p) { return "<li>" + FH.personLink(p) + " " + FH.conf((s.peopleSrc || {})[p.id]) + "</li>"; }).join("") +
             "</ul></div>" +
+            '<div class="section"><h3>Tags</h3>' + FH.tagsHtml("stories", s.id) + "</div>" +
             '<div class="section"><h3>Places</h3><ul class="linklist">' +
               places.map(function (pl) {
-                return '<li><a class="title" href="' + FH.mapHref({ place: pl.id, year: s.yearStart }) + '">' +
+                return '<li><a class="title" href="' + FH.placeHref(pl.id) + '">' +
                   FH.esc(pl.name) + "</a>" +
                   '<span class="sub">' + FH.esc(pl.blurb) + "</span></li>";
               }).join("") +

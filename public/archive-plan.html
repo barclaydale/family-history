@@ -4,162 +4,53 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Archive plan · Mueller Family History</title>
-<meta name="description" content="Suggested file names and folder layout for the family archive, with duplicates to review.">
+<meta name="description" content="What is done in the family archive and what is left.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/person.css">
 <link rel="stylesheet" href="css/archive-plan.css">
 </head>
 <body data-page="plan">
 <header id="site-header" class="site-header"></header>
-
 <main class="wrap plan">
   <div class="page-head">
-    <p class="eyebrow">Suggestions only · reviewed 27 December 2026</p>
     <h1>Archive plan</h1>
-    <p class="lede">The archive is rich and mostly well labelled, but it uses several naming styles and
-    several filing systems at once. This page suggests one of each. Nothing on the drive has been
-    renamed, moved or deleted.</p>
-    <p>The review covered the <code>For AI trial</code> folder: 2,913 files, 5.3 GB. Every file name was
-    read and a sample of files was opened. The <code>Pictures</code> folder was left out.</p>
-    <p>The drive has since grown to 8,955 files. To accept or reject each suggested folder, move and file
-    name, including the new files, go to <a href="restructure.html">Review changes</a>.</p>
-    <nav class="plan-toc" aria-label="On this page">
-      <a href="#start">Where to start</a><a href="#conflicts">Naming conflicts</a>
-      <a href="#names">One naming style</a><a href="#people">Name labels</a>
-      <a href="#layout">Folder layout</a><a href="#concerns">Concerns</a>
-      <a href="#questions">Questions</a><a href="#duplicates">Duplicates</a><a href="#export">Export</a>
-    </nav>
+    <p class="lede">The archive is organized. Every file has been renamed, tagged and filed, and exact duplicates are gone.</p>
   </div>
-
-  <section id="start">
-    <h2>Where to start</h2>
-    <p>Do the steps that help most and risk least first. The full reorganisation comes last, and only if
-    it is still needed.</p>
-    <ol>
-      <li><b>Back up the drive twice</b>, with one copy kept somewhere else.</li>
-      <li><b>Make a catalogue spreadsheet</b> with one row per file. It records each file's original name and
-      folder, and lets one file be listed under several people and topics without copying it.</li>
-      <li><b>Settle the duplicates</b> using the <a href="#duplicates">picker below</a>.</li>
-      <li><b>Separate the AI-made images</b> from the original photographs.</li>
-      <li><b>Use the new naming style for new files</b>, then rename older files one folder at a time.</li>
-      <li><b>Try the new layout on a copy of one folder.</b> Mueller-Krus is a good size, at 65 files. If things
-      are easier to find, move the rest one folder at a time, keeping a log so any step can be undone.</li>
-    </ol>
+  <section>
+    <h2>Left for you: one empty file</h2>
+    <p><code>IMG_0434.JPG</code>, from the old <code>Eugene Ebel</code> military folder, arrived on the drive with nothing in it. If the other computer still has it, copy it into the <code>08_Inbox</code> folder.</p>
+    <p>Some family questions are also open, and all of them are optional. They are on <a href="restructure.html">Review changes</a>.</p>
   </section>
-
-  <section id="conflicts">
-    <h2>Naming conflicts found</h2>
-    <p>Counts are approximate, and one file can appear in more than one row.</p>
-    <div class="table-scroll"><table class="plan-table">
-      <thead><tr><th>What varies</th><th>Forms in use today</th><th>Why it matters</th></tr></thead>
-      <tbody id="conflict-rows"></tbody>
-    </table></div>
-  </section>
-
-  <section id="names">
-    <h2>One naming style</h2>
-    <p class="pattern"><code>DATE_WHO_WHAT_SOURCE_pNN_TAG.ext</code></p>
-    <p>Leave out any part that doesn't apply. The date comes first so files sort into time order.</p>
-    <dl class="rules" id="rule-rows"></dl>
-    <h3>Examples from the archive</h3>
-    <p>Descriptions should be checked against the item before anything is renamed.</p>
-    <div class="table-scroll"><table class="plan-table names">
-      <thead><tr><th>Now</th><th>Suggested</th></tr></thead>
-      <tbody id="example-rows"></tbody>
-    </table></div>
-  </section>
-
-  <section id="people">
-    <h2>One label per person</h2>
-    <p>First names repeat in every generation, so each label adds a birth year. Birth years come from this
-    website unless noted. The surname stays as the record spells it, for example
-    <code>RobertMiller1865</code>.</p>
-    <div class="table-scroll"><table class="plan-table">
-      <thead><tr><th>Label</th><th>Who</th><th>Also appears as</th></tr></thead>
-      <tbody id="label-rows"></tbody>
-    </table></div>
-  </section>
-
-  <section id="layout">
-    <h2>A better folder layout</h2>
-    <p>People look for things by person or by topic, and the archive currently does both in overlapping
-    places. For example, 64 of the 206 sets of duplicates sit in both <code>!RESEARCH</code> and
-    <code>Mueller Documents</code>. This layout keeps both ways of browsing, but gives each file one home.</p>
-    <dl class="tree" id="tree-rows"></dl>
-    <h3>Which folder does a file go in?</h3>
-    <p>Stop at the first "yes". Never make a second copy; list the other people and topics in the catalogue.</p>
-    <ol id="home-rows"></ol>
-    <h3>Where today's folders would go</h3>
-    <div class="table-scroll"><table class="plan-table">
-      <thead><tr><th>Today</th><th>Suggested home</th></tr></thead>
-      <tbody id="map-rows"></tbody>
-    </table></div>
-    <h3>What to put in the catalogue</h3>
-    <p>Item number, current name and folder, original name and folder, title, date, people, places, stories,
-    who supplied it, original or AI-made, how certain the identification is, and whether it is private. Using
-    this website's own ids for people, places and stories would let the site link to the archive later.</p>
-  </section>
-
-  <section id="concerns">
-    <h2>Concerns</h2>
-    <div class="concerns" id="concern-rows"></div>
-    <h3>Names that look wrong</h3>
-    <p>"Checked" means the file was opened or compared. "Likely" is a judgement from the names around it.</p>
-    <div class="table-scroll"><table class="plan-table">
-      <thead><tr><th>File</th><th>Problem</th><th>Basis</th></tr></thead>
-      <tbody id="error-rows"></tbody>
-    </table></div>
-  </section>
-
-  <section id="questions">
-    <h2>Questions for the family</h2>
-    <p>Answer any you can. Answers are saved in this browser and included in the export.</p>
-    <div id="question-rows"></div>
-    <h3>Already answered</h3>
-    <dl class="rules" id="answered-rows"></dl>
-  </section>
-
-  <section id="duplicates">
-    <h2>Duplicates to review</h2>
-    <p>These <span id="dup-total"></span> sets contain exactly the same file, byte for byte, in more than one
-    place. Choose the copy to keep. <b>This page can't change the drive</b>; it only records your choices.</p>
-    <p>When the names differ, each may hold a clue the other lacks, so the export keeps every name.</p>
-    <div class="dup-bar">
-      <p id="dup-progress" role="status" aria-live="polite"></p>
-      <div class="dup-controls">
-        <label>Show <select id="dup-show"><option value="todo">Still to decide</option><option value="done">Decided</option><option value="all">All</option></select></label>
-        <label>Folders <select id="dup-pair"></select></label>
-        <label>Find <input type="search" id="dup-search" placeholder="File or folder name"></label>
-      </div>
-      <div id="dup-bulk" class="dup-bulk"></div>
-    </div>
-    <div id="dup-list"></div>
-    <button type="button" class="btn" id="dup-more">Show more</button>
-  </section>
-
-  <section id="export">
-    <h2>Export your choices</h2>
-    <p>This downloads one file with your duplicate choices and your answers. Give it to Claude in the same
-    conversation that made this page. You can export before finishing; undecided sets are left alone.</p>
-    <p>Choices are saved only in this browser, on this computer.</p>
-    <p id="export-summary"></p>
-    <div class="dup-controls">
-      <button type="button" class="btn primary" id="export-btn">Download choices</button>
-      <button type="button" class="btn" id="reset-btn">Clear all choices and answers</button>
-    </div>
-    <p id="export-status" role="status" aria-live="polite"></p>
+  <section>
+    <h2>Where things are now</h2>
+    <dl class="tree">
+      <dt>01_Start-Here</dt><dd>The guide, the catalog of every file with its tags, the name change log, the family tree and the write-ups</dd>
+      <dt>02_People</dt><dd>One folder per person, named like <code>Mueller_Julius-Theodore_1906</code></dd>
+      <dt>03_Places</dt><dd>The farm, other lots and deeds, Pewaukee Lake and Beaver Lake</dd>
+      <dt>04_Topics</dt><dd>Comet Club, Civil War and GAR, farm lawsuits, midwifery, Mueller-Krus, polio</dd>
+      <dt>05_Albums</dt><dd>Photo albums kept together in their original order</dd>
+      <dt>06_Interviews</dt><dd>Transcripts and recordings. The recordings stay on the drive and are not on this website.</dd>
+      <dt>07_References</dt><dd>Every newspaper clipping, sorted by subject, plus maps, directories, books and how-to guides</dd>
+      <dt>08_Inbox</dt><dd>New files go here until they are named and filed</dd>
+    </dl>
+    <p>To find a file by its old name, open <code>Name-Change-Log.xlsx</code> in <code>01_Start-Here</code>. It lists every original name and folder beside the new one.</p>
   </section>
 </main>
-
 <footer id="site-footer"></footer>
 
-<script src="data/duplicates.js"></script>
-<script src="data/archive-plan.js"></script>
+<script src="data/people.js"></script>
+<script src="data/places.js"></script>
+<script src="data/stories.js"></script>
+<script src="data/photos.js"></script>
+<script src="data/evidence.js"></script>
+<script src="data/tags.js"></script>
 <script src="js/core.js"></script>
+<script src="js/evidence.js"></script>
 <script src="js/ui.js"></script>
-<script src="js/archive-plan.js"></script>
+
 </body>
 </html>

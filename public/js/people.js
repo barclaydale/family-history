@@ -18,6 +18,12 @@
     return list;
   }
 
+  /* How many of the statements about this person are high confidence. */
+  function known(p) {
+    var t = FH.tally(FH.personClaims(p.id));
+    return t.all ? t.high + " of " + t.all : "—";
+  }
+
   function render() {
     var list = rows();
     document.getElementById("people-count").textContent =
@@ -32,7 +38,7 @@
         '</td><td class="yr">' + FH.esc(p.deathLabel && p.deathLabel !== "living" ? p.deathLabel : "—") +
         '</td><td class="yr">' + (p.gen || "—") +
         '</td><td class="yr">' + (stories || "—") +
-        '</td><td class="yr">' + (places || "—") + "</td></tr>";
+        '</td><td class="yr">' + (places || "—") + '</td><td class="yr">' + known(p) + "</td></tr>";
     }).join("");
   }
 

@@ -1,21 +1,113 @@
-/* The Review changes page: open family questions, answered in the browser and exported as a file. */
+/* The Contradictions page: every "!" on the site as a question, with each side's documents linked.
+   Answers stay in this browser and are exported as a file. */
 (function () {
-  var FH = window.FH, KEY = "fh-family-questions", saved = {};
-  try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { /* private browsing: answers last until the page closes */ }
-  document.addEventListener("DOMContentLoaded", function () {
-    var list = document.getElementById("question-list"), note = document.getElementById("export-note");
-    list.innerHTML = FH.questions.map(function (q) {
-      return '<div class="question"><label for="q-' + q.id + '">' + FH.esc(q.q) + '</label><p class="muted small">' + FH.esc(q.why) +
-        (q.link ? ' <a href="' + FH.esc(q.link) + '">See the page</a>' : "") + '</p><textarea id="q-' + q.id + '" data-q="' + q.id + '" rows="2">' +
-        FH.esc(saved[q.id] || "") + "</textarea></div>";
-    }).join("");
-    list.addEventListener("input", function (e) {
-      saved[e.target.dataset.q] = e.target.value;
-      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (err) { note.textContent = "This browser can’t save answers. Export before you close the page."; }
+  var FH = window.FH, EV = FH.evidence, DOCS = FH.documents, KEY = "fh-family-questions", PICKS = "fh-family-picks";
+  var TOPICS = ["Births and deaths", "Marriages", "Family and names", "Homes and places", "War service", "Work and the company", "Comet Club", "Photos", "Other"];
+  var UNSURE = "Not sure", esc = FH.esc;
+  function read(k) { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } }
+  var notes = read(KEY), picks = read(PICKS);
+
+  function docLink(d, slide) {
+    if (Array.isArray(d)) { slide = d[1]; d = d[0]; }
+    if (typeof slide !== "number" || d !== "deck") slide = 0;
+    var doc = DOCS[d];
+    return '<a href="' + FH.docHref(d) + (slide ? "#slide-" + slide : "") + '" target="_blank" rel="noopener">' + esc(d === "deck" ? "Mueller History slides" + (slide ? ", slide " + slide : "") : doc ? doc.t : "Document " + d) +
+      "</a>" + (doc && doc.d ? ' <span class="muted">(' + esc(doc.d.slice(0, 4)) + (doc.d.charAt(4) === "s" ? "s" : "") + ")</span>" : "");
+  }
+  function pageLink(h) {
+    var m = /^(person|story|place)\.html\?id=(.+)$/.exec(h), o = m && FH[m[1]](m[2]);
+    return '<a href="' + esc(h) + '">' + esc(o ? o.name || o.title : "See the page") + "</a>";
+  }
+  function done(q) { return !!(picks[q.id] || (notes[q.id] || "").trim()); }
+
+  function card(q) {
+    var name = "pick-" + q.id, sides = q.sides || [];
+    var option = function (says, body) {
+      return '<li><label class="side-pick"><input type="radio" name="' + name + '" data-pick="' + q.id + '" value="' + esc(says) + '"' +
+        (picks[q.id] === says ? " checked" : "") + "><span>" + esc(says) + "</span></label>" + (body || "") + "</li>";
+    };
+    return '<article class="question" id="q-' + q.id + '"><h3 id="h-' + q.id + '">' + esc(q.q) + "</h3>" +
+      (q.tip ? '<p class="muted small">' + esc(q.tip) + "</p>" : "") +
+      (sides.length ? '<ul class="sides" role="radiogroup" aria-labelledby="h-' + q.id + '">' + sides.map(function (s) {
+        return option(s.says, "<ul>" + (s.docs || []).map(function (d) { return "<li>" + docLink(d[0], d[2]) + (d[1] ? "<span>" + esc(d[1]) + "</span>" : "") + "</li>"; }).join("") +
+          (s.missing ? "<li>" + esc(s.missing) + "<span>Not on the site</span></li>" : "") + "</ul>");
+      }).join("") + option(UNSURE) + "</ul>" : (q.docs ? '<p class="small">Look at: ' + q.docs.map(function (d) { return docLink(d); }).join(", ") + "</p>" : "")) +
+      '<label class="small" for="n-' + q.id + '">' + (sides.length ? "Another answer, or how you know" : "Your answer") + '</label><textarea id="n-' + q.id +
+      '" data-q="' + q.id + '" rows="2">' + esc(notes[q.id] || "") + "</textarea>" +
+      '<p class="small muted">' + (q.pages && q.pages.length ? "Appears on " + q.pages.map(pageLink).join(", ") + ". " : "") +
+      '<button type="button" class="linkish" data-clear="' + q.id + '"' + (done(q) ? "" : " hidden") + ">Clear my answer</button></p></article>";
+  }
+
+  /* Notes that no longer need an answer, gathered from the statements themselves. */
+  function settled() {
+    var by = {}, add = function (c, label, href) {
+      if (!c || !c.r || c.rk === "answered") return;
+      var x = by[c.r] || (by[c.r] = { kind: c.rk, text: c.r, docs: [], label: label, href: href });
+      (c.src || []).map(function (s) { return s[0]; }).concat(c.rd || []).forEach(function (d) { if (d !== null && x.docs.indexOf(d) === -1) x.docs.push(d); });
+    };
+    FH.people.forEach(function (p) {
+      var e = EV.people[p.id] || {}, h = FH.personHref(p.id);
+      add(e.birth, p.name, h); add(e.death, p.name, h); add(e.parents, p.name, h);
+      (e.marriages || []).concat(FH.flat(e.bio)).forEach(function (c) { add(c, p.name, h); });
     });
-    document.getElementById("export-btn").addEventListener("click", function () {
-      var out = FH.questions.filter(function (q) { return (saved[q.id] || "").trim(); })
-        .map(function (q) { return { id: q.id, question: q.q, answer: saved[q.id].trim() }; });
+    FH.stories.forEach(function (s) { FH.storyClaims(s.id).forEach(function (c) { add(c, s.title, FH.storyHref(s.id)); }); });
+    FH.presence.forEach(function (r) { add(r, FH.place(r.placeId).name, FH.placeHref(r.placeId)); });
+    Object.keys(EV.photos).forEach(function (id) { add(EV.photos[id], "Photo", (FH.photo(id) || {}).src); });
+    return Object.keys(by).map(function (k) { return by[k]; });
+  }
+  function fold(title, rows) {
+    return rows.length ? "<details><summary>" + title + " (" + rows.length + ')</summary><ul class="settled-list">' + rows.join("") + "</ul></details>" : "";
+  }
+  function noteRow(x) {
+    return '<li><a href="' + esc(x.href) + '">' + esc(x.label) + "</a><p>" + esc(x.text) + "</p>" +
+      (x.docs.length ? '<p class="small">Documents: ' + x.docs.map(function (d) { return docLink(d); }).join(", ") + "</p>" : "") + "</li>";
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var $ = function (id) { return document.getElementById(id); }, list = $("question-list"), note = $("export-note");
+    var real = FH.questions.filter(function (q) { return q.sides && q.sides.length; }), other = FH.questions.filter(function (q) { return real.indexOf(q) === -1; });
+    var groups = TOPICS.map(function (t) { return [t, real.filter(function (q) { return (TOPICS.indexOf(q.topic) === -1 ? "Other" : q.topic) === t; })]; })
+      .concat([["Open questions", other]]).filter(function (g) { return g[1].length; });
+    var slug = function (t) { return "t-" + t.toLowerCase().replace(/\W+/g, "-"); };
+    $("topic-nav").innerHTML = groups.map(function (g) { return '<a class="chip" href="#' + slug(g[0]) + '">' + g[0] + " (" + g[1].length + ")</a>"; }).join("");
+    list.innerHTML = groups.map(function (g) { return '<section><h2 id="' + slug(g[0]) + '">' + g[0] + "</h2>" + g[1].map(card).join("") + "</section>"; }).join("");
+    var past = settled();
+    $("settled").innerHTML =
+      fold("Answered by the family", (FH.answered || []).map(function (a) {
+        return "<li><b>" + esc(a.q) + "</b><p>" + esc(a.answer) + "</p>" + (a.docs ? '<p class="small">Documents: ' + a.docs.map(function (d) { return docLink(d); }).join(", ") + "</p>" : "") + "</li>";
+      })) +
+      fold("Corrected from the documents", past.filter(function (x) { return x.kind === "fixed"; }).map(noteRow)) +
+      fold("Known, but not fully proven", past.filter(function (x) { return x.kind !== "fixed"; }).map(noteRow));
+
+    function count() {
+      var n = FH.questions.filter(done).length;
+      $("progress").textContent = n ? n + " of " + FH.questions.length + " answered in this browser." : FH.questions.length + " to look at. Answer as many as you like.";
+    }
+    function save(q) {
+      count();
+      var b = list.querySelector('[data-clear="' + q + '"]');
+      b.hidden = !picks[q] && !(notes[q] || "").trim();
+      try { localStorage.setItem(KEY, JSON.stringify(notes)); localStorage.setItem(PICKS, JSON.stringify(picks)); }
+      catch (err) { note.textContent = "This browser can’t save answers. Export before you close the page."; }
+    }
+    count();
+    list.addEventListener("input", function (e) {
+      var d = e.target.dataset;
+      if (d.q) { notes[d.q] = e.target.value; save(d.q); } else if (d.pick) { picks[d.pick] = e.target.value; save(d.pick); }
+    });
+    list.addEventListener("click", function (e) {
+      var q = e.target.dataset.clear;
+      if (!q) return;
+      delete picks[q]; delete notes[q];
+      var box = $("q-" + q);
+      box.querySelectorAll("input").forEach(function (i) { i.checked = false; });
+      box.querySelector("textarea").value = "";
+      save(q);
+    });
+    $("export-btn").addEventListener("click", function () {
+      var out = FH.questions.filter(done).map(function (q) {
+        return { id: q.id, question: q.q, choice: picks[q.id] || null, answer: (notes[q.id] || "").trim() };
+      });
       if (!out.length) { note.textContent = "Nothing to export yet. Answer at least one question first."; return; }
       var a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([JSON.stringify({ exported: new Date().toISOString(), answers: out }, null, 2)], { type: "application/json" }));
@@ -23,5 +115,12 @@
       a.click();
       note.textContent = "Saved family-answers.json with " + out.length + (out.length === 1 ? " answer." : " answers.");
     });
+    // The questions are drawn after the page loads, so a link to one has to be followed here.
+    function follow() {
+      var el = location.hash.length > 1 && $(decodeURIComponent(location.hash.slice(1)));
+      if (el) el.scrollIntoView({ block: "start" });
+    }
+    window.addEventListener("load", follow);
+    follow();
   });
 })();

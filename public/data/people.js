@@ -374,7 +374,7 @@ window.FH.people = [
    "charles-henry-mueller",
    "mary-helen-catharine-mueller"
   ],
-  "bio": "Worked as a farmer before the Civil War, and listed his occupation as \"distiller\" when he enlisted on August 16, 1862 at age 26. Married Frances \"Helena\" Alter on October 2, 1862, then deployed five days later with the 26th Wisconsin Volunteer Infantry Regiment (the \"Milwaukee Guards\"), alongside his brother Robert. Fought at Chancellorsville (May 1863), Gettysburg (July 1863), and in the Chattanooga and Knoxville campaigns that fall. After a recruiting stint in Milwaukee in early 1864 — during which his son EH was conceived — he marched with Sherman through the Atlanta campaign and fought at Peachtree Creek, the same battle that killed his brother Robert, on July 20, 1864. He continued through the Carolinas campaign, fell seriously ill with rheumatism after weeks in cold, wet conditions around Averysboro and Bentonville, and was treated by Dr. Heubschman before returning home with his regiment in May 1865, having been promoted to 1st Lieutenant. After the war he worked as a constable and fire watchman, was a founding and lifelong board member of the Comet Benevolent Society, and an influential member of the Robert Chivas GAR post. He filed for an invalid pension in 1880 and died in 1886, in a wheelchair by the end, at age 50 — rheumatism traced back to his Army service.",
+  "bio": "Worked as a farmer before the Civil War, and listed his occupation as \"distiller\" when he enlisted on August 16, 1862 at age 26. Married Frances Helena \"Helen\" Alter on October 2, 1862, then deployed five days later with the 26th Wisconsin Volunteer Infantry Regiment (the \"Milwaukee Guards\"), alongside his brother Robert. Fought at Chancellorsville (May 1863), Gettysburg (July 1863), and in the Chattanooga and Knoxville campaigns that fall. After a recruiting stint in Milwaukee in early 1864 — during which his son EH was conceived — he marched with Sherman through the Atlanta campaign and fought at Peachtree Creek, the same battle that killed his brother Robert, on July 20, 1864. He continued through the Carolinas campaign, fell seriously ill with rheumatism after weeks in cold, wet conditions around Averysboro and Bentonville, and was treated by Dr. Heubschman before returning home with his regiment in May 1865, having been promoted to 1st Lieutenant. After the war he worked as a constable and fire watchman, was a founding and lifelong board member of the Comet Benevolent Society, and an influential member of the Robert Chivas GAR post. He filed for an invalid pension in 1880 and died in 1886, in a wheelchair by the end, at age 50 — rheumatism traced back to his Army service.",
   "note": null,
   "relation": "blood",
   "photoIds": [
@@ -408,13 +408,13 @@ window.FH.people = [
  },
  {
   "id": "frances-helena-alter",
-  "name": "Frances \"Helena\" Alter Mueller",
+  "name": "Frances Helena \"Helen\" Alter Mueller",
   "gen": 2,
   "birthYear": 1841,
   "deathYear": 1921,
   "birthLabel": "2 Jun 1841",
   "deathLabel": "21 May 1921",
-  "nickname": "F. Helen",
+  "nickname": "Helen",
   "parentIds": [
    "mary-theresia-schloss"
   ],
@@ -430,7 +430,7 @@ window.FH.people = [
    "charles-henry-mueller",
    "mary-helen-catharine-mueller"
   ],
-  "bio": "Known as F. Helen. Studied midwifery in the 1870s to help support the family, and by her own licensing application (midwife licenses became mandatory in Wisconsin in 1905) had trained under a physician and personally delivered over 2,000 babies with no deaths — including nearly all of her own grandchildren, and many nieces and nephews. Her grandchildren recalled that she also counseled Native American families about midwifery and gave them food. After her husband's death she founded and led the Julius Mueller Circle No. 20, Ladies of the Grand Army of the Republic, in Milwaukee, which raised money to support a room at the Waupaca Home in northern Wisconsin for veterans and their wives during illness.",
+  "bio": "Her name was Frances Helena, but she went by Helen. Studied midwifery in the 1870s to help support the family, and by her own licensing application (midwife licenses became mandatory in Wisconsin in 1905) had trained under a physician and personally delivered over 2,000 babies with no deaths — including nearly all of her own grandchildren, and many nieces and nephews. Her grandchildren recalled that she also counseled Native American families about midwifery and gave them food. After her husband's death she founded and led the Julius Mueller Circle No. 20, Ladies of the Grand Army of the Republic, in Milwaukee, which raised money to support a room at the Waupaca Home in northern Wisconsin for veterans and their wives during illness.",
   "note": null,
   "relation": "blood",
   "photoIds": [
@@ -681,7 +681,7 @@ window.FH.people = [
    "george-alfred-mueller",
    "eileen-anne-mueller"
   ],
-  "bio": "Known as EH. Born on the family farm and living in Milwaukee's city proper by age three. First married Minnie Weber on April 24, 1890; she died in 1902, and their son Eddie Robert died of tuberculosis in 1904 at not quite three years old. On September 1, 1901 — while still married to Minnie — EH married Anna Dietrich, seventeen years his junior, before a justice of the peace in St. Joseph, Berrien County, Michigan, with no family present; the family history notes this looks like an elopement. He worked as a plumber (1885–1912, and again 1924–25 in sales), Milwaukee County Recorder of Deeds (1913–18 and 1921–22), in real estate (1919–20), and as a city health inspector (1926–c.1937). He was an original member of the German social club that became the Comet Benevolent Society in 1886, serving continuously on its board and as its first president, alongside his brother-in-law John Saxer. He lived at a series of Milwaukee addresses over his life — 1301 3rd St., 474 24th St., 710 Walnut St., 559 40th St., 2447 Grand Ave., 838 27th St., and finally 2352 27th St., where he died in 1944.",
+  "bio": "Known as EH. Born at 561 3rd Street in Milwaukee. First married Minnie Weber on April 24, 1890; she died in 1902, and their son Eddie Robert died of tuberculosis in 1904 at not quite three years old. On September 1, 1901 — while still married to Minnie — EH married Anna Dietrich, seventeen years his junior, before a justice of the peace in St. Joseph, Berrien County, Michigan, with no family present; the family history notes this looks like an elopement. He worked as a plumber (1885–1912, and again 1924–25 in sales), Milwaukee County Recorder of Deeds (1913–18 and 1921–22), in real estate (1919–20), and as a city health inspector (1926–c.1937). He was an original member of the German social club that became the Comet Benevolent Society in 1886, serving continuously on its board and as its first president, alongside his brother-in-law John Saxer. He lived at a series of Milwaukee addresses over his life — 1301 3rd St., 474 24th St., 710 Walnut St., 559 40th St., 2447 Grand Ave., 838 27th St., and finally 2352 27th St., where he died in 1944.",
   "note": "",
   "relation": "blood",
   "photoIds": [
@@ -1405,7 +1405,7 @@ window.FH.people = [
   "childIds": [
    "june-thomas"
   ],
-  "bio": "Daughter of Mary Helen Catharine Mueller and Alfred Dentinger; later married Neil Thomas.",
+  "bio": "Daughter of Mary Helen Catharine Mueller and Alfred Dentinger; later married Neal Thomas.",
   "note": null,
   "relation": "blood",
   "photoIds": [
@@ -1451,7 +1451,7 @@ window.FH.people = [
  },
  {
   "id": "neil-thomas",
-  "name": "Neil Thomas",
+  "name": "Neal Thomas",
   "gen": 4,
   "birthYear": null,
   "deathYear": null,
@@ -1489,7 +1489,7 @@ window.FH.people = [
   ],
   "spouseIds": [],
   "childIds": [],
-  "bio": "Daughter of Neil and Dorothy (Dentinger) Thomas, photographed with her parents in 1953.",
+  "bio": "Daughter of Neal and Dorothy (Dentinger) Thomas, photographed with her parents in 1953.",
   "note": null,
   "relation": "blood",
   "photoIds": [],
@@ -1557,7 +1557,7 @@ window.FH.people = [
   "birthYear": 1902,
   "deathYear": 1987,
   "birthLabel": "21 Oct 1902",
-  "deathLabel": "26 Nov 1987",
+  "deathLabel": "18 Jan 1987",
   "nickname": "Bob Sr.",
   "parentIds": [
    "eh-mueller",
@@ -1575,6 +1575,7 @@ window.FH.people = [
   "note": null,
   "relation": "blood",
   "photoIds": [
+    "archive-3776",
    "1911-family-portrait",
    "1983-reunion-four-brothers",
    "bob-sr-painting-mountains",

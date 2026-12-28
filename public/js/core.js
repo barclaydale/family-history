@@ -125,7 +125,7 @@
     if (person.birthYear && start < person.birthYear) start = person.birthYear;
     if (person.deathYear && pr.kind !== "grave" && end > person.deathYear) end = person.deathYear;
     if (start > end) return null;
-    return { placeId: pr.placeId, startYear: start, endYear: end, label: pr.label, kind: pr.kind, src: pr.src, c: pr.c, n: pr.n };
+    return { placeId: pr.placeId, startYear: start, endYear: end, label: pr.label, kind: pr.kind, src: pr.src, c: pr.c, r: pr.r, q: pr.q, rd: pr.rd, n: pr.n };
   };
 
   FH.presenceFor = function (id) {

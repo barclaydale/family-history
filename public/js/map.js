@@ -50,7 +50,7 @@
       var place = FH.place(pr.placeId);
       if (!place) return;
       if (!byPlace[place.id]) byPlace[place.id] = { place: place, entries: [] };
-      byPlace[place.id].entries.push({ people: people, label: pr.label, kind: pr.kind, src: pr.src, c: pr.c, n: pr.n });
+      byPlace[place.id].entries.push({ people: people, label: pr.label, kind: pr.kind, src: pr.src, c: pr.c, r: pr.r, q: pr.q, rd: pr.rd, n: pr.n });
     });
     return byPlace;
   }

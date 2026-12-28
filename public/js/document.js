@@ -23,6 +23,9 @@
     FH.stories.forEach(function (s) { FH.storyClaims(s.id).forEach(function (c) { add(c, s.title, FH.storyHref(s.id), c.t); }); });
     FH.presence.forEach(function (r) { add(r, FH.place(r.placeId).name, FH.placeHref(r.placeId), r.label); });
     FH.photos.forEach(function (p) { add(EV.photos[p.id], "Photo", p.src, p.caption); });
+    (FH.questions || []).forEach(function (q) {
+      (q.sides || []).forEach(function (s) { add({ src: (s.docs || []).map(function (d) { return [d[0], 0, d[1]]; }) }, "Contradiction: " + q.q, FH.questionHref(q.id), "Answer: " + s.says); });
+    });
     return out;
   }
 
@@ -47,9 +50,11 @@
       (d.only ? '<p class="doc-only">' + esc(d.only) + "</p>" : "") + (d.u ? '<p><a href="' + esc(d.u) + '" target="_blank" rel="noopener">Read the original article</a></p>' : "") + (d.cut ? '<p class="doc-only">' + esc(d.cut) + "</p>" : "") +
       (many && d.words ? '<div class="doc-find"><label for="doc-q">Find words in these pages</label><input type="search" id="doc-q" autocomplete="off"><p id="doc-n" role="status"></p></div>' : "") +
       '<div id="doc-text" class="doc-text" hidden></div><div class="doc-pages">' + pics.map(function (p, i) {
-        var name = pics.length > 1 ? "Page " + (i + 1) : "Full size";
-        return '<figure data-i="' + i + '"><a href="' + esc(p[0]) + '" target="_blank" rel="noopener"><img src="' + esc(p[0]) + '" width="' + p[1] + '" height="' + p[2] + '" alt="' + esc(d.t) + (pics.length > 1 ? ", page " + (i + 1) : "") + '"' + (i > 1 ? ' loading="lazy"' : "") + "></a><figcaption>" + name + "</figcaption></figure>";
+        var slide = /slide-(\d+)/.exec(p[0]), name = slide ? "Slide " + slide[1] : pics.length > 1 ? "Page " + (i + 1) : "Full size";
+        return '<figure' + (slide ? ' id="slide-' + slide[1] + '"' : "") + ' data-i="' + i + '"><a href="' + esc(p[0]) + '" target="_blank" rel="noopener"><img src="' + esc(p[0]) + '" width="' + p[1] + '" height="' + p[2] + '" alt="' + esc(d.t) + (pics.length > 1 ? ", page " + (i + 1) : "") + '"' + (i > 1 ? ' loading="lazy"' : "") + "></a><figcaption>" + name + "</figcaption></figure>";
       }).join("") + "</div>" + usedHtml(uses()[id]);
+    var at = /^#slide-\d+$/.test(location.hash) && document.getElementById(location.hash.slice(1));
+    if (at) at.scrollIntoView({ block: "start" });
     if (d.x) fetch(d.x).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) {
       var box = document.getElementById("doc-text");
       box.innerHTML = t.split("\n").filter(function (l) { return l.trim(); }).map(function (l) {

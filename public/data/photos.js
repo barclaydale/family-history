@@ -38,13 +38,13 @@ window.FH.photos = [
  {
   "id": "anna-george-memmel-wedding-1959",
   "src": "photos/anna-george-memmel-wedding-1959.jpg",
-  "year": 1959,
-  "caption": "Anna and George Memmel, married June 3, 1959.",
+  "year": null,
+  "caption": "Anna and George Memmel, who married on June 3, 1959. This is not their wedding day.",
   "peopleIds": [
    "anna-dietrich",
    "george-memmel"
   ],
-  "placeId": "west-allis-st-matthias",
+  "placeId": null,
   "storyId": "holidays-at-annas",
   "portrait": true
  },
@@ -871,8 +871,10 @@ window.FH.photos = [
   "id": "archive-3776",
   "src": "photos/archive-3776.jpg",
   "year": 1939,
-  "caption": "Bob Mueller at Pewaukee in 1939, with the house that Julie had remodeled.",
-  "peopleIds": [],
+  "caption": "Bob Mueller Sr. at Pewaukee in 1939, with the house that Julie had remodeled.",
+  "peopleIds": [
+    "robert-edward-mueller-sr"
+   ],
   "placeId": "eh-pewaukee-property",
   "storyId": "pewaukee-house"
  },
@@ -958,7 +960,7 @@ window.FH.photos = [
   "id": "archive-3742",
   "src": "photos/archive-3742.jpg",
   "year": 1945,
-  "caption": "Labeled as Julie on an Army motorcycle in Belgium during World War II.",
+  "caption": "Julie on an Army motorcycle in Belgium during World War II.",
   "peopleIds": [
    "julius-theodore-mueller"
   ],
@@ -1054,7 +1056,7 @@ window.FH.photos = [
   "id": "archive-3831",
   "src": "photos/archive-3831.jpg",
   "year": 1929,
-  "caption": "Wedding portrait labeled as Bob Mueller Sr. and Helen \"Hollie\" Sullivan, about 1929.",
+  "caption": "Wedding portrait labeled as Bob Mueller Sr. and Helen \"Holly\" Sullivan, about 1929.",
   "peopleIds": [
    "robert-edward-mueller-sr",
    "helen-sullivan"
@@ -1094,7 +1096,7 @@ window.FH.photos = [
   "id": "archive-3797",
   "src": "photos/archive-3797.jpg",
   "year": 1925,
-  "caption": "Ice fishing beside a wooden shanty, 1920s; labeled as Bob and Hollie with a friend.",
+  "caption": "Ice fishing beside a wooden shanty, 1920s; labeled as Bob and Holly with a friend.",
   "peopleIds": [
    "robert-edward-mueller-sr",
    "helen-sullivan"

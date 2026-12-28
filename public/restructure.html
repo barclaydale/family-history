@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Review changes · Mueller Family History</title>
-<meta name="description" content="Open family questions that only a relative can answer.">
+<title>Contradictions · Mueller Family History</title>
+<meta name="description" content="Places where the family’s documents disagree, with every document linked.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -17,14 +17,17 @@
 <header id="site-header" class="site-header"></header>
 <main class="wrap plan">
   <div class="page-head">
-    <h1>Review changes</h1>
-    <p class="lede">No file, folder or duplicate decisions are left. What remains are questions only the family can answer.</p>
-    <p>All of them are optional. Answers save in this browser as you type. When you are done, export them and send the file back.</p>
+    <h1>Contradictions</h1>
+    <p class="lede">These are the places where our documents disagree. Each is marked “!” on the site.</p>
+    <p>Open the documents under each answer, then pick the one you believe. Answers save in this browser. When you are done, export them and send the file back.</p>
+    <nav class="topic-nav" id="topic-nav" aria-label="Topics"></nav>
   </div>
+  <div id="question-list"></div>
+  <div class="export-bar"><button type="button" class="btn primary" id="export-btn">Export answers</button> <span class="small" id="progress"></span> <span class="muted small" id="export-note" role="status"></span></div>
   <section>
-    <h2>Questions for the family</h2>
-    <div id="question-list"></div>
-    <p><button type="button" class="btn primary" id="export-btn">Export answers</button> <span class="muted small" id="export-note" role="status"></span></p>
+    <h2>Already settled</h2>
+    <p>Nothing to do here. If one looks wrong, open its page, highlight the words and choose Incorrect.</p>
+    <div id="settled"></div>
   </section>
 </main>
 <footer id="site-footer"></footer>
@@ -40,6 +43,7 @@
 <script src="js/evidence.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/names.js"></script>
+<script src="data/documents.js"></script>
 <script src="data/questions.js"></script>
 <script src="js/restructure.js"></script>
 </body>

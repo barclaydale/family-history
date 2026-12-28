@@ -11,7 +11,7 @@
     { href: "document.html", label: "Documents", page: "documents" },
     { href: "photos.html", label: "Photo details", page: "photos" },
     { href: "approvals.html", label: "Approvals", page: "approvals" },
-    { href: "restructure.html", label: "Review changes", page: "review" },
+    { href: "restructure.html", label: "Contradictions", page: "review" },
   ];
 
   var MARK = '<svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" ' +

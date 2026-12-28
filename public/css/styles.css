@@ -287,3 +287,5 @@ input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible
 .other-names li b { font-weight: 500; }
 .other-names .went-by > span { font-family: Fraunces, Georgia, serif; font-size: 18px; }
 .other-names .went-by b { font-weight: 600; color: var(--accent); }
+
+.settled { background: var(--paper-3); padding: 8px 10px; border-radius: 6px; }

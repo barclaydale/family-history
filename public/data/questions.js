@@ -1,123 +1,72 @@
-/* Questions only the family can answer. Shown on restructure.html. */
+/* The Contradictions page (restructure.html).
+   questions: { id, topic, q, tip, sides: [{ says, docs: [[document, what it says, slide number]], missing }], pages }. No sides: an open question.
+     A statement marked "!" in evidence.js or places.js points here with q, and says what disagrees in c.
+   answered: questions the family has settled: { id, q, answer, docs }. */
 window.FH = window.FH || {};
 window.FH.questions = [
- {
-  "id": "bob-1939",
-  "q": "Which Bob is standing in the yard at Pewaukee in the 1939 picture?",
-  "why": "The note says only “Bob Mueller.” It is filed under Bob Sr. for now.",
-  "link": "story.html?id=pewaukee-house"
- },
- {
-  "id": "christiane",
-  "q": "Who was Christiane, 22, who sailed with the family in 1842?",
-  "why": "She is on the passenger list, but no later record names her.",
-  "link": "story.html?id=arrival-and-farm"
- },
- {
-  "id": "eh-birth",
-  "q": "Was EH born on the farm or at 561 3rd Street in Milwaukee?",
-  "why": "The slides say the farm. The birth record his mother signed says 561 3rd Street.",
-  "link": "person.html?id=eh-mueller"
- },
- {
-  "id": "helena-birth",
-  "q": "Was Helena born in 1841 or 1834?",
-  "why": "Her stone and the 1900 census say 1841. Her death certificate says 1834.",
-  "link": "person.html?id=frances-helena-alter"
- },
- {
-  "id": "carl-death",
-  "q": "Does anyone have a paper showing the day Carl died in 1863?",
-  "why": "The site says May 10, a newspaper says May 12, and a court opinion says November 12.",
-  "link": "person.html?id=charles-gottfried-mueller"
- },
- {
-  "id": "bob-sr-wedding",
-  "q": "Did Bob Sr. and Hollie marry on September 19 or October 19, 1929?",
-  "why": "The family log says September. A wedding party photograph is labeled October 19.",
-  "link": "person.html?id=robert-edward-mueller-sr"
- },
- {
-  "id": "bob-sr-death",
-  "q": "On what day in 1987 did Bob Sr. die?",
-  "why": "Family notes give January 18 and November 26.",
-  "link": "person.html?id=robert-edward-mueller-sr"
- },
- {
-  "id": "julie-wedding",
-  "q": "Were Julie and Genevieve married on November 30 or December 30, 1957?",
-  "why": "The family’s own notes disagree, and no marriage record has turned up.",
-  "link": "person.html?id=julius-theodore-mueller"
- },
- {
-  "id": "betty-name",
-  "q": "Was Betty’s family name Burgess or Doty?",
-  "why": "Her wedding announcement calls her Betty Doty. The family tree says Burgess.",
-  "link": "person.html?id=betty-burgess"
- },
- {
-  "id": "dentinger-photo",
-  "q": "Is the man holding the baby in the 1920 picture Uncle Charlie or Alfred Dentinger?",
-  "why": "The writing under it seems to say Charlie. The slides say Alfred.",
-  "link": "person.html?id=mary-helen-catharine-mueller"
- },
- {
-  "id": "memmel-photo",
-  "q": "Is the waterfront picture of Anna and George Memmel from their wedding day in 1959?",
-  "why": "Another picture shows them arm in arm on church steps, but its file name says 1952.",
-  "link": "person.html?id=anna-dietrich"
- },
- {
-  "id": "polio-lake",
-  "q": "Was Shirley at EH’s own lake place on Labor Day weekend 1937, not the Comet Club?",
-  "why": "The family log points to EH’s place, which he had from 1930.",
-  "link": "story.html?id=shirley-polio"
- },
- {
-  "id": "belgium",
-  "q": "Was the picture of Julie on the Army motorcycle taken in Belgium?",
-  "why": "It is the main evidence that he was there. Army reports place him in England and France.",
-  "link": "person.html?id=julius-theodore-mueller"
- },
- {
-  "id": "pewaukee-spot",
-  "q": "Where exactly on Pewaukee Lake was the family’s house of 1930 to 1945?",
-  "why": "The site gives W278 N2433 Prospect. Research files mark a possible lot on Woodland Drive.",
-  "link": "place.html?id=eh-pewaukee-property"
- },
- {
-  "id": "gertrude-son",
-  "q": "Did Gertrude and Henry Poetz have a son named Frederick?",
-  "why": "The family log names one. The slides say no children, with a question mark.",
-  "link": "person.html?id=gertrude-wagner-poetz"
- },
- {
-  "id": "jeanne-husband",
-  "q": "Was Jeanne’s husband John Schommer or Robert Schommer?",
-  "why": "The family log says John. The workbook says Robert.",
-  "link": "person.html?id=jeanne-ann-mueller"
- },
- {
-  "id": "keepsakes",
-  "q": "Who has the carved eagle, the swords and the carved corner shelf now?",
-  "why": "The notes describe them but do not say where they are.",
-  "link": "story.html?id=captain-robert"
- },
- {
-  "id": "helen-helena",
-  "q": "Was the midwife called Helen or Helena?",
-  "why": "A granddaughter wrote that she was always called Helen. Her headstone says Helena.",
-  "link": "person.html?id=frances-helena-alter"
- },
- {
-  "id": "name-spellings",
-  "q": "Which spellings are right: Suzie or Susie, Hollie or Holly, Neil or Neal?",
-  "why": "The archive has all of them."
- },
- {
-  "id": "jack-or-gene",
-  "q": "Was Eugene Ebel called Jack or Gene?",
-  "why": "Photo labels and family notes use both.",
-  "link": "person.html?id=eugene-ebel"
- }
+{"id":"christiane","topic":"Family and names","q":"Who was Christiane, 22, who sailed with the family in 1842?","tip":"No later paper found so far names her, so a church or family record from Silesia would help most.","docs":[2068],"pages":["person.html?id=charles-gottfried-mueller","person.html?id=elisabeth-elgner","story.html?id=arrival-and-farm"]},
+{"id":"carl-birth","topic":"Births and deaths","q":"Was Carl, the first Mueller to come over, born in 1789 or 1791?","tip":"His age on the ship and in two censuses all fit 1789.","sides":[{"says":"1789","docs":[["deck","Gives June 24, 1789",4],[2351,"Family log gives June 24, 1789"],[2353,"Book outline gives June 24, 1789"],[2061,"Its list of dates gives June 24, 1789"],[1915,"Interview notes give June 24, 1789"],[1906,"Eddie said he was born in 1789"],[2068,"Aged 52 in July 1842, which fits 1789"],[2092,"Aged 61 in 1850, which fits 1789"],[2093,"Aged 71 in 1860, which fits 1789"]]},{"says":"1791","docs":[[2061,"Copies his 1847 citizenship paper: born 1791"]],"missing":"The 1847 citizenship paper itself, which is not in the archive"}],"pages":["person.html?id=charles-gottfried-mueller"]},
+{"id":"elisabeth-birth","topic":"Births and deaths","q":"When was Elisabeth Elgner, Carl’s wife, born?","tip":"Censuses give her age as 51 in 1850, 61 in 1860 and 71 in 1870, which fits 1799.","sides":[{"says":"August 4, 1799","docs":[["deck","Gives August 4, 1799",4],[2351,"Family log gives August 4, 1799"],[2061,"Reference list gives August 4, 1799"]]},{"says":"August 3, 1799","docs":[[2353,"Book outline gives August 3, 1799"]]},{"says":"December 2, 1799","docs":[[1915,"Interview notes give December 2, 1799"]]},{"says":"About 1801","docs":[[2068,"Aged 41 in July 1842"]]}],"pages":["person.html?id=elisabeth-elgner"]},
+{"id":"fredericka-birth","topic":"Births and deaths","q":"What year was Fredericka Stroebe, August’s wife, born?","tip":"The Stroebe family book gives June 11, 1833 to her sister Christiane Margarethe, on the line above hers.","sides":[{"says":"1832","docs":[[2148,"Died February 24, 1913, aged 80 years 8 months 13 days"]]},{"says":"June 11, 1833","docs":[["deck","Gives June 11, 1833",4],[2351,"Family log gives 1833"],[2353,"Book outline gives 1833"],[2061,"Reference list gives 1833"],[2125,"Aged 27 in 1860, which fits 1833"]]},{"says":"About 1834","docs":[[2186,"Aged 36 in 1870"]]},{"says":"June 11, 1835","docs":[[922,"Stroebe book: Fredericka born June 11, 1835"]]}],"pages":["person.html?id=fredericka-stroebe"]},
+{"id":"august-children","topic":"Family and names","q":"Did August and Fredericka have six children or seven?","tip":"Emma is listed in 1860 but not in 1870, so she may have died young and been left out of the count of six.","sides":[{"says":"Six","docs":[[922,"Stroebe book: they had six children"],[2186,"Six children at home in 1870"]]},{"says":"Seven","docs":[[2351,"Family log lists seven, with Emma, 1855 to 1870"],[2125,"Lists Emma, 5, in 1860"]]}],"pages":["person.html?id=fredericka-stroebe","person.html?id=august-mueller"]},
+{"id":"william-rank","topic":"War service","q":"Was JF William a sergeant or a private in the Civil War?","tip":"The company roll was kept by the state and calls him 1st Sergeant more than once.","sides":[{"says":"Sergeant","docs":[[2153,"Company roll lists him as 1st Sergeant"],[2351,"Family log: enlisted as private, promoted to sergeant"],["deck","Says promoted to sergeant in 1862",11]]},{"says":"Private","docs":[[2151,"Soldiers Home register: private at enlistment and discharge"]]}],"pages":["person.html?id=jf-william-mueller","story.html?id=civil-war"]},
+{"id":"william-trade","topic":"Work and the company","q":"What was JF William’s trade?","tip":"He may have done all three at different times: grain before the war, other work after his arm was hurt.","sides":[{"says":"Wheat buyer or grain dealer","docs":[["deck","Calls him a wheat buyer",18],[2180,"1860 census: grain dealer"],[2351,"Family log: contractor, then grain dealer, in 1860"]]},{"says":"Carpenter","docs":[[2151,"Soldiers Home register, 1880: carpenter"],[2351,"Family log: a carpenter before he enlisted"]]},{"says":"Laborer","docs":[[2187,"Census: Will Miller, 46, laborer"],[2188,"Census: W. Mueller, 54, laborer"]]}],"pages":["person.html?id=jf-william-mueller"]},
+{"id":"charles-g-trade","topic":"Work and the company","q":"After the war, was Charles G. a carpenter or a wheat buyer?","tip":"Two papers from 1870 agree on wheat buyer; in 1860 the census called him a contractor.","sides":[{"says":"Carpenter","docs":[["deck","One slide says he returned to work as a carpenter",11]]},{"says":"Wheat buyer","docs":[[2178,"1870 census: wheat buyer"],[1465,"1870 city directory: Charles G., wheat buyer"],["deck","Another slide calls him contractor and wheat buyer",18]]}],"pages":["story.html?id=civil-war","person.html?id=johan-gottfried-carl-mueller"]},
+{"id":"robert-lieutenant","topic":"War service","q":"When did Captain Robert first become a 2nd Lieutenant?","tip":"January 8 may be the day the newspaper printed it, not the day of his rank. The state roll gives no date.","sides":[{"says":"January 1863","docs":[[5489,"Library card for a Sentinel item, January 8, 1863"],["deck","Gives January 8, 1863",13],[2351,"Family log gives January 8, 1863"],[2061,"Reference list gives January 8, 1863"]]},{"says":"November 14, 1862","docs":[[1808,"Roster gives his rank from November 14, 1862"]]}],"pages":["person.html?id=robert-edward-mueller-captain","story.html?id=captain-robert"]},
+{"id":"agnes-death","topic":"Births and deaths","q":"Did Agnes, Captain Robert’s widow, die in November 1931 or in 1932?","tip":"November 3, 1931 was a Tuesday. The obituary says she was 88, which fits either year.","sides":[{"says":"November 3, 1931","docs":[["deck","Gives November 3, 1931",4],[2351,"Family log gives November 3, 1931"],[2353,"Book outline gives 1931"]]},{"says":"1932","docs":[[2168,"Obituary marked 1932 by hand; died on a Monday"]]}],"pages":["person.html?id=agnes-feuser"]},
+{"id":"circle-name","topic":"Family and names","q":"Was the Julius Mueller Circle named to honor Julius, or his widow Helen?","tip":"The circle carries Julius’s name, and the history was printed while Helen was alive.","sides":[{"says":"Julius","docs":[[2122,"1914 history: the circle was named in his honor"],[286,"Same page of the 1914 history"],[2350,"Family notes copy the 1914 history"],[2353,"Book outline copies the 1914 history"]]},{"says":"Helen","docs":[[2486,"1910 newspaper: Helen, “in whose honor it was named”"]]}],"pages":["story.html?id=gar","person.html?id=frances-helena-alter"]},
+{"id":"waupaca-room","topic":"Other","q":"Who paid for the room at the Waupaca veterans’ home: the circle, or Helen herself?","tip":"Both could be true if Helen gave through the circle she led.","sides":[{"says":"The circle raised the money","docs":[["deck","Says the circle raised money for the room",15],[2351,"Family log: the group raised money for a room"]]},{"says":"Helen herself","docs":[[2122,"1914 history: his widow is supporting one room"],[286,"Same page of the 1914 history"],[2350,"Family notes copy the 1914 history"],[2353,"Book outline copies the 1914 history"]]}],"pages":["story.html?id=gar"]},
+{"id":"midwife-licence-year","topic":"Work and the company","q":"Did Wisconsin start requiring midwife licenses in 1905 or 1909?","tip":"The state’s own files of applications start in 1909, which points to that year.","sides":[{"says":"1905","docs":[["deck","Says licenses were required beginning 1905",17]]},{"says":"1909","docs":[[1042,"Helen’s own application is dated December 10, 1909"],[2353,"Cites the state’s applications, which begin in 1909"]]}],"pages":["story.html?id=midwife","person.html?id=frances-helena-alter"]},
+{"id":"eh-anna-wedding","topic":"Marriages","q":"On what day in September 1901 did EH and Anna marry in Michigan?","tip":"The family log and the write-up both describe the Michigan marriage record but give different witnesses, so a picture of that record would settle it.","sides":[{"says":"September 1","docs":[["deck","Slides: married September 1, 1901, in St. Joseph, Michigan",23],[287,"1914 printed biography gives September 1, 1901"],[2351,"Family log gives September 1, with witnesses from Chicago"],[2350,"Copies the printed biography: September 1, 1901"],[2353,"Book outline copies the printed biography: September 1"]]},{"says":"September 15","docs":[[2352,"Family write-up, citing a copy of the marriage record: September 15"],[2353,"Book outline repeats that write-up: September 15"]]},{"says":"The end of September","docs":[[1901,"Annie remembered the end of September"]]}],"pages":["person.html?id=eh-mueller","person.html?id=anna-dietrich","story.html?id=eh-mueller","story.html?id=annas-girlhood"]},
+{"id":"eh-retirement","topic":"Work and the company","q":"When did EH retire from the city health department?","sides":[{"says":"About 1937","docs":[["deck","Slides: city health inspector from 1926 to 1937 or 1938",23],[2351,"Family log, from Shirley: retired in 1937"]]},{"says":"About 1938 or 1939","docs":[[862,"1944 obituary: retired five years ago, so about 1939"],[1906,"Eddie's interview: 1938 or 1939, probably 1938"]]}],"pages":["person.html?id=eh-mueller"]},
+{"id":"eddie-cause","topic":"Births and deaths","q":"What did EH's little son Eddie die of in 1894?","tip":"The log quotes his death certificate, so measles and croup looks stronger, but the certificate itself is not in the archive.","sides":[{"says":"Tuberculosis","docs":[[2350,"Eileen's account: mother and child both died of tuberculosis"],["deck","Slides: died of tuberculosis",23],[2353,"Book outline: child's death due to tuberculosis"]]},{"says":"Measles and croup","docs":[[2351,"Family log, citing the death certificate: measles and croup"]]}],"pages":["person.html?id=eddie-robert-mueller"]},
+{"id":"anna-death","topic":"Births and deaths","q":"When did Anna die?","tip":"Both pictures of her headstone say only 1973, which rules out 1974 but not September.","sides":[{"says":"October 29, 1973","docs":[["deck","Slides: died October 29, 1973",25],[2351,"Family log: October 29, 1973"],[2348,"Family workbook: October 29, 1973"],[1915,"Interview notes: October 29, 1973"]]},{"says":"September 1973","docs":[[1901,"Annie remembered September 1973"]]},{"says":"1974","docs":[[1886,"Leinss family outline: 1884 to 1974"]]}],"pages":["person.html?id=anna-dietrich"]},
+{"id":"andrew-mother","topic":"Family and names","q":"Was the mother of Andrew Dietrich, Anna's half-brother, Louise Grieme or Louise Grinne?","tip":"The 1892 newspaper is the oldest of the three.","sides":[{"says":"Grieme","docs":[[1864,"1892 Chicago paper, marriage licenses: Louisa Grieme"],[2351,"Family log: Louise Grieme, 1851 to 1913"]]},{"says":"Grinne","docs":[["deck","Slides: Louise Grinne, dates unknown",27]]}],"pages":["person.html?id=andrew-dietrich"]},
+{"id":"henry-poetz-death","topic":"Births and deaths","q":"How long after his 1919 wedding did Henry Poetz die?","tip":"The children's home notes say their son Frederick was born in 1924, which fits 1927.","sides":[{"says":"Eight years, on July 19, 1927","docs":[["deck","Slides: died July 19, 1927, eight years later",29],[1509,"Children's home notes: Henry died in 1927"]]},{"says":"Two years, about 1921","docs":[[2351,"Family log: died two years later of a heart attack"]]}],"pages":["person.html?id=gertrude-wagner-poetz","person.html?id=henry-poetz","story.html?id=gertrude-wagner"]},
+{"id":"robert-julius-birth","topic":"Births and deaths","q":"When was EH's brother Robert Julius born?","tip":"Ages in a census are often a year off.","sides":[{"says":"September 6, 1868","docs":[["deck","Slides: born September 6, 1868",4],[2351,"Family log: September 6, 1868"],[2348,"Family workbook: September 6, 1868"],[2061,"Reference list: September 6, 1868"]]},{"says":"About 1867","docs":[[17,"1870 census: age 3"],[2115,"1880 census: age 12, so 1867 or early 1868"]]}],"pages":["person.html?id=robert-julius-mueller"]},
+{"id":"kilroy-children","topic":"Family and names","q":"How many children did Julius and Agness Kilroy have?","tip":"Dorothy was guessing; the workbook gives names, though it could be missing children who died young.","sides":[{"says":"About sixteen","docs":[[376,"Dorothy's 1965 letter: about 16 children"]]},{"says":"Fourteen","docs":[[2348,"Family workbook lists fourteen by name, 1894 to 1920"]]}],"pages":["person.html?id=julius-s-mueller-kilroy","person.html?id=agness-murphy"]},
+{"id":"amanda-death","topic":"Births and deaths","q":"Is May 11, 1932 the day Amanda died or the day she was buried?","tip":"The cemetery card is the only record made at the time, so she probably died a few days earlier.","sides":[{"says":"The day she died","docs":[["deck","Slides: died May 11, 1932",4],[2351,"Family log: died May 11, 1932"],[2348,"Family workbook: died May 11, 1932"]]},{"says":"The day she was buried","docs":[[2112,"Cemetery card: buried May 11, 1932"],[2061,"Reference list: buried May 11, 1932"]]}],"pages":["person.html?id=amanda-theresia-mueller"]},
+{"id":"john-saxer-birth","topic":"Births and deaths","q":"When was John Saxer born?","tip":"Born in March 1867, he would have been 55, not 57.","sides":[{"says":"March 30, 1867","docs":[[2335,"His gravestone, behind Helena's: born March 30, 1867"],[2351,"Family log: March 30, 1867"],[2348,"Family workbook: 1867"],["deck","Slides: 1867",4]]},{"says":"1865 or 1866","docs":[[861,"Death notice, January 1923: aged 57 years"],[815,"Another copy of the same death notice"],[795,"Comet Club history repeats age 57"]]}],"pages":["person.html?id=john-saxer"]},
+{"id":"elenora-birth","topic":"Births and deaths","q":"In what year was EH's sister Elenora born?","tip":"The memorial card and the census agree on 1876. The 1873 baptism was read from a poor copy.","sides":[{"says":"1876","docs":[[3624,"Her printed memorial card: born September 29, 1876"],[2102,"1900 census: born September 1876, age 23"]]},{"says":"1875","docs":[["deck","Slides: September 29, 1875",4],[2351,"Family log: September 29, 1875"],[2348,"Family workbook: September 29, 1875"]]},{"says":"1873","docs":[[2061,"Reference list: born September 29, 1873; baptized October 18, 1873"]]}],"pages":["person.html?id=elenora-elisa-franziska-mueller"]},
+{"id":"charles-henry-birth","topic":"Births and deaths","q":"Was EH's brother Charles Henry born in 1877 or 1878?","tip":"The baptism date was read from a poor copy.","sides":[{"says":"April 1878","docs":[[2102,"1900 census: born April 1878, age 22"],["deck","Slides: April 29, 1878",4],[2351,"Family log: April 29, 1878"],[2348,"Family workbook: April 29, 1878"]]},{"says":"April 1877","docs":[[2061,"Reference list: born April 30, 1877; baptized May 28, 1877"]]}],"pages":["person.html?id=charles-henry-mueller"]},
+{"id":"mary-helen-birth","topic":"Births and deaths","q":"Was EH's sister Helen born on September 3 or September 4, 1883?","tip":"The baptism record is the only church or official paper here.","sides":[{"says":"September 3","docs":[[2210,"Church copy of her baptism record: born September 3, 1883"]]},{"says":"September 4","docs":[["deck","Slides: September 4, 1883",4],[2351,"Family log: September 4, 1883"],[2348,"Family workbook: September 4, 1883"],[2061,"Reference list: September 4, 1883"]]}],"pages":["person.html?id=mary-helen-catharine-mueller"]},
+{"id":"comet-start","topic":"Comet Club","q":"Did the Comet Club begin in 1882 or 1883?","sides":[{"says":"1882","docs":[[846,"1909 newspaper: club organized in 1882"],[856,"1910 newspaper: baseball club organized in 1882"],[795,"Comet Club history: formed in 1882"],["deck","Slides: 1882",31]]},{"says":"1883","docs":[[356,"Typed club history: baseball club organized in 1883"],[854,"January 1910 newspaper: 27th anniversary, pointing to about 1883"]]}],"pages":["story.html?id=comet-club"]},
+{"id":"comet-hall","topic":"Comet Club","q":"Where in Milwaukee were the Comet Club's rooms?","tip":"The club may have moved, so more than one can be right.","sides":[{"says":"Third and Chestnut","docs":[[832,"1899 newspaper: moved into the bank building there"],[356,"Typed club history: headquarters at 3rd and Chestnut"],[795,"Comet Club history: Third and Chestnut"],["deck","Slides: hall at 3rd and Chestnut",33]]},{"says":"Third and State","docs":[[855,"1910 newspaper gives the society’s address as Third and State"]]},{"says":"Third and Vliet","docs":[[367,"Bob Sr. remembered rooms over a bank there"],[2222,"Another copy of Bob Sr.'s account"]]}],"pages":["story.html?id=comet-club","place.html?id=comet-club-hall"]},
+{"id":"comet-lake-home","topic":"Comet Club","q":"When did the Comet Club get its place on Pewaukee Lake?","sides":[{"says":"1895","docs":[[846,"1909 newspaper: purchased its summer home in 1895"],[1901,"Annie: the property was purchased in 1895"],["deck","Slides: around 1895",33],[795,"Comet Club history gives both 1895 and 1893"]]},{"says":"1893","docs":[[856,"1910 newspaper: summer home built in 1893"],[795,"Comet Club history gives both 1895 and 1893"]]}],"pages":["story.html?id=comet-club","place.html?id=comet-club-pewaukee"]},
+{"id":"comet-lake-end","topic":"Comet Club","q":"When did the Comet Club leave Pewaukee Lake?","tip":"The deed selling the clubhouse would settle it.","sides":[{"says":"About 1925","docs":[["deck","Slides: owned from about 1895 to 1925",33]]},{"says":"Late 1920s or early 1930s","docs":[[795,"Club history, citing a 2004 newspaper article"]],"missing":"2004 Lake Country Reporter article"}],"pages":["story.html?id=comet-club","place.html?id=comet-club-pewaukee"]},
+{"id":"ed-sr-layton","topic":"Work and the company","q":"Did Ed Sr. study at the Layton School of Art?","tip":"Both may be true: Washington first, Layton later. No school record has been found.","sides":[{"says":"Yes, he went to Layton","docs":[["deck","Slides list Ed and Art at Layton",55],[1886,"Outline: Ed attended Layton, 1950s"],[2353,"After high school, attended several schools including Layton"]]},{"says":"No, only Washington High School","docs":[[2351,"Family log: graduated from Washington High School of Art"]]}],"pages":["person.html?id=edward-albert-mueller-sr","story.html?id=art-and-photography"]},
+{"id":"ed-sr-sears","topic":"Work and the company","q":"What did Ed Sr. sell for Sears?","tip":"Eddie’s interview confirms Sears, but not what he sold.","sides":[{"says":"Plumbing and heating systems","docs":[[2351,"Family log: outside salesman, plumbing and heating, 1937 to 1948"]]},{"says":"Appliances","docs":[[1910,"John Ebel remembered him as an appliance salesman"]]}],"pages":["person.html?id=edward-albert-mueller-sr"]},
+{"id":"ed-sr-commodore","topic":"Other","q":"When was Ed Sr. commodore of the Beaver Lake Yacht Club?","tip":"An undated 1960s clipping (no. 2362) shows him elected vice commodore. His obituary (no. 5125) gives no year.","sides":[{"says":"1967 and 1968","docs":[[2351,"Family log: commodore in 1967 and 1968"]]},{"says":"About 1960 or 1961","docs":[[1906,"Eddie thought it was about 1960 or 1961"]]}],"pages":["person.html?id=edward-albert-mueller-sr","story.html?id=beaver-lake"]},
+{"id":"engraving-founder","topic":"Work and the company","q":"Who started Mueller Engraving in 1948?","tip":"The court opinion and Julie’s obituary are the strongest papers, and both name Julie.","sides":[{"says":"Julie","docs":[["deck","Slides: Julie started the company",75],[1641,"1970 obituary: he formed Mueller Engraving in 1948"],[2248,"Court opinion calls Julie the founder"],[2351,"Family log: Julie founded it in 1948"],[1623,"Company history: Julie started it in 1948"],[1629,"Company timeline: Julie started it in 1948"],[2353,"Book outline: Julie started an engraving company"],[1886,"Outline: Julie opened it, but says 1945"]]},{"says":"Ed Sr.","docs":[[1672,"Newspaper: Ed founded Mueller Engraving in February 1948"]]},{"says":"Ed and Helen, or all together","docs":[[2310,"1959 Sentinel: Ed and Helen established the engraving firm"],[2351,"Family log also calls Helen a co-founder"]]}],"pages":["person.html?id=julius-theodore-mueller","person.html?id=edward-albert-mueller-sr","story.html?id=mueller-krus"]},
+{"id":"bob-sr-california","topic":"Homes and places","q":"Which years did Bob Sr. and Holly live in California?","tip":"Suzie’s interview (no. 1917) says the early 1950s, for three years.","sides":[{"says":"1952 to 1954","docs":[[2351,"Family log: living in California 1952 to 1954"],[1911,"Kathy’s notes say 1952 to 1954"]]},{"says":"1954 to about 1957","docs":[[1915,"Interview notes: moved in 1954, stayed until about 1957"]]}],"pages":["person.html?id=robert-edward-mueller-sr","person.html?id=helen-sullivan"]},
+{"id":"george-dental-teaching","topic":"Work and the company","q":"When did George teach dentistry?","tip":"He was still a student when he married, so teaching after the war looks right. A 1944 Army report (no. 2263) sends him to dental school.","sides":[{"says":"During World War II","docs":[["deck","Slides: taught in Texas and Arkansas to pay back schooling",63]]},{"says":"After the war","docs":[[2243,"Wedding notice: still studying to be a dentist"],[1906,"Eddie: went to dental school after the war"],[1886,"Outline: school during war; Korea, Little Rock, taught in Texas"]]}],"pages":["person.html?id=george-alfred-mueller","story.html?id=world-war-ii"]},
+{"id":"george-korea-branch","topic":"War service","q":"Was George in the Air Force or the Army during the Korean War?","tip":"The grave record lists only World War II. His discharge paper from the 1950s would settle it.","sides":[{"says":"Air Force","docs":[[2351,"Family log: two years as an Air Force dentist"]]},{"says":"Army","docs":[[3538,"Grave record: Major, US Army, World War II"]]}],"pages":["person.html?id=george-alfred-mueller"]},
+{"id":"linda-death","topic":"Births and deaths","q":"On what day in August 1987 did Linda die?","tip":"One may be a typing slip. An obituary or gravestone would settle it.","sides":[{"says":"August 2","docs":[[2351,"Family log: 5 March 1946 to 2 August 1987"]]},{"says":"August 29","docs":[[1915,"Interview notes: 5 March 1946 to 29 August 1987"]]}],"pages":["person.html?id=linda-mueller"]},
+{"id":"flat-46th","topic":"Homes and places","q":"Where did Ed and Helen live on 46th Street?","tip":"Bud’s interview (no. 1903) puts Julie in the upstairs flat. Each may be right for different years.","sides":[{"says":"Upstairs, above Anna","docs":[[1917,"Suzie: Ed and Helen lived upstairs"],[1906,"Eddie: they were living above Grandma"]]},{"says":"Next door, in the other half of the double flat","docs":[[2351,"Family log: double flat next door, 2166 and 2168"],[1886,"Outline: one side for parents, one for Ed and Helen"]]},{"says":"Together in one flat with Anna","docs":[["deck","Slides: lived together on 46th Street with Anna",75],[1623,"Company history: all live in the double flat"]]}],"pages":["person.html?id=edward-albert-mueller-sr","person.html?id=helen-leinss","story.html?id=mueller-krus","story.html?id=holidays-at-annas"]},
+{"id":"julie-car-steering","topic":"Other","q":"What was Julie not used to in the car he crashed?","tip":"The car may have had both. The Sentinel (no. 2249) says the cars met nearly head-on; the slides and John’s notes say the passenger door was hit.","sides":[{"says":"Automatic transmission","docs":[["deck","Slides: not used to automatic steering; car had automatic transmission",76],[2350,"John’s notes: Gen drove automatic, Julie a stick shift"]]},{"says":"Power steering","docs":[[1908,"Jim: it had power steering, which he wasn’t used to"],[1910,"John: Gen’s car had power steering, so it over-steered"]]}],"pages":["person.html?id=julius-theodore-mueller","story.html?id=julie-accident"]},
+{"id":"beaver-lake-house-built","topic":"Homes and places","q":"When was the Beaver Lake house built?","tip":"The first two can both be true. John Angus may mean the Angus family’s own house.","sides":[{"says":"1861, by John Rudberg","docs":[[2859,"1966 newspaper: built by John Rudberg in 1861"]]},{"says":"Before 1871, exact year unknown","docs":[[2310,"1959 Sentinel: believed to have been built before 1871"]]},{"says":"1871, by the Angus family","docs":[[1909,"John Angus: his great-grandfather built the original in 1871"],[1911,"Kathy: Angus bought the land in 1871, then built"]]}],"pages":["story.html?id=beaver-lake"]},
+{"id":"ken-campaigns","topic":"War service","q":"Was Ken Ebmeier in the Battle of the Bulge?","tip":"The discharge is the official record.","sides":[{"says":"No, only the Rhineland and Central Europe","docs":[[2294,"Discharge lists Rhineland and Central Europe only"]]},{"says":"Yes, with the Ninth Armored Division","docs":[[1389,"Notes: Ninth Armored Division, “Battle of the Bulge”"]]}],"pages":["person.html?id=kenneth-ebmeier","story.html?id=ken-ebmeier-war"]},
+{"id":"polio-visits","topic":"Other","q":"How often did EH visit Shirley in the hospital?","sides":[{"says":"Often","docs":[["deck","Slides: could visit any time, and often did",54],[1915,"Interview notes: visited quite often in the three weeks"],[1901,"Annie: he got to come in more often"],[1886,"Outline: he could visit more than her parents"]]},{"says":"Once","docs":[[2350,"Family stories: EH came to visit one time"]]}],"pages":["person.html?id=shirley-louise-mueller","person.html?id=eh-mueller","story.html?id=shirley-polio"]},
+{"id":"polio-leinss-home","topic":"Homes and places","q":"Where did Ed, Helen and Bim live while Shirley was recovering?","tip":"The log has them with the Leinsses on 33rd Street in 1936. They may have moved during her recovery year.","sides":[{"says":"With Helen’s parents, the Leinsses","docs":[["deck","Slides: down the street at Leinss’ home",54],[1886,"Outline: rest of family lived with Leinss"]]},{"says":"In their own flat at 2364 North 27th Street","docs":[[2351,"Family log: 1938, upper flat down the street"]]}],"pages":["story.html?id=shirley-polio","person.html?id=edward-albert-mueller-sr"]}
+];
+window.FH.answered = [
+{"id":"bob-1939","q":"Which Bob is standing in the yard at Pewaukee in the 1939 picture?","answer":"Bob Sr.","docs":[3776]},
+{"id":"eh-birth","q":"Was EH born on the farm or at 561 3rd Street in Milwaukee?","answer":"561 3rd Street.","docs":[2199,["deck",23]]},
+{"id":"helena-birth","q":"Was Helena born in 1841 or 1834?","answer":"1841.","docs":[2335,2102,2103]},
+{"id":"carl-death","q":"On what day in 1863 did Carl die?","answer":"May 10, by church records. A copy of the church record would be good to add.","docs":[["deck",4],2070,237]},
+{"id":"bob-sr-wedding","q":"Did Bob Sr. and Holly marry on September 19 or October 19, 1929?","answer":"September 19.","docs":[2351,3831,5093]},
+{"id":"bob-sr-death","q":"On what day in 1987 did Bob Sr. die?","answer":"January 18.","docs":[1915,["deck",4],2348]},
+{"id":"julie-wedding","q":"Were Julie and Genevieve married on November 30 or December 30, 1957?","answer":"November 30.","docs":["deck",1915,2351,1629,1903]},
+{"id":"betty-name","q":"Was Betty’s family name Burgess or Doty?","answer":"Burgess.","docs":[2351,2243]},
+{"id":"dentinger-photo","q":"Is the man holding the baby in the 1920 picture Uncle Charlie or Alfred Dentinger?","answer":"Alfred C. (Charles) Dentinger, who also went by Charles. Not Uncle Charlie Mueller.","docs":[3623,"deck"]},
+{"id":"memmel-photo","q":"Is the waterfront picture of Anna and George Memmel from their wedding day in 1959?","answer":"No. They married in 1959, but it is not a wedding picture.","docs":["deck"]},
+{"id":"polio-lake","q":"Was Shirley at EH’s own lake place on Labor Day weekend 1937, not the Comet Club?","answer":"Yes. It was not the Comet Club.","docs":[2351,1906,2350]},
+{"id":"belgium","q":"Was the picture of Julie on the Army motorcycle taken in Belgium?","answer":"Yes.","docs":[3742]},
+{"id":"pewaukee-spot","q":"Was the family’s Pewaukee house of 1930 to 1945 on Woodland Drive?","answer":"No. The slides give W278 N2433 Prospect.","docs":["deck",1687,3264]},
+{"id":"gertrude-son","q":"Did Gertrude and Henry Poetz have a son named Frederick?","answer":"Yes.","docs":[2351,1509,["deck",29]]},
+{"id":"jeanne-husband","q":"Was Jeanne’s husband John Schommer or Robert Schommer?","answer":"Both: John Robert Schommer.","docs":[2351,2348]},
+{"id":"keepsakes","q":"Who has the swords and the carved corner shelf now?","answer":"They are with the Ebmeier family.","docs":[1047,1932]},
+{"id":"helen-helena","q":"Was the midwife called Helen or Helena?","answer":"Her name was Frances Helena, but she went by Helen. All of these are the same person.","docs":[376,2335,2103]},
+{"id":"name-spellings","q":"Which spellings are right: Suzie or Susie, Hollie or Holly, Neil or Neal?","answer":"Suzie, Holly and Neal.","docs":[2219,3807,888]},
+{"id":"jack-or-gene","q":"Was Eugene Ebel called Jack or Gene?","answer":"Both. Jack when he was young, Gene when he was older.","docs":[2799,2676]}
 ];

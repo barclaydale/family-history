@@ -41,8 +41,8 @@
 
   /* A short fingerprint of everything the page says. New sources do not change it; new words do. */
   R.print = function (pg) {
-    var o = pg.item, E = FH.evidence, said = function (c) { return c ? [c.t || c.text || "", c.c || ""] : 0; };
-    var recs = function (list) { return list.map(function (r) { return [r.placeId, r.startYear, r.endYear, r.label, r.c || "", r.personIds]; }); };
+    var o = pg.item, E = FH.evidence, said = function (c) { return c ? [c.t || c.text || "", c.c || c.r || ""] : 0; };
+    var recs = function (list) { return list.map(function (r) { return [r.placeId, r.startYear, r.endYear, r.label, r.c || r.r || "", r.personIds]; }); };
     var pics = function (ids) { return (ids || []).map(FH.photo).filter(Boolean).map(function (p) { return [p.caption, p.note || ""]; }); };
     var bits;
     if (pg.kind === "person") {

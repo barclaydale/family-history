@@ -44,7 +44,7 @@
     return '<button type="button" class="conf ' + level + (label ? " labelled" : "") + '" data-claim="' + i +
       '" aria-label="' + NAMES[level] + (level === "none" ? "" : " confidence") + '. Show sources">' +
       '<i></i>' + (label ? "<span>" + NAMES[level] + "</span>" : "") +
-      (claim.c ? '<b title="See the note">!</b>' : "") + "</button>";
+      (claim.c ? '<b title="The documents disagree">!</b>' : "") + "</button>";
   };
 
   FH.claimProse = function (paras) {
@@ -55,6 +55,9 @@
 
   /* The page that shows one source. */
   FH.docHref = function (item) { return "document.html?id=" + encodeURIComponent(item); };
+
+  /* The question on the Contradictions page that covers a claim marked "!". */
+  FH.questionHref = function (id) { return "restructure.html#q-" + encodeURIComponent(id); };
 
   FH.flat = function (paras) { return [].concat.apply([], paras || []); };
   FH.tally = function (claims) {
@@ -123,12 +126,15 @@
     pop.setAttribute("aria-label", "Sources");
     pop.innerHTML = '<div class="conf-pop-head"><span class="conf-key ' + level + '"><i></i>' + NAMES[level] +
       (level === "none" ? "" : " confidence") + '</span><button type="button" class="linkish" data-close>Close</button></div><p>' + why(src) + "</p>" +
-      (claim.c ? '<p class="disagree"><b>Note.</b> ' + FH.esc(claim.c) + "</p>" : "") +
+      (claim.c ? '<p class="disagree"><b>The documents disagree.</b> ' + FH.esc(claim.c) +
+        (claim.q ? ' <a href="' + FH.questionHref(claim.q) + '">Compare them and answer</a>' : "") + "</p>" : "") +
+      (claim.r ? '<p class="settled"><b>Note.</b> ' + FH.esc(claim.r) + (claim.rd ? " See also " + claim.rd.map(function (d) {
+        return '<a href="' + FH.docHref(d) + '" target="_blank" rel="noopener">' + (d === "deck" ? "the slides" : "no. " + d) + "</a>"; }).join(", ") + "." : "") + "</p>" : "") +
       "<ul>" + src.map(function (s) {
         var it = EV.items[s[0]];
         return "<li><b>" + FH.esc(s[2]) + "</b><span>" + (KIND[s[4]] || "Source") + (s[1] === "proof" ? ", proof on its own" : "") +
           (it ? ' · <code>' + FH.esc(it) + "</code>" : s[0] === "deck" ? " · <i>Mueller History</i> slides (v.1)" : "") + "</span>" +
-          '<a class="conf-doc" href="' + FH.docHref(s[0]) + '" target="_blank" rel="noopener">' + (s[0] === "deck" ? "View the slides" : "View document") + "</a></li>";
+          (s[0] === null ? "" : '<a class="conf-doc" href="' + FH.docHref(s[0]) + '" target="_blank" rel="noopener">' + (s[0] === "deck" ? "View the slides" : "View document") + "</a>") + "</li>";
       }).join("") + "</ul>" +
       (src.length > FH.origins(src) ? '<p class="muted small">Copies and retellings from the same origin count once.</p>' : "") +
       '<a class="small" href="confidence.html">How confidence works</a> · <a class="small" href="document.html">All documents</a>';

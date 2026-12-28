@@ -2071,7 +2071,7 @@ window.FH.stories = [
      [
       362,
       "mention",
-      "Letter to Susie describing the clubhouse",
+      "Letter to Suzie describing the clubhouse",
       "art-letter-1983",
       "record"
      ],
@@ -3269,7 +3269,7 @@ window.FH.stories = [
      [
       1917,
       "mention",
-      "Susie: Helen and Ed lived upstairs",
+      "Suzie: Helen and Ed lived upstairs",
       "susie-van-hecke",
       "memory"
      ],
@@ -3305,7 +3305,7 @@ window.FH.stories = [
      [
       1917,
       "mention",
-      "Susie: Helen and Ed lived upstairs",
+      "Suzie: Helen and Ed lived upstairs",
       "susie-van-hecke",
       "memory"
      ],

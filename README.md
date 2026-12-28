@@ -23,7 +23,7 @@ family-uploaded photos, that's when to add Postgres back (see *Where a database 
 | `document.html` / `document.html?id=2351` | Every document behind the confidence levels, and one document to read, with where the site uses it. The "View document" links open these. |
 | `photos.html` | Archive photos that are missing a person, place, date or description, one large photo at a time with a form under it. Answers export as `photo-updates.json`. |
 | `approvals.html` | Every person, story and place page and whether someone has verified it, the log of notes on what is wrong, and one export for both. |
-| `restructure.html` | Open questions for the family, with an export of the answers. |
+| `restructure.html` | Contradictions: every place the documents disagree, each side’s documents linked, with an export of the answers. |
 
 Hovering or focusing any person's name shows a short biography (`js/names.js`, text in `data/names.js`).
 
@@ -41,7 +41,7 @@ drive of about 5,700 files that is **not** in this repo. The site never reads ei
 | `names.js` | Other names and the one-line biographies |
 | `photos.js` | Captions and who is pictured; files are in `public/photos/` |
 | `tags.js` | Archive subjects for each person, story and place |
-| `questions.js` | Open questions for the family |
+| `questions.js` | The contradictions, and the ones already answered |
 | `photo-list.js` | The photos on `photos.html`: catalog details, and each file's name and folder before and now. Pictures are in `public/photos/list/`, by file number. |
 | `documents.js` | The document behind each source, by archive file number: title, kind, pictures and text. Files are in `public/documents/`. |
 | `reviews.js` | Pages the family has verified and notes that have been dealt with, from the `family-review.json` they export |
@@ -116,12 +116,23 @@ The data files are plain JS and can be edited by hand, with no build step.
   then put pictures (`<number>-<page>.jpg`, metadata removed) or text (`<number>.txt`) in `public/documents/`. Paint over private
   details in the picture itself and set `cut`. If too much is private, leave the file out and set `only`, which shows just the
   facts the site uses. Interviews, home movies and lists of living relatives are always `only`.
+- **A contradiction**: when documents disagree, put `c` (what disagrees) and `q` (the question's id) on the statement, which shows a "!",
+  and add the question to `questions.js` with every document on each side. A settled note uses `r` instead of `c`, with `rk`:
+  `"answered"` (the family said), `"fixed"` (the documents settle it) or `"limit"` (likely, but not proven). No "!" is shown.
 - **A photo**: put it in `public/photos/` with its metadata removed, and add it to `photos.js`.
 
 Group presence records ("the family summered here, 1902–1925") don't need per-person date-fiddling:
 `FH.clampToLife` in `public/js/core.js` trims every record to each person's own lifespan, so a child
 born in 1921 never appears on the map in 1902, and nobody shows up after they died — except burials,
 which are allowed to.
+
+### Applying `family-answers.json`
+
+The Contradictions page exports it: `choice` is the side picked and `answer` is anything typed. For each answer, correct every place
+that states the fact (`people.js` holds the dates). Move the statement's `c` and `q` to `r` with `"rk":"answered"`, saying what the family
+confirmed and what the other documents say. Add the answer as a source, `[null, "mention", "Family: ...", "family-research", "memory"]`,
+then move the question from `questions` to `answered`. Leave "not sure" answers open. If an answer goes against a stronger
+document, ask first.
 
 ### Applying a review file
 

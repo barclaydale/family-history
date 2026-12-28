@@ -1,7 +1,9 @@
 .doc-file { font-size: 14px; overflow-wrap: anywhere; margin: 6px 0 0; }
 .doc-only { max-width: 72ch; background: #fdf6df; border-left: 4px solid #d3a83c; padding: 12px 16px; border-radius: 0 var(--radius) var(--radius) 0; }
 .doc-pages { display: grid; gap: 22px; margin: 22px 0; justify-items: center; }
-.doc-pages figure { margin: 0; max-width: 100%; }
+.doc-pages figure { margin: 0; max-width: 100%; scroll-margin-top: 90px; }
+@media (max-width: 1080px) { .doc-pages figure { scroll-margin-top: 130px; } }
+@media (max-width: 560px) { .doc-pages figure { scroll-margin-top: 195px; } }
 .doc-pages figure[hidden] { display: none; }
 .doc-pages img { display: block; max-width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 6px; background: #fff; }
 .doc-pages figcaption { font-size: 14px; color: var(--ink-2); margin-top: 6px; text-align: center; }

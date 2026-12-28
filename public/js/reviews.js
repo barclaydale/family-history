@@ -1,23 +1,21 @@
 /* Which wiki pages (people, stories, places) someone has checked and marked as verified.
-   New approvals are kept in this browser until they are exported; approvals already sent in
-   are in data/reviews.js, where everyone sees them. The newer of the two wins. */
+   New ones are in the family database (js/store.js); ones already dealt with are in data/reviews.js,
+   which visitors who are not signed in see too. The newer of the two wins. */
 (function () {
-  var FH = window.FH, KEY = "fh-reviews", memory = null;
+  var FH = window.FH, STORE = FH.store;
   var SENT = FH.reviewed || { approved: {}, notes: [] };
   var R = (FH.reviews = {});
   R.KINDS = { person: "Person", story: "Story", place: "Place" };
 
   R.load = function () {
-    var s = memory;
-    if (!s) try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) { /* private browsing */ }
-    s = s || {};
-    s.approved = s.approved || {};
-    return s;
+    var notes = STORE.all("note");
+    return { approved: STORE.all("approval"), notes: Object.keys(notes).map(function (k) { return notes[k]; }) };
   };
-  /* False when the browser will not keep it past this visit. */
+  /* False when nobody is signed in. */
   R.save = function (s) {
-    try { localStorage.setItem(KEY, JSON.stringify(s)); memory = null; return true; }
-    catch (e) { memory = s; return false; }
+    var notes = {};
+    s.notes.forEach(function (n) { notes[n.id] = n; });
+    return STORE.sync("approval", s.approved) && STORE.sync("note", notes);
   };
 
   /* ---------- the pages ---------- */
@@ -63,7 +61,7 @@
     var mine = R.load().approved[key], sent = SENT.approved[key];
     return mine && (!sent || mine.when >= sent.when) ? mine : sent;
   }
-  /* Notes from data/reviews.js, then the ones still in this browser. Newest first. */
+  /* Notes from data/reviews.js, then the ones waiting in the database. Newest first. */
   R.notes = function (key) {
     var sent = (SENT.notes || []).map(function (n) { return Object.assign({ sent: true }, n); }), known = {};
     sent.forEach(function (n) { known[n.id] = 1; });
@@ -113,10 +111,11 @@
         : st.status === "changed" ? "Approved on " + R.day(st.when) + ", but it has changed since. Please look again."
         : st.status === "updated" ? "This page has new information from a family note. See what changed below, then approve it if it is right."
         : "Is everything on this page right?") + (wait ? " " + wait + (wait === 1 ? " note is" : " notes are") + " waiting for an update." : "") + "</span></div>" +
-      '<form class="rv-do">' + (st.status === "verified"
+      (!STORE.canEdit() ? '<div class="rv-do"><div data-account="approve or add notes"></div><a href="approvals.html">All approvals</a></div>' : '<form class="rv-do">' + (st.status === "verified"
         ? '<button type="button" class="linkish" data-undo>Undo</button>' + (next ? '<a class="btn" href="' + next.href + '">Next page to check</a>' : "")
         : '<button type="submit" class="btn primary">Mark as verified</button>') +
-      '<a href="approvals.html">All approvals</a></form><p class="rv-note small" role="status">' + FH.esc(note || "") + "</p>";
+      '<a href="approvals.html">All approvals</a></form>') + '<p class="rv-note small" role="status">' + FH.esc(note || "") + "</p>";
+    STORE.draw();
   }
   document.addEventListener("DOMContentLoaded", function () {
     var kind = document.body.dataset.wiki, pg = kind && R.page(kind, FH.param("id"));
@@ -127,8 +126,8 @@
     head.parentNode.insertBefore(box, head.classList.contains("story-head") ? head.nextSibling : null);
     if (head.classList.contains("head-text")) head.parentNode.parentNode.insertBefore(box, head.parentNode.nextSibling);
     bar(box, pg);
-    document.addEventListener("fh-notes", function () { bar(box, pg); });
-    var lost = "This browser can’t keep this after you close the page. Export it from All approvals first.";
+    ["fh-notes", "fh-store"].forEach(function (e) { document.addEventListener(e, function () { bar(box, pg); }); });
+    var lost = "That was not saved. Please sign in again.";
     box.addEventListener("submit", function (e) {
       e.preventDefault();
       bar(box, pg, R.approve(pg) ? "" : lost);

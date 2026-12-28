@@ -25,6 +25,7 @@
 
   /* ---------- notes ---------- */
   function drawNotes() {
+    if ($("nt-list").querySelector(".rv-edit") && $("nt-list").contains(document.activeElement)) return; // someone is typing here
     var show = $("nt-show").value, kind = $("nt-kind").value, all = R.notes(), groups = {}, order = [];
     var open = all.filter(function (n) { return n.status === "open"; }).length;
     $("ap-open").textContent = all.length ? "(" + all.length + ")" : "";
@@ -36,8 +37,6 @@
       return '<section class="nt-page"><h3>' + (pg ? '<a href="' + pg.href + '">' + FH.esc(pg.title) + '</a> <span class="muted small">' + R.KINDS[pg.kind] + "</span>" : FH.esc(groups[k][0].title)) +
         "</h3><ul>" + groups[k].map(R.noteHtml).join("") + "</ul></section>";
     }).join("") || '<p class="empty">' + (all.length ? "No notes match." : "No notes yet.") + "</p>";
-    var s = R.load(), since = waiting(s).filter(function (n) { return !s.exported || (n.edited || n.when) > s.exported; }).length;
-    $("ap-since").textContent = since ? since + (since === 1 ? " note has" : " notes have") + " not been exported yet." : "";
   }
   function waiting() { return R.notes().filter(function (n) { return !n.sent; }); }
 
@@ -59,7 +58,6 @@
     a.download = "family-review.json";
     a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
-    s.exported = now; R.save(s); drawNotes();
     note.textContent = "Saved family-review.json with " + notes.length + (notes.length === 1 ? " note" : " notes") + " and " + approved.length + (approved.length === 1 ? " approval." : " approvals.");
   }
   function copyNotes() {
@@ -95,7 +93,7 @@
     var fromHash = function () { tab(location.hash === "#notes" ? "notes" : "pages"); };
     window.addEventListener("hashchange", fromHash);
     window.addEventListener("pageshow", drawAll); // also after the Back button, so a page just verified shows as done
-    window.addEventListener("storage", drawAll);
+    document.addEventListener("fh-store", drawAll);
     document.addEventListener("fh-notes", drawAll);
     fromHash(); drawAll();
   });

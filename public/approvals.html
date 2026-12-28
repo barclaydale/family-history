@@ -19,6 +19,7 @@
   <div class="page-head">
     <h1>Page approvals</h1>
     <p class="lede">Every person, story and place page, and whether someone has checked it. Open a page, read it, and press “Mark as verified” if everything on it is right. If something is wrong, highlight it and leave a note.</p>
+    <div data-account="approve pages and add notes" data-now></div>
   </div>
   <div class="ap-tabs" role="tablist" aria-label="Approvals">
     <button type="button" role="tab" id="tab-pages" aria-controls="panel-pages">Pages</button>
@@ -44,9 +45,9 @@
     <div id="nt-list"></div>
   </div>
   <section class="section ap-send">
-    <h2>Send to Claude</h2>
-    <p>Approvals and notes save in this browser as you go. Export them as one file and give it to Claude, which updates the site. <span id="ap-since"></span></p>
-    <p class="ap-buttons"><button type="button" class="btn primary" id="ap-export">Export approvals and notes</button><button type="button" class="btn" id="ap-copy">Copy notes as text</button></p>
+    <h2>Using these to update the site</h2>
+    <p>Approvals and notes are saved as you go. When you want the site updated, ask Claude to apply the new notes. There is no file to send.</p>
+    <p class="ap-buttons"><button type="button" class="btn" id="ap-export">Download a copy</button><button type="button" class="btn" id="ap-copy">Copy notes as text</button></p>
     <p class="muted small" id="ap-note" role="status"></p>
   </section>
 </main>
@@ -64,6 +65,7 @@
 <script src="js/ui.js"></script>
 <script src="js/names.js"></script>
 <script src="data/reviews.js"></script>
+<script src="js/store.js"></script>
 <script src="js/reviews.js"></script>
 <script src="js/notes.js"></script>
 <script src="js/approvals.js"></script>

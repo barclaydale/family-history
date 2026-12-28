@@ -1,11 +1,15 @@
 /* The Contradictions page: every "!" on the site as a question, with each side's documents linked.
-   Answers stay in this browser and are exported as a file. */
+   Answers are kept in the family database (js/store.js), so every device shows the same ones. */
 (function () {
-  var FH = window.FH, EV = FH.evidence, DOCS = FH.documents, KEY = "fh-family-questions", PICKS = "fh-family-picks";
+  var FH = window.FH, EV = FH.evidence, DOCS = FH.documents, STORE = FH.store;
   var TOPICS = ["Births and deaths", "Marriages", "Family and names", "Homes and places", "War service", "Work and the company", "Comet Club", "Photos", "Other"];
   var UNSURE = "Not sure", esc = FH.esc;
-  function read(k) { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } }
-  var notes = read(KEY), picks = read(PICKS);
+  var notes = {}, picks = {};
+  function read() {
+    var all = STORE.all("answer");
+    notes = {}; picks = {};
+    Object.keys(all).forEach(function (q) { if (all[q].pick) picks[q] = all[q].pick; if (all[q].text) notes[q] = all[q].text; });
+  }
 
   function docLink(d, slide) {
     if (Array.isArray(d)) { slide = d[1]; d = d[0]; }
@@ -81,16 +85,26 @@
 
     function count() {
       var n = FH.questions.filter(done).length;
-      $("progress").textContent = n ? n + " of " + FH.questions.length + " answered in this browser." : FH.questions.length + " to look at. Answer as many as you like.";
+      $("progress").textContent = n ? n + " of " + FH.questions.length + " answered." : FH.questions.length + " to look at. Answer as many as you like.";
     }
     function save(q) {
       count();
-      var b = list.querySelector('[data-clear="' + q + '"]');
-      b.hidden = !picks[q] && !(notes[q] || "").trim();
-      try { localStorage.setItem(KEY, JSON.stringify(notes)); localStorage.setItem(PICKS, JSON.stringify(picks)); }
-      catch (err) { note.textContent = "This browser can’t save answers. Export before you close the page."; }
+      list.querySelector('[data-clear="' + q + '"]').hidden = !picks[q] && !(notes[q] || "").trim();
+      var all = STORE.all("answer");
+      if (picks[q] || notes[q]) all[q] = { pick: picks[q] || null, text: notes[q] || "" }; else delete all[q];
+      STORE.sync("answer", all);
     }
-    count();
+    /* Shows what the database has, leaving alone a box someone is typing in. */
+    function fill() {
+      var can = STORE.canEdit();
+      read();
+      list.querySelectorAll("[data-pick]").forEach(function (i) { i.disabled = !can; i.checked = picks[i.dataset.pick] === i.value; });
+      list.querySelectorAll("[data-q]").forEach(function (t) { t.disabled = !can; if (t !== document.activeElement) t.value = notes[t.dataset.q] || ""; else notes[t.dataset.q] = t.value; });
+      list.querySelectorAll("[data-clear]").forEach(function (b) { b.hidden = !can || !picks[b.dataset.clear] && !(notes[b.dataset.clear] || "").trim(); });
+      count();
+    }
+    document.addEventListener("fh-store", fill);
+    fill();
     list.addEventListener("input", function (e) {
       var d = e.target.dataset;
       if (d.q) { notes[d.q] = e.target.value; save(d.q); } else if (d.pick) { picks[d.pick] = e.target.value; save(d.pick); }
@@ -108,7 +122,7 @@
       var out = FH.questions.filter(done).map(function (q) {
         return { id: q.id, question: q.q, choice: picks[q.id] || null, answer: (notes[q.id] || "").trim() };
       });
-      if (!out.length) { note.textContent = "Nothing to export yet. Answer at least one question first."; return; }
+      if (!out.length) { note.textContent = "Nothing to download yet. Answer at least one question first."; return; }
       var a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([JSON.stringify({ exported: new Date().toISOString(), answers: out }, null, 2)], { type: "application/json" }));
       a.download = "family-answers.json";

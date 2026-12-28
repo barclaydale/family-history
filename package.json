@@ -2,15 +2,19 @@
   "name": "family-history",
   "version": "1.0.0",
   "private": true,
-  "description": "Mueller family history: an interactive family tree, person wiki pages, and a playable map of where the family lived over time. Static site served by Next.js, gated by a shared family passphrase.",
+  "description": "Mueller family history: an interactive family tree, person wiki pages, and a playable map of where the family lived over time. Static site with a small API and a Neon database.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"
   },
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
+    "jose": "^6.3.1",
     "next": "16.2.10",
     "react": "19.2.4",
     "react-dom": "19.2.4"

@@ -1,6 +1,6 @@
 /* Notes on what is wrong. On a person, story or place page: highlight some words, choose Revise or
-   Incorrect, and say what should change. Notes wait in this browser until they are exported from
-   approvals.html; once dealt with, they come back in data/reviews.js with what the page said and what it says now. */
+   Incorrect, and say what should change. Notes wait in the family database, where
+   everyone signed in sees them; once dealt with, they come back in data/reviews.js with what the page said and what it says now. */
 (function () {
   var FH = window.FH, R = FH.reviews, SENT = (FH.reviewed || {}).notes || [];
   var KIND = { revise: "Revise", incorrect: "Incorrect" };
@@ -25,7 +25,7 @@
       '<p class="rv-text"><b>Note:</b> ' + FH.esc(n.note) + "</p>" +
       (n.reply ? '<p class="rv-text"><b>Reply' + (n.updated ? ", " + R.day(n.updated) : "") + ":</b> " + FH.esc(n.reply) + "</p>" : "") +
       '<p class="rv-acts">' + (n.quote || n.now ? '<button type="button" class="linkish" data-note-show>Show it on the page</button>' : "") +
-      (n.sent ? "" : '<button type="button" class="linkish" data-note-edit>Edit</button><button type="button" class="linkish" data-note-delete>Delete</button>') + "</p></li>";
+      (n.sent || !FH.store.canEdit() ? "" : '<button type="button" class="linkish" data-note-edit>Edit</button><button type="button" class="linkish" data-note-delete>Delete</button>') + "</p></li>";
   };
 
   function noteFor(el) {
@@ -140,14 +140,17 @@
   }
 
   /* ---------- the notes on this page ---------- */
-  var panel;
+  var panel, wanted = FH.param("note");
   function drawPanel() {
+    if (panel.querySelector(".rv-edit") && panel.contains(document.activeElement)) return; // someone is typing here
     var list = R.notes(here.key), fresh = list.some(function (n) { return R.isNews(here, n); }), open = panel.querySelector("details");
     var keepOpen = open ? open.open : fresh || list.some(function (n) { return n.id === FH.param("note"); });
-    panel.innerHTML = '<p class="rv-how"><span>See something wrong? Highlight the words and choose <b>Revise</b> or <b>Incorrect</b>.</span> <button type="button" class="linkish" data-whole>Add a note about the whole page</button></p>' +
+    panel.innerHTML = (FH.store.canEdit() ? '<p class="rv-how"><span>See something wrong? Highlight the words and choose <b>Revise</b> or <b>Incorrect</b>.</span> <button type="button" class="linkish" data-whole>Add a note about the whole page</button></p>' : "") +
       (list.length ? "<details" + (keepOpen ? " open" : "") + "><summary>" + "Notes and updates on this page (" + list.length + ")</summary><ul>" +
         list.map(R.noteHtml).join("") + "</ul></details>" : "") + '<p class="rv-note small" role="status"></p>';
     paintNotes();
+    var to = wanted && R.notes(here.key).filter(function (n) { return n.id === wanted; })[0];
+    if (to) { wanted = null; setTimeout(function () { showOnPage(to); }, 250); }
   }
 
   /* ---------- the popup ---------- */
@@ -194,8 +197,8 @@
     window.getSelection().removeAllRanges();
     var ok = R.saveNotes(function (list) { return list.concat(n); });
     var d = panel.querySelector("details"); if (d) d.open = true;
-    panel.querySelector(".rv-note").textContent = ok ? "" : "This browser can’t keep this note after you close the page. Export it from Approvals first.";
-    toast(ok ? "Note saved." : "Note saved for now. Export it before you close the page.");
+    panel.querySelector(".rv-note").textContent = ok ? "" : "That note was not saved. Please sign in again.";
+    toast(ok ? "Note saved." : "Note not saved. Please sign in again.");
   }
   function toast(text) {
     var t = document.createElement("p");
@@ -204,7 +207,7 @@
     setTimeout(function () { t.remove(); }, 6000);
   }
   function look() {
-    if (writing || mouse) return;
+    if (writing || mouse || !FH.store.canEdit()) return;
     var p = picked();
     if (p) start(p); else closePop();
   }
@@ -219,9 +222,7 @@
     bar.after(panel);
     drawPanel();
     document.addEventListener("fh-notes", drawPanel);
-    window.addEventListener("storage", drawPanel);
-    var wanted = R.notes(here.key).filter(function (n) { return n.id === FH.param("note"); })[0];
-    if (wanted) window.addEventListener("load", function () { setTimeout(function () { showOnPage(wanted); }, 250); });
+    document.addEventListener("fh-store", drawPanel);
 
     document.addEventListener("pointerdown", function (e) {
       mouse = e.pointerType === "mouse" && !(pop && pop.contains(e.target));

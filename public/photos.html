@@ -29,6 +29,7 @@
     </div>
     <p id="ph-none" class="empty" hidden></p>
 
+    <div data-account="fill in photo details" data-now></div>
     <div id="ph-photo">
       <section class="ph-view" id="ph-view" aria-label="Photo">
         <button type="button" class="ph-arrow" id="ph-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
@@ -88,7 +89,7 @@
             <p class="ph-hint" id="ph-new-hint" aria-live="polite"></p>
             <button type="button" class="btn" id="ph-own-switch"></button>
           </div>
-          <p class="ph-hint">Nothing on the computer changes yet. After you export your answers below and give them to Claude, the file gets its new name. If it is in a person’s folder or the inbox, it can also move to a better folder: by event or story first, then place, then person.</p>
+          <p class="ph-hint">Nothing on the computer changes yet. The file gets its new name when Claude applies your answers. If it is in a person’s folder or the inbox, it can also move to a better folder: by event or story first, then place, then person.</p>
         </section>
       </div>
 
@@ -101,11 +102,11 @@
     </div>
 
     <section class="card ph-send" aria-labelledby="ph-send-title">
-      <h2 id="ph-send-title">Send your answers to Claude</h2>
-      <p>Your answers save in this browser as you type. When you are ready, export them as one file and give that file to Claude, which updates the files on the computer and the website. You can keep going and export again any time.</p>
+      <h2 id="ph-send-title">Using your answers</h2>
+      <p>Your answers are saved as you type, and everyone signed in sees them. When you want the files and the website updated, plug in the family drive and ask Claude to apply the photo details. There is no file to send.</p>
       <p id="ph-since"></p>
       <form id="ph-export-form" novalidate>
-        <button type="submit" class="btn primary" id="ph-export">Export my answers</button>
+        <button type="submit" class="btn" id="ph-export">Download a copy</button>
       </form>
       <p id="ph-export-note" role="status"></p>
     </section>
@@ -122,6 +123,7 @@
 <script src="data/photo-list.js"></script>
 <script src="js/core.js"></script>
 <script src="js/ui.js"></script>
+<script src="js/store.js"></script>
 <script src="js/photos.js"></script>
 </body>
 </html>

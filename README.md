@@ -4,11 +4,9 @@ The home for the family history: an **interactive family tree**, a **wiki page f
 **stories** linked to the people and places they involve, and a **playable map** that runs the years
 forward and shows where everyone was.
 
-A static site (plain HTML/CSS/JS, in `public/`) served by **Next.js** on **Vercel**, gated behind a
-single shared family passphrase. Same shape as `honeymoon-research` and `fantasy-football-stats` in
-this folder — **minus the database**, since nothing here is collaboratively edited: the content lives
-in versioned data files, not in Postgres. If the site ever grows comments, corrections, or
-family-uploaded photos, that's when to add Postgres back (see *Where a database would go*, below).
+A static site (plain HTML/CSS/JS, in `public/`) on **Vercel**. The history itself lives in versioned data files. What the
+family adds (notes, approvals, answers to contradictions, photo details) lives in a free **Neon Postgres** database in the same
+Vercel account, so every device shows the same thing and nothing is kept in a browser. See *The family database*.
 
 | Page | What it does |
 |---|---|
@@ -21,9 +19,9 @@ family-uploaded photos, that's when to add Postgres back (see *Where a database 
 | `tags.html` | One subject and everything it connects. Not in the menu; the tags on each page link to it. |
 | `confidence.html` | How confidence works, and every point where sources disagree. |
 | `document.html` / `document.html?id=2351` | Every document behind the confidence levels, and one document to read, with where the site uses it. The "View document" links open these. |
-| `photos.html` | Archive photos that are missing a person, place, date or description, one large photo at a time with a form under it. Answers export as `photo-updates.json`. |
+| `photos.html` | Archive photos that are missing a person, place, date or description, one large photo at a time with a form under it. Answers save to the family database. |
 | `approvals.html` | Every person, story and place page and whether someone has verified it, the log of notes on what is wrong, and one export for both. |
-| `restructure.html` | Contradictions: every place the documents disagree, each side’s documents linked, with an export of the answers. |
+| `restructure.html` | Contradictions: every place the documents disagree, each side’s documents linked. Answers save to the family database. |
 
 Hovering or focusing any person's name shows a short biography (`js/names.js`, text in `data/names.js`).
 
@@ -62,48 +60,49 @@ disagree, the statement carries a note.
 ### What stays off the site
 
 Interview recordings, identity and service numbers, and contact details or health information about living
-people. Home movies stay in the archive too. **Check this before every commit: the passphrase protects the website, not this repository.**
+people. Home movies stay in the archive too. **Check this before every commit: the website and this repository are both public.**
 
-## Deploy on Vercel (one-time setup)
+## The family database
 
-1. **Import the repo.** Vercel dashboard → **Add New → Project** → select `family-history`. The
-   framework preset should auto-detect as **Next.js** — if the project was imported back when this
-   repo was just a README, it may say "Other"; fix it under **Settings → General → Build and
-   Deployment**.
-2. **Set the passphrase.** Project → **Settings → Environment Variables** → add **`FAMILY_CODE`**
-   with whatever passphrase the family will use. Add it to **Production, Preview, and Development**.
-   Anyone with the link *and* this passphrase can read the archive; everyone else gets the sign-in
-   page.
-3. **Deploy.** The first deploy runs automatically on import. If you added `FAMILY_CODE` after that
-   first deploy, hit **Redeploy** — environment variables only apply to new deployments.
+Anyone can read the site. Only people on the approved list can see or save notes, approvals, answers and photo details, after signing in with Google.
 
-There's no database to attach and no cron to configure, so that's the whole setup.
+| File | What it does |
+|---|---|
+| `public/js/store.js` | The only code that talks to the database. Pages read with `FH.store.all(kind)` and save with `FH.store.sync(kind, map)`. It checks for changes every 4 seconds while someone is using the page. |
+| `api/data.mjs` | Reads and saves. Every request checks who is signed in. |
+| `api/session.mjs` | Checks the Google sign-in and starts or ends the session cookie. |
+| `db/schema.sql` | `entries` holds the current version of each thing; `history` keeps every version ever saved, so an overwritten answer can be found. |
 
-**If `FAMILY_CODE` isn't set**, every request redirects to the sign-in page and every passphrase is
-rejected — the site fails closed, on purpose. The sign-in page says so rather than letting people
-guess.
+**Settings** (Vercel → family-history → Settings → Environment Variables; redeploy after a change):
 
-### How the gate works
+- `DATABASE_URL`: set by Vercel when the database `family-history-db` was connected (Storage tab, Neon, Free plan).
+- `SESSION_SECRET`: a long random string. Changing it signs everyone out.
+- `GOOGLE_CLIENT_ID`: from Google Cloud → APIs & Services → Credentials → OAuth client ID, type *Web application*, with
+  `https://family-history-sigma.vercel.app` under *Authorized JavaScript origins*. No client secret is needed. The consent screen must be published.
+- `ALLOWED_EMAILS`: who may sign in, separated by commas. Taking an address off signs that person out.
 
-`src/middleware.ts` checks a cookie on every request — pages, data files, photos, everything except
-the sign-in page itself and the login endpoint. `src/app/api/login/route.ts` sets that cookie after a
-correct passphrase; `/api/logout` clears it (the "Sign out" link in the footer). The cookie holds a
-SHA-256 hash of the passphrase, never the passphrase itself, and is `httpOnly` + `secure` in
-production. It's Web Crypto rather than `node:crypto` because middleware runs on the Edge runtime,
-where the Node built-ins aren't available.
+The Vercel project must keep the framework preset "Other". The passphrase gate in `src/` belongs to the Next.js preset and is not running.
 
-It's one shared passphrase, not accounts — appropriate for a family archive, but worth knowing: it
-keeps the record off the public web, and it is not a permission system. Everyone who gets in sees
-everything, including pages for living relatives.
+### Reading what the family saved
+
+```
+npx vercel env pull .env.local
+node --env-file=.env.local scripts/get-saved.mjs archive-log/saved
+```
+
+This writes `family-answers.json`, `family-review.json` and `photo-updates.json`, holding only what has not been applied yet, and changes
+nothing. Apply them as described below. The "Download a copy" buttons on the site make the same files.
+Keep them in `archive-log/`, which is never pushed: notes can mention living people.
 
 ## Run it locally
 
 ```
 npm install
-FAMILY_CODE=whatever npm run dev     # http://localhost:3000, sign in with "whatever"
+npx vercel env pull .env.local
+node --env-file=.env.local scripts/dev.mjs     # http://localhost:3000
 ```
 
-Without `FAMILY_CODE` set, you'll be stuck at the sign-in page — that's the gate working.
+This uses the real database. To sign in, `http://localhost:3000` must also be an authorized origin of the Google client.
 
 ## Adding to the record
 
@@ -128,7 +127,7 @@ which are allowed to.
 
 ### Applying `family-answers.json`
 
-The Contradictions page exports it: `choice` is the side picked and `answer` is anything typed. For each answer, correct every place
+It comes from the database (see *Reading what the family saved*): `choice` is the side picked and `answer` is anything typed. For each answer, correct every place
 that states the fact (`people.js` holds the dates). Move the statement's `c` and `q` to `r` with `"rk":"answered"`, saying what the family
 confirmed and what the other documents say. Add the answer as a source, `[null, "mention", "Family: ...", "family-research", "memory"]`,
 then move the question from `questions` to `answered`. Leave "not sure" answers open. If an answer goes against a stronger
@@ -176,11 +175,3 @@ documents, medical care or undressed children.
 - Generations 3 and 4 are fullest along the EH Mueller line.
 - Home movies are on the drive but not on the site.
 - Living relatives have dates and family links only, deliberately.
-
-### Where a database would go
-
-If the family should be able to *contribute* — corrections, comments on photos, "that's actually
-Aunt Eileen," uploaded scans — that's the point where this needs Postgres, and the pattern to copy is
-`honeymoon-research` in this folder: Vercel → Storage → Create Database → Postgres (Neon) → Connect
-to Project, Prisma schema, one API route. Until then, data files in git are a better archive: they
-diff, they review, and they can't be silently overwritten.

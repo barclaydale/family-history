@@ -32,8 +32,7 @@
 
   function footer() {
     return '<div class="bar"><span>Compiled from <i>Mueller History in Milwaukee &amp; Waukesha ' +
-      "Counties</i> (v.1) and the family archive. <a href=\"confidence.html\">How sure are we?</a></span>" +
-      '<span><button type="button" class="linkish" id="sign-out">Sign out</button></span></div>';
+      "Counties</i> (v.1) and the family archive. <a href=\"confidence.html\">How sure are we?</a></span></div>";
   }
 
   document.addEventListener("DOMContentLoaded", function () {
@@ -41,11 +40,6 @@
     if (h) h.innerHTML = header();
     var f = document.getElementById("site-footer");
     if (f) { f.className = "site-footer"; f.innerHTML = footer(); }
-
-    document.addEventListener("click", function (e) {
-      if (!e.target.closest("#sign-out")) return;
-      fetch("/api/logout", { method: "POST" }).then(function () { location.href = "/login.html"; });
-    });
   });
 
   /* Shared person search — used by the tree page and the all-people page. */

@@ -289,3 +289,6 @@ input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible
 .other-names .went-by b { font-weight: 600; color: var(--accent); }
 
 .settled { background: var(--paper-3); padding: 8px 10px; border-radius: 6px; }
+.account { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; min-height: 40px; }
+.account p { margin: 0; }
+.locked { opacity: .6; }

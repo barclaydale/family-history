@@ -1,9 +1,9 @@
 /* "Photo details": one archive photo at a time, large, with a form below it for whatever is missing.
-   Reads data/photo-list.js. Answers stay in this browser (localStorage "fh-photos") until the list itself
-   has them; the export file is what changes the real files and the site.
+   Reads data/photo-list.js. Answers are kept in the family database (js/store.js) until the list itself
+   has them; applying them (see README.md) is what changes the real files and the site.
    Parts, in order: small helpers, names, what is stored, the pickers, the page, export. */
 (function () {
-  var FH = window.FH, KEY = "fh-photos", ROWS = FH.photoList || [];
+  var FH = window.FH, STORE = FH.store, ROWS = FH.photoList || [];
   var MAX_NAME = 120, MAX_PATH = 200; /* folder + name; leaves room for the drive and parent folders in Windows' 260 */
   var NOBODY = "no-people", UNKNOWN = "Someone in this photo is not named yet.";
   var FIELDS = ["people", "places", "date", "desc", "tags", "check"];
@@ -151,42 +151,36 @@
   }
 
   /* ---------- what is stored ----------
-     { photos: { n: { people, places, date, desc, tags, check, dateText, unknown, note, own, newName, when, rec } }, exported, last }
+     { photos: { n: { people, places, date, desc, tags, check, dateText, unknown, note, own, newName, when, rec } }, last }
      Only the fields that differ from the list are there. `rec` keeps the file's name, folders and old values, so
      an answer can still be exported if a newer list no longer has that photo. */
-  var S = { list: [], at: 0, row: null, nobody: false, unknown: false, own: null, broken: false }, byN = {}, pickers = {}, choices = {}, labels;
+  var S = { list: [], at: 0, row: null, nobody: false, unknown: false, own: null }, byN = {}, pickers = {}, choices = {}, labels;
   ROWS.forEach(function (r) { byN[r.n] = r; });
 
   function readStore() {
-    var raw = null, s = null;
-    try { raw = localStorage.getItem(KEY); } catch (e) { S.broken = true; }
-    try { s = JSON.parse(raw); } catch (e) { try { localStorage.setItem(KEY + "-damaged", raw); } catch (e2) { /* nothing more we can do */ } }
-    s = s && typeof s === "object" ? s : {};
-    s.photos = s.photos || {};
+    var s = { photos: STORE.all("photo"), last: S.store && S.store.last };
+    dropLanded(s);
     return s;
   }
-  /* Runs fn on the newest copy (another tab may have saved since) and keeps the result. */
+  /* Runs fn on the newest copy (another device may have saved since) and keeps the result. */
   function store(fn) {
-    if (!S.broken) S.store = readStore();
+    S.store = readStore();
+    var was = JSON.parse(JSON.stringify(S.store.photos));
     fn(S.store);
-    try { localStorage.setItem(KEY, JSON.stringify(S.store)); S.broken = false; } catch (e) { S.broken = true; }
-    return !S.broken;
+    return STORE.sync("photo", S.store.photos, was);
   }
-  /* Forget answers the list has caught up with. */
-  function dropLanded() {
-    if (!ROWS.length) return;
-    store(function (s) {
+  /* Leave out answers the list has caught up with. They stay in the database. */
+  function dropLanded(s) {
       Object.keys(s.photos).forEach(function (n) {
-        var d = s.photos[n], r = byN[n], sent = !!s.exported && s.exported >= d.when, landed = 0;
-        if (!r) { if (sent) delete s.photos[n]; return; }
+        var d = s.photos[n], r = byN[n], landed = 0;
+        if (!r) { delete s.photos[n]; return; }
         if (r.upd && d.when <= r.upd) { delete s.photos[n]; return; }   // already applied to the archive
         FIELDS.forEach(function (k) { if (k in d && same(k, d[k], r[k])) { delete d[k]; landed++; } });
         if (d.own != null && d.newName === r.name) { delete d.own; landed++; }
         if (d.unknown && r.check.indexOf(UNKNOWN) >= 0) { delete d.unknown; landed++; }
         var left = FIELDS.some(function (k) { return k in d; });
-        if (!left && landed && sent || !left && !d.note && !d.dateText && !d.unknown && d.own == null) delete s.photos[n];
+        if (!left && landed && !d.note || !left && !d.note && !d.dateText && !d.unknown && d.own == null) delete s.photos[n];
       });
-    });
   }
 
   function draft(r) { return S.store.photos[r.n] || null; }
@@ -326,7 +320,7 @@
     });
     pickers[key] = P;
   }
-  function commitAll() { if (S.row) ["people", "places", "tags"].forEach(function (k) { pickers[k].commit(); }); }
+  function commitAll() { if (S.row && STORE.canEdit()) ["people", "places", "tags"].forEach(function (k) { pickers[k].commit(); }); }
 
   /* ---------- the page ---------- */
   /* What the form says that the list does not. */
@@ -347,7 +341,7 @@
   /* Runs after every edit: saves it and brings everything on the page up to date. */
   function changed() {
     var r = S.row, d = readForm();
-    if (!r) return;
+    if (!r || !STORE.canEdit()) return;
     var bare = function (x) { return JSON.stringify(FIELDS.concat(["dateText", "unknown", "note", "own"]).map(function (k) { return x && k in x ? x[k] : null; })); };
     if (bare(d) !== bare(draft(r))) {
       S.undone = null;
@@ -369,15 +363,12 @@
     var r = S.row, all = Object.keys(S.store.photos), i;
     for (i = 0; i < SHOW.length; i++) say($("show").options[i], SHOW[i][1] + " (" + ROWS.filter(SHOW[i][2]).length + ")");
     say($("progress"), all.length ? all.length + " filled in so far" : "");
-    var since = all.filter(function (n) { return !S.store.exported || S.store.photos[n].when > S.store.exported; }).length;
-    say($("since"), !all.length ? "Nothing filled in yet." : !S.store.exported ? count(all.length, "photo", "photos") + " filled in, not exported yet." :
-      since ? count(since, "photo", "photos") + " filled in or changed since your last export." : "Everything you filled in has been exported.");
+    say($("since"), all.length ? count(all.length, "photo", "photos") + " filled in and waiting to be applied." : "Nothing filled in yet.");
     document.querySelectorAll(".ph-saved").forEach(function (el) {
-      el.classList.toggle("bad", S.broken);
-      say(el, S.broken ? "Not saved in this browser" : r && draft(r) ? "Saved in this browser" : "");
+      el.classList.toggle("bad", /^Not/.test(STORE.saving));
+      say(el, STORE.saving || (r && draft(r) ? "Saved" : ""));
     });
-    $("alert").hidden = !S.broken;
-    if (S.broken) say($("alert"), "This browser cannot save your answers. They will be gone when you close this page, so please export them at the bottom before you leave.");
+    [$("form"), document.querySelector(".ph-file"), $("reset")].forEach(function (el) { el.inert = !STORE.canEdit(); el.classList.toggle("locked", !STORE.canEdit()); });
     if (!r) return;
 
     var g = gaps(r), d = draft(r) || {}, words = { people: "people", unknown: "some of the people", places: "place", date: "date", desc: "what it shows", tags: "tags" };
@@ -437,7 +428,8 @@
     img.src = r.src;
     if (img.complete && img.naturalWidth) fit();
     [i + 1, i - 1].forEach(function (k) { if (S.list[k]) new Image().src = S.list[k].src; });
-    store(function (s) { s.last = { show: $("show").value, n: r.n }; });
+    S.store.last = { n: r.n };
+    history.replaceState(null, "", "?show=" + $("show").value + "&photo=" + r.n); /* so a reload or a bookmark comes back here */
   }
   /* As large as the space allows, but never more than twice its own size. */
   function fit() {
@@ -478,21 +470,20 @@
   }
   function exportAll() {
     commitAll();
-    if (!Object.keys(S.store.photos).length) { $("export-note").textContent = "There is nothing to export yet. Fill in a photo first."; return; }
+    if (!Object.keys(S.store.photos).length) { $("export-note").textContent = "There is nothing to download yet. Fill in a photo first."; return; }
     var at = new Date().toISOString();
     store(function (s) {
       Object.keys(s.photos).forEach(function (n) { /* the list may have changed since these names were worked out */
         var d = s.photos[n], r = byN[n], x = r ? nameFor(r, d).name : d.newName;
         if (r && x === r.name) delete d.newName; else if (x) d.newName = x;
       });
-      s.exported = at;
     });
     var photos = Object.keys(S.store.photos).map(record), a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([JSON.stringify({ kind: "mueller-photo-updates", exported: at, photos: photos }, null, 2)], { type: "application/json" }));
     a.download = "photo-updates.json";
     a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
-    $("export-note").textContent = "Saved photo-updates.json with " + count(photos.length, "photo", "photos") + ". Look for it in your Downloads folder and give it to Claude, which updates the files on the computer and the website.";
+    $("export-note").textContent = "Saved photo-updates.json with " + count(photos.length, "photo", "photos") + ". Look for it in your Downloads folder.";
     refresh();
   }
 
@@ -502,10 +493,9 @@
     labels = learnLabels(ROWS);
     makeChoices();
     document.querySelectorAll("[data-pick]").forEach(makePicker);
-    dropLanded();
     SHOW.forEach(function (s) { $("show").add(new Option(s[1], s[0])); });
     $("work").hidden = false;
-    var last = S.store.last || {}, wait;
+    var last = { show: FH.param("show"), n: FH.param("photo") }, wait, fresh = true;
     if (SHOW.some(function (s) { return s[0] === last.show; })) $("show").value = last.show;
     relist(last.n);
 
@@ -564,12 +554,12 @@
     });
     $("export-form").addEventListener("submit", function (e) { e.preventDefault(); exportAll(); });
 
-    window.addEventListener("storage", function (e) {
-      if (e.key !== KEY || S.broken) return;
+    document.addEventListener("fh-saving", refresh);
+    document.addEventListener("fh-store", function () {
       S.store = readStore();
+      if (fresh && STORE.canEdit()) { fresh = false; return relist(FH.param("photo")); } /* the line-up depends on what is already filled in */
       if (S.row && !document.activeElement.closest("#ph-form, .ph-file")) fill(); else refresh();
     });
     window.addEventListener("pagehide", commitAll);
-    window.addEventListener("beforeunload", function (e) { if (S.broken && Object.keys(S.store.photos).length) { e.preventDefault(); e.returnValue = ""; } });
   });
 })();

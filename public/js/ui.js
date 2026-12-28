@@ -9,6 +9,7 @@
     { href: "places.html", label: "Places", page: "places" },
     { href: "people.html", label: "All people", page: "people" },
     { href: "tags.html", label: "Tags", page: "tags" },
+    { href: "name-photos.html", label: "Name photos", page: "name-photos" },
     { href: "archive-plan.html", label: "Archive plan", page: "plan" },
     { href: "restructure.html", label: "Review changes", page: "review" },
   ];

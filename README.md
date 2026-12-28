@@ -21,7 +21,7 @@ family-uploaded photos, that's when to add Postgres back (see *Where a database 
 | `tags.html` | Subjects from the archive, and the people, stories and places each one connects. |
 | `confidence.html` | How confidence works, and every point where sources disagree. |
 | `name-photos.html` | Says who is in the archive's photos, and names and tags them, one at a time. Works on the archive folder on the user's own computer (Chrome or Edge); nothing is uploaded. |
-| `approvals.html` | Every person, story and place page and whether someone has verified it, with an export. |
+| `approvals.html` | Every person, story and place page and whether someone has verified it, the log of notes on what is wrong, and one export for both. |
 | `archive-plan.html` | How the archive is organized and what is left to do. |
 | `restructure.html` | Open questions for the family, with an export of the answers. |
 
@@ -42,7 +42,7 @@ drive of about 5,700 files that is **not** in this repo. The site never reads ei
 | `photos.js` | Captions and who is pictured; files are in `public/photos/` |
 | `tags.js` | Archive subjects for each person, story and place |
 | `questions.js` | Open questions for the family |
-| `reviews.js` | Pages the family has verified, copied from the `family-review.json` they export. A page asks to be verified again when its words change (`js/reviews.js`). |
+| `reviews.js` | Pages the family has verified and notes that have been dealt with, from the `family-review.json` they export |
 
 ### Confidence
 
@@ -116,6 +116,24 @@ Group presence records ("the family summered here, 1902–1925") don't need per-
 `FH.clampToLife` in `public/js/core.js` trims every record to each person's own lifespan, so a child
 born in 1921 never appears on the map in 1902, and nobody shows up after they died — except burials,
 which are allowed to.
+
+### Applying a review file
+
+On any person, story or place page, highlighting words offers **Revise** and **Incorrect** and a box for a note
+(`js/notes.js`). Notes and approvals stay in that browser until someone exports `family-review.json` from
+`approvals.html`. To apply one:
+
+1. For each entry in `notes`, find the words in `quote` (with `context` and `section` around them) in the data files,
+   check the note against the sources, and correct every place that says the same thing. The note is itself a source:
+   `[null, "mention", "...", "<name>-memory", "memory"]`, unless it points to a record.
+2. Copy the note into `notes` in `data/reviews.js`, keeping its `id`, `page` and `quote`, and add `status`
+   (`"updated"`, `"kept"` or `"question"`), `was` and `now` (the exact words on the page, for `"updated"`), `reply`
+   (one sentence: what changed and why) and `updated` (the time, as an ISO date).
+3. Copy each entry in `approved` into `approved` in `data/reviews.js` as `"page": { by, when, print }`, unless it is `withdrawn`.
+   Keep `print` as it is: a page whose words have changed since will ask to be verified again.
+
+This file is public. Leave out anything in a note about living people's health, addresses or contact details.
+The page then shows the note, what it said and what it says now, and asks for another look.
 
 ## What's not here yet
 

@@ -23,3 +23,49 @@
 .ap-list .title { font-weight: 500; font-size: 16px; }
 .ap-list .sub { display: block; font-size: 13.5px; color: var(--ink-2); }
 @media (max-width: 560px) { .ap-list li { flex-direction: column; align-items: flex-start; } .ap-list li > div:last-child { text-align: left; } .ap-list li > div:last-child .sub { display: inline; margin-left: 8px; } }
+
+/* ---------- notes ---------- */
+::highlight(fh-open) { background: #ffe3a3; }
+::highlight(fh-new) { background: #d3ead0; }
+::highlight(fh-now) { background: #ffc95c; }
+.rv-badge.updated { background: #fff0c9; color: #6d4a00; }
+.rv-notes { font-size: 15px; margin: 8px 0 4px; }
+.rv-how { margin: 0 0 6px; color: var(--ink-2); font-size: 14px; }
+.rv-notes summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+.rv-notes ul, .nt-page ul { list-style: none; margin: 0; padding: 0; }
+.rv-item { border: 1px solid var(--rule); border-radius: var(--radius); background: #fff; padding: 12px 14px; margin: 0 0 10px; overflow-wrap: anywhere; }
+.rv-item p { margin: 0 0 8px; }
+.rv-top { display: flex; flex-wrap: wrap; gap: 5px 10px; align-items: center; }
+.rv-kind { font-weight: 600; font-size: 13px; padding: 2px 9px; border-radius: 999px; background: #e8edf3; color: #2d4a68; }
+.rv-kind.incorrect { background: #fbe3dc; color: #8c2f16; }
+.rv-status { font-weight: 600; font-size: 13.5px; }
+.rv-status.updated { color: #2f5a36; }
+.rv-item blockquote, .rv-pop blockquote { margin: 0 0 8px; padding: 6px 12px; border-left: 3px solid #e0b34c; background: #fff9ea; }
+.rv-item dl { margin: 0 0 8px; }
+.rv-item dt { font-weight: 600; font-size: 13px; color: var(--ink-2); }
+.rv-item dd { margin: 0 0 7px; padding: 6px 12px; border-left: 3px solid var(--rule-strong); background: var(--paper-2); }
+.rv-item dd.now { border-color: #6c9c6c; background: #edf5eb; }
+.rv-text { white-space: pre-wrap; }
+.rv-item .rv-acts { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; }
+.rv-acts[hidden] { display: none !important; }
+.rv-edit label, .rv-pop label { display: block; font-weight: 600; font-size: 14.5px; margin: 6px 0 4px; }
+.rv-edit textarea, .rv-pop textarea { display: block; width: 100%; font: inherit; font-size: 16px; line-height: 1.45; padding: 9px 11px; border: 1px solid var(--rule-strong); border-radius: 8px; background: #fff; color: var(--ink); resize: vertical; margin-bottom: 9px; }
+.rv-edit textarea:focus-visible, .rv-pop textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.rv-edit .btn { margin-right: 8px; }
+.rv-pop { position: absolute; z-index: 1300; background: #fff; border: 1px solid var(--rule-strong); border-radius: var(--radius); box-shadow: 0 8px 30px rgba(60, 46, 30, .28); padding: 9px; font-size: 15px; }
+.rv-pop.writing { width: min(460px, calc(100vw - 16px)); padding: 14px; max-height: calc(100vh - 16px); overflow: auto; }
+.rv-pop blockquote { max-height: 110px; overflow: auto; margin-top: 10px; font-size: 14.5px; }
+.rv-pop input { width: 100%; min-height: 40px; margin-bottom: 9px; font-size: 16px; }
+.rv-choose { display: flex; gap: 8px; }
+.rv-pop .btn { min-height: 42px; font-size: 15px; justify-content: center; }
+.rv-pop [aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.rv-pop .rv-note { margin-bottom: 8px; }
+.rv-toast { position: fixed; z-index: 1300; left: 50%; bottom: 20px; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 24px); margin: 0; padding: 12px 18px; border-radius: 10px; background: #2f2a24; color: #fff; font-size: 15px; }
+.rv-toast a { color: #ffe3a3; margin-left: 8px; }
+.ap-tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--rule-strong); margin: 18px 0; }
+.ap-tabs button { font: inherit; font-weight: 600; font-size: 16px; padding: 10px 18px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--ink-2); cursor: pointer; }
+.ap-tabs button[aria-selected="true"] { color: var(--accent); border-color: var(--accent); }
+.nt-page { margin: 0 0 22px; }
+.nt-page h3 { font-size: 18px; margin-bottom: 8px; }
+.ap-send { margin-top: 32px; }
+.ap-buttons { display: flex; flex-wrap: wrap; gap: 10px; }

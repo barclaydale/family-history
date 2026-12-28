@@ -3,7 +3,7 @@
    are in data/reviews.js, where everyone sees them. The newer of the two wins. */
 (function () {
   var FH = window.FH, KEY = "fh-reviews", memory = null;
-  var SENT = FH.reviewed || { approved: {} };
+  var SENT = FH.reviewed || { approved: {}, notes: [] };
   var R = (FH.reviews = {});
   R.KINDS = { person: "Person", story: "Story", place: "Place" };
 
@@ -63,10 +63,26 @@
     var mine = R.load().approved[key], sent = SENT.approved[key];
     return mine && (!sent || mine.when >= sent.when) ? mine : sent;
   }
-  /* status: "waiting", "verified" or "changed" (approved once, but the page says something new) */
+  /* Notes from data/reviews.js, then the ones still in this browser. Newest first. */
+  R.notes = function (key) {
+    var sent = (SENT.notes || []).map(function (n) { return Object.assign({ sent: true }, n); }), known = {};
+    sent.forEach(function (n) { known[n.id] = 1; });
+    return sent.concat((R.load().notes || []).filter(function (n) { return !known[n.id]; }).map(function (n) { return Object.assign({ status: "open" }, n); }))
+      .filter(function (n) { return !key || n.page === key; }).sort(function (a, b) { return a.when < b.when ? 1 : -1; });
+  };
+  /* An answered note nobody has approved the page since. */
+  R.isNews = function (pg, n) {
+    var a = newest(pg.key);
+    return !!n.updated && !(a && !a.off && a.when >= n.updated);
+  };
+  R.pageOf = function (key) { var i = key.indexOf(":"); return R.page(key.slice(0, i), key.slice(i + 1)); };
+  /* status: "waiting", "verified", "changed" (approved once, but the page says something new)
+     or "updated" (someone's note was answered and the page needs another look) */
   R.state = function (pg) {
     var a = newest(pg.key);
+    if (R.notes(pg.key).some(function (n) { return R.isNews(pg, n); })) return { status: "updated" };
     if (!a || a.off) return { status: "waiting" };
+    if (R.notes(pg.key).some(function (n) { return n.status === "open" && n.when > a.when; })) return { status: "waiting" }; // someone found a problem since
     return { status: a.print === R.print(pg) ? "verified" : "changed", by: a.by, when: a.when };
   };
   R.approve = function (pg, name) {
@@ -82,12 +98,12 @@
     return R.save(s);
   };
   R.day = function (iso) { return new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }); };
-  R.LABEL = { waiting: "Needs approval", changed: "Changed since it was approved", verified: "Verified" };
+  R.LABEL = { waiting: "Needs approval", changed: "Changed since it was approved", updated: "Updated for your review", verified: "Verified" };
   R.badge = function (st) { return '<span class="rv-badge ' + st.status + '">' + R.LABEL[st.status] + "</span>"; };
 
   /* ---------- the bar on each wiki page ---------- */
   function bar(box, pg, note) {
-    var st = R.state(pg), name = R.load().name, next = null;
+    var st = R.state(pg), name = R.load().name, next = null, wait = R.notes(pg.key).filter(function (n) { return n.status === "open"; }).length;
     if (st.status === "verified") {
       var all = R.pages(), at = all.map(function (p) { return p.key; }).indexOf(pg.key);
       next = all.slice(at + 1).concat(all.slice(0, at)).filter(function (p) { return R.state(p).status !== "verified"; })[0];
@@ -96,7 +112,8 @@
     box.innerHTML = '<div class="rv-say">' + R.badge(st) + "<span>" +
       (st.status === "verified" ? "Checked by " + FH.esc(st.by) + " on " + R.day(st.when) + "."
         : st.status === "changed" ? FH.esc(st.by) + " approved this on " + R.day(st.when) + ", and it has changed since. Please look again."
-        : "Is everything on this page right?") + "</span></div>" +
+        : st.status === "updated" ? "This page has new information from a family note. See what changed below, then approve it if it is right."
+        : "Is everything on this page right?") + (wait ? " " + wait + (wait === 1 ? " note is" : " notes are") + " waiting for an update." : "") + "</span></div>" +
       '<form class="rv-do">' + (st.status === "verified"
         ? '<button type="button" class="linkish" data-undo>Undo</button>' + (next ? '<a class="btn" href="' + next.href + '">Next page to check</a>' : "")
         : (name ? "" : '<label for="rv-name">Your name</label><input type="text" id="rv-name" autocomplete="given-name" maxlength="40">') +
@@ -112,6 +129,7 @@
     head.parentNode.insertBefore(box, head.classList.contains("story-head") ? head.nextSibling : null);
     if (head.classList.contains("head-text")) head.parentNode.parentNode.insertBefore(box, head.parentNode.nextSibling);
     bar(box, pg);
+    document.addEventListener("fh-notes", function () { bar(box, pg); });
     var lost = "This browser can’t keep this after you close the page. Export it from All approvals first.";
     box.addEventListener("submit", function (e) {
       e.preventDefault();

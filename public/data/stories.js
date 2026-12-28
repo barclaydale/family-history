@@ -818,6 +818,7 @@ window.FH.stories = [
    },
    "julius-mueller-sr": {
     "src": [
+[2118,"proof","Watchman, aged 50; cause: organic disease of heart, two or three years","julius-death-1886","record"],
      [
       "deck",
       "mention",

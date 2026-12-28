@@ -8,8 +8,7 @@
     { href: "map.html", label: "Map", page: "map" },
     { href: "places.html", label: "Places", page: "places" },
     { href: "people.html", label: "All people", page: "people" },
-    { href: "tags.html", label: "Tags", page: "tags" },
-    { href: "name-photos.html", label: "Name photos", page: "name-photos" },
+    { href: "photos.html", label: "Photo details", page: "photos" },
     { href: "approvals.html", label: "Approvals", page: "approvals" },
     { href: "restructure.html", label: "Review changes", page: "review" },
   ];

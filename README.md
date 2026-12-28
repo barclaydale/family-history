@@ -18,9 +18,9 @@ family-uploaded photos, that's when to add Postgres back (see *Where a database 
 | `places.html` / `place.html?id=mueller-farm` | Every place: who was there, when, and how sure we are. |
 | `map.html` | The playable map. Press play and the year advances. |
 | `people.html` | Everyone in one sortable, filterable table. |
-| `tags.html` | Subjects from the archive, and the people, stories and places each one connects. |
+| `tags.html` | One subject and everything it connects. Not in the menu; the tags on each page link to it. |
 | `confidence.html` | How confidence works, and every point where sources disagree. |
-| `name-photos.html` | Says who is in the archive's photos, and names and tags them, one at a time. Works on the archive folder on the user's own computer (Chrome or Edge); nothing is uploaded. |
+| `photos.html` | Archive photos that are missing a person, place, date or description, one large photo at a time with a form under it. Answers export as `photo-updates.json`. |
 | `approvals.html` | Every person, story and place page and whether someone has verified it, the log of notes on what is wrong, and one export for both. |
 | `restructure.html` | Open questions for the family, with an export of the answers. |
 
@@ -41,6 +41,7 @@ drive of about 5,700 files that is **not** in this repo. The site never reads ei
 | `photos.js` | Captions and who is pictured; files are in `public/photos/` |
 | `tags.js` | Archive subjects for each person, story and place |
 | `questions.js` | Open questions for the family |
+| `photo-list.js` | The photos on `photos.html`: catalog details, and each file's name and folder before and now. Pictures are in `public/photos/list/`, by file number. |
 | `reviews.js` | Pages the family has verified and notes that have been dealt with, from the `family-review.json` they export |
 
 ### Confidence
@@ -133,6 +134,13 @@ On any person, story or place page, highlighting words offers **Revise** and **I
 
 This file is public. Leave out anything in a note about living people's health, addresses or contact details.
 The page then shows the note, what it said and what it says now, and asks for another look.
+
+### Applying photo updates
+
+`photo-updates.json` changes two things: the archive on the drive (the catalog, the file names and the permanent change
+log) and `data/photo-list.js`. The script for both is `archive-log/site-build/apply_photo_updates.py`, kept out of this repo.
+It shows its plan first and writes only with `--apply`. Only photos from before 1970 are listed. Leave out
+anything showing private documents, medical care or undressed children.
 
 ## What's not here yet
 

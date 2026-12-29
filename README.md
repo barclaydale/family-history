@@ -31,8 +31,8 @@ Hovering or focusing any person's name shows a short biography (`js/names.js`, t
 
 ## The content
 
-The history comes from two places: the 84-slide deck in `knowledge/`, and the family archive, a private
-drive of about 5,700 files that is **not** in this repo. The site never reads either at runtime.
+The history comes from two places: the family's 84-slide deck, and the family archive, a private
+drive of about 5,700 files. Neither is in this repo. The site never reads either at runtime.
 
 | File in `public/data/` | Holds |
 |---|---|
@@ -88,7 +88,9 @@ Anyone can read the site. Seeing or saving notes, approvals, answers and photo d
 - `SESSION_SECRET`: a long random string. Changing it signs everyone out.
 - `FAMILY_CODE`: the shared code. Capitals, spaces and dashes don't matter. Changing it signs every device out.
 
-The Vercel project must keep the framework preset "Other". The passphrase gate in `src/` belongs to the Next.js preset and is not running.
+The Vercel project must keep the framework preset "Other". There is no build step: `public/` is served as it is, and `api/` runs as functions.
+
+This repo is public. Never commit the original slides, file lists from the archive, or anything with private numbers, addresses or codes in it. Deleting a file later does not remove it from the history.
 
 ### Reading what the family saved
 

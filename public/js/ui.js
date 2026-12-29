@@ -14,6 +14,7 @@
       { href: "photos.html", label: "Photo details", page: "photos" },
       { href: "approvals.html", label: "Approvals", page: "approvals" },
       { href: "restructure.html", label: "Contradictions", page: "review" },
+      { href: "checks.html", label: "Names and dates", page: "checks" },
     ] },
   ];
 

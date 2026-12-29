@@ -8,7 +8,7 @@ A static site (plain HTML/CSS/JS, in `public/`) on **Vercel**. The history itsel
 family adds (notes, approvals, answers to contradictions, photo details) lives in a free **Neon Postgres** database in the same
 Vercel account, so every device shows the same thing and nothing is kept in a browser. See *The family database*.
 
-The menu is People, Stories, Places, Documents, Map and Tasks (Needs proof, Photo details, Approvals, Contradictions). The site name opens the family tree.
+The menu is People, Stories, Places, Documents, Map and Tasks (Needs proof, Photo details, Approvals, Contradictions, Names and dates). The site name opens the family tree.
 It is set in `NAV` in `js/ui.js`.
 
 | Page | What it does |
@@ -26,6 +26,7 @@ It is set in `NAV` in `js/ui.js`.
 | `approvals.html` | Every person, story and place page and whether someone has verified it, and the log of notes on what is wrong. Both save to the family database. |
 | `proof.html` | Needs proof: every statement with no source or only one, a single person, story, place or photo at a time. Built from the confidence levels, so it updates itself. |
 | `restructure.html` | Contradictions: every place the documents disagree, each side’s documents linked. Answers save to the family database. |
+| `checks.html` | Names and dates: photos and documents whose removed copies had a different name or year, each with its picture. Answers save to the family database. |
 
 Hovering or focusing any person's name shows a short biography (`js/names.js`, text in `data/names.js`).
 
@@ -44,6 +45,7 @@ drive of about 5,700 files. Neither is in this repo. The site never reads either
 | `photos.js` | Captions and who is pictured; files are in `public/photos/` |
 | `tags.js` | Archive subjects for each person, story and place |
 | `questions.js` | The contradictions, and the ones already answered |
+| `checks.js` | The questions on `checks.html`, the files each one covers, and the ones already settled. New pictures are in `public/photos/check/`. |
 | `photo-list.js` | The photos on `photos.html`: catalog details, and each file's name and folder before and now. Pictures are in `public/photos/list/`, by file number. |
 | `documents.js` | The document behind each source, by archive file number: title, kind, pictures and text. Files are in `public/documents/`. |
 | `reviews.js` | Pages the family has verified and notes that have been dealt with, from `family-review.json` |
@@ -99,7 +101,7 @@ npx vercel env pull .env.local
 node --env-file=.env.local scripts/get-saved.mjs archive-log/saved
 ```
 
-This writes `family-answers.json`, `family-review.json` and `photo-updates.json`, holding only what has not been applied yet, and changes
+This writes `family-answers.json`, `family-review.json`, `photo-updates.json` and `catalog-answers.json`, holding only what has not been applied yet, and changes
 nothing. Apply them as described below. The "Download a copy" buttons on the site make the same files.
 Keep them in `archive-log/`, which is never pushed: notes can mention living people.
 
@@ -180,6 +182,21 @@ and `FAMILY` lists say what points to each folder. Every move goes in the change
 Edit `photo-list.js` only this way. The scripts that first built it would drop the record of what has been applied.
 New photos on the list must be from before 1970, apart from ones the site already shows. Leave out anything showing private
 documents, medical care or undressed children.
+
+### Applying catalog answers
+
+`catalog-answers.json` holds the answers from the Names and dates tab. Do this whenever the saved answers are read, so the archive catalog and the site stay the same.
+
+1. Read each entry in `read` first. These were typed, or picked without a set change. For each file, fill in `changes`
+   (`people` as `{"from": [...], "to": [...]}`, `date` as `{"from": "...", "to": "..."}`, `desc` the same way), then move its files into `photos`.
+   Spell people the way the catalog does. Leave "Not sure" answers in `read`: those questions stay open.
+2. Show the plan: `python3 archive-log/site-build/apply_photo_updates.py archive-log/saved/catalog-answers.json --site public --root "<archive folder>"`.
+   Look at every line marked `!!`, then run it again with `--apply`. This updates the catalog, the answer column on its "Names to check"
+   and "Years to check" sheets, the change log and `photo-list.js`. It does not rename files. A photo in a person's folder is refiled when the people change.
+3. Correct the same fact anywhere else on the site: `photos.js`, `documents.js`, `evidence.js`, `people.js`. Add the answer as a source, as for a contradiction.
+4. Run `node scripts/settle-checks.mjs archive-log/saved/catalog-answers.json`, which moves the answered questions to "Already settled".
+   Read what it moved before pushing. The answers become public.
+5. Look at the pages, then push.
 
 ## What's not here yet
 

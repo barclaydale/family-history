@@ -1,4 +1,4 @@
-// Reads what the family has saved and writes the three files README.md explains how to apply. Changes nothing.
+// Reads what the family has saved and writes the files README.md explains how to apply. Changes nothing.
 // Usage: node --env-file=.env.local scripts/get-saved.mjs <folder>     (get .env.local with: npx vercel env pull .env.local)
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -6,7 +6,7 @@ import { neon } from "@neondatabase/serverless";
 const out = process.argv[2];
 if (!out) { console.error("Say which folder to write to, for example archive-log/saved"); process.exit(1); }
 const FH = {}, load = (f) => new Function("window", readFileSync(new URL(`../public/data/${f}.js`, import.meta.url), "utf8"))({ FH });
-["questions", "reviews", "photo-list"].forEach(load);
+["questions", "reviews", "photo-list", "checks"].forEach(load);
 const rows = await neon(process.env.DATABASE_URL)`select kind, id, body, at from entries where body is not null order by at`;
 const of = (k) => rows.filter((r) => r.kind === k), exported = new Date().toISOString();
 const save = (name, data) => writeFileSync(join(out, name), JSON.stringify(data, null, 2));
@@ -15,6 +15,28 @@ mkdirSync(out, { recursive: true });
 const saved = Object.fromEntries(of("answer").map((r) => [r.id, r.body]));
 const answers = FH.questions.filter((q) => saved[q.id]).map((q) => ({ id: q.id, question: q.q, choice: saved[q.id].pick || null, answer: (saved[q.id].text || "").trim() }));
 save("family-answers.json", { exported, answers });
+
+// Names and dates. `photos` is ready for apply_photo_updates.py. `read` needs someone to read the answer and fill in the changes first.
+const ready = [], read = [];
+// A new name takes the place of the one it replaces, because the first person named decides the folder.
+const swap = (now, del, add) => {
+  const at = now.findIndex((p) => del.includes(p)), left = now.filter((p) => !del.includes(p)), more = add.filter((p) => !left.includes(p));
+  left.splice(at < 0 ? left.length : at, 0, ...more);
+  return left;
+};
+FH.checks.forEach((q) => {
+  const a = saved[q.id], text = (a?.text || "").trim(), row = rows.find((r) => r.kind === "answer" && r.id === q.id);
+  if (!a || (!a.pick && !text)) return;
+  const set = !text && q.opts.find((o) => o.says === a.pick)?.set, said = [a.pick, text].filter(Boolean).join(". ");
+  const photos = q.files.map((f) => {
+    const changes = {}, people = set && swap(f.people, set.del || [], set.add || []);
+    if (set?.date && set.date !== f.date) changes.date = { from: f.date, to: set.date };
+    if (people && people.join() !== f.people.join()) changes.people = { from: f.people, to: people };
+    return { n: f.n, name: f.name, folder: f.folder, changes, note: `${q.q} ${said}`, newName: f.name, when: new Date(row.at).toISOString(), check: q.id, answer: said };
+  });
+  if (set) ready.push(...photos); else read.push({ id: q.id, question: q.q, tip: q.tip, choice: a.pick || null, answer: text, photos });
+});
+save("catalog-answers.json", { kind: "mueller-photo-updates", exported, photos: ready, read });
 
 const done = new Set(FH.reviewed.notes.map((n) => n.id)), notes = of("note").map((r) => r.body).filter((n) => !done.has(n.id));
 const approved = of("approval").filter((r) => !(FH.reviewed.approved[r.id]?.when >= r.body.when)).map((r) => ({ page: r.id, when: r.body.when, print: r.body.print, withdrawn: !!r.body.off }));
@@ -29,4 +51,4 @@ const photos = of("photo").filter((r) => !(list.get(r.id)?.upd >= r.body.when)).
     note: [d.note, d.dateText && "Date, as typed: " + d.dateText].filter(Boolean).join("\n"), newName: d.newName || r.name, when: d.when };
 });
 save("photo-updates.json", { kind: "mueller-photo-updates", exported, photos });
-console.log(`${answers.length} answers, ${notes.length} notes, ${approved.length} approvals, ${photos.length} photos written to ${out}`);
+console.log(`${answers.length} answers, ${notes.length} notes, ${approved.length} approvals, ${photos.length} photos, ${ready.length + read.reduce((n, x) => n + x.photos.length, 0)} names and dates (${read.length} answers to read first) written to ${out}`);

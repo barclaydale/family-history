@@ -166,18 +166,14 @@ The page then shows the note, what it said and what it says now, and asks for an
 
 ### Applying photo updates
 
-`photo-updates.json` updates the archive on the drive (the catalog, the file names, the folders and the permanent change
-log) and
-`data/photo-list.js`. The script is `archive-log/site-build/apply_photo_updates.py`, kept out of this repo.
+`photo-updates.json` updates the archive (the catalog, the file names and the permanent change log) and `data/photo-list.js`. The script is `archive-log/site-build/apply_photo_updates.py`, kept out of this repo.
 
-1. Show the plan, which changes nothing: `python3 archive-log/site-build/apply_photo_updates.py photo-updates.json --site public`
+1. Show the plan, which changes nothing: `python3 archive-log/site-build/apply_photo_updates.py photo-updates.json --site public --root "<archive folder>" --keep-folders`
 2. Look at every line marked `!!`, then run it again with `--apply`. If a run is cut off, use `--recover`.
 3. Read the new notes in `photo-list.js` before pushing. They become public.
 4. Push. The page then clears the answers that were applied. Photos with nothing missing leave the list.
 
-Photos in the inbox or in a person's Photos folder are also refiled when their details change: by story or event first, then
-place, then person. Albums, places, topics, references and event sets stay together. The script's `EVENTS`, `PLACES`, `OWN`
-and `FAMILY` lists say what points to each folder. Every move goes in the change log.
+The family keeps its own folders, so always use `--keep-folders`. Without it the script can move photos to other folders.
 
 Edit `photo-list.js` only this way. The scripts that first built it would drop the record of what has been applied.
 New photos on the list must be from before 1970, apart from ones the site already shows. Leave out anything showing private
@@ -190,9 +186,9 @@ documents, medical care or undressed children.
 1. Read each entry in `read` first. These were typed, or picked without a set change. For each file, fill in `changes`
    (`people` as `{"from": [...], "to": [...]}`, `date` as `{"from": "...", "to": "..."}`, `desc` the same way), then move its files into `photos`.
    Spell people the way the catalog does. Leave "Not sure" answers in `read`: those questions stay open.
-2. Show the plan: `python3 archive-log/site-build/apply_photo_updates.py archive-log/saved/catalog-answers.json --site public --root "<archive folder>"`.
+2. Show the plan: `python3 archive-log/site-build/apply_photo_updates.py archive-log/saved/catalog-answers.json --site public --root "<archive folder>" --keep-folders`.
    Look at every line marked `!!`, then run it again with `--apply`. This updates the catalog, the answer column on its "Names to check"
-   and "Years to check" sheets, the change log and `photo-list.js`. It does not rename files. A photo in a person's folder is refiled when the people change.
+   and "Years to check" sheets, the change log and `photo-list.js`. It does not rename or move files.
 3. Correct the same fact anywhere else on the site: `photos.js`, `documents.js`, `evidence.js`, `people.js`. Add the answer as a source, as for a contradiction.
 4. Run `node scripts/settle-checks.mjs archive-log/saved/catalog-answers.json`, which moves the answered questions to "Already settled".
    Read what it moved before pushing. The answers become public.

@@ -2,23 +2,25 @@
    Answers are kept in the family database with the other answers (js/store.js); their ids start with "cat-". */
 (function () {
   var FH = window.FH, STORE = FH.store, esc = FH.esc, UNSURE = "Not sure";
-  var TOPICS = ["Photos", "Album pages", "The 1953 wedding folder", "Deeds and documents"], saved = {};
+  var TOPICS = ["Photos", "Album pages", "The 1953 wedding folder", "Deeds and documents", "Newspapers", "Maps and books"], saved = {};
   function done(q) { var a = saved[q.id]; return !!(a && (a.pick || (a.text || "").trim())); }
 
   function picture(f) {
     var href = f.doc ? FH.docHref(f.n) : f.src;
-    if (!f.src) return '<div class="ck-none">Video clip, on the family’s drive</div>';
+    if (!f.src) return '<div class="ck-none">' + esc(f.why || "Video clip, on the family’s drive") + "</div>";
     return '<a href="' + esc(href) + '" target="_blank" rel="noopener" aria-label="Open number ' + f.n + ' larger"><img src="' + esc(f.src) + '" alt="' + esc(f.desc || "File " + f.n) + '" loading="lazy"></a>';
   }
   function facts(f) {
     var row = function (k, v) { return v ? "<dt>" + k + "</dt><dd>" + v + "</dd>" : ""; };
-    return "<dl>" + row("Date now", esc(f.date || "None")) + row("People now", esc(f.people.join(", "))) + row("Names on the copies", f.was.map(esc).join("<br>")) + row("File", esc(f.name) + " (no. " + f.n + ")") + "</dl>";
+    return "<dl>" + row("Date now", esc(f.date || "None")) + row("People now", esc(f.people.join(", "))) + row("Names on the copies", f.was.map(esc).join("<br>")) + row("New name", esc(f.to)) + row("File", esc(f.name) + " (no. " + f.n + ")") + "</dl>";
   }
   function files(q) {
     var many = q.files.length > 2;
-    return '<ul class="ck-files' + (many ? " many" : "") + '">' + q.files.map(function (f) {
+    /* A long list with no pictures at all shows only its details. */
+    var grid = !many || q.files.some(function (f) { return f.src || !f.why; });
+    return (!grid ? "" : '<ul class="ck-files' + (many ? " many" : "") + '">' + q.files.map(function (f) {
       return "<li>" + picture(f) + (many ? "<p>No. " + f.n + (f.date ? " (" + esc(f.date) + ")" : "") + "</p>" : facts(f)) + "</li>";
-    }).join("") + "</ul>" + (many ? "<details><summary>File names and details</summary><ul>" + q.files.map(function (f) { return "<li>No. " + f.n + facts(f) + "</li>"; }).join("") + "</ul></details>" : "");
+    }).join("") + "</ul>") + (many ? "<details><summary>File names and details</summary><ul>" + q.files.map(function (f) { return "<li>No. " + f.n + facts(f) + "</li>"; }).join("") + "</ul></details>" : "");
   }
   function card(q) {
     var a = saved[q.id] || {};

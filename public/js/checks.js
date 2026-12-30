@@ -2,7 +2,7 @@
    Answers are kept in the family database with the other answers (js/store.js); their ids start with "cat-". */
 (function () {
   var FH = window.FH, STORE = FH.store, esc = FH.esc, UNSURE = "Not sure";
-  var TOPICS = ["Photos", "Album pages", "The 1953 wedding folder", "Deeds and documents", "Newspapers", "Maps and books"], saved = {};
+  var TOPICS = ["New photos", "Photos", "Album pages", "The 1953 wedding folder", "Deeds and documents", "Newspapers", "Maps and books"], saved = {};
   function done(q) { var a = saved[q.id]; return !!(a && (a.pick || (a.text || "").trim())); }
 
   function picture(f) {

@@ -96,12 +96,21 @@ This repo is public. Never commit the original slides, file lists from the archi
 
 ### Reading what the family saved
 
+In Claude Code, `/refresh-context` does all of this (`.claude/skills/refresh-context/SKILL.md`). By hand:
+
 ```
-npx vercel env pull .env.local
-node --env-file=.env.local scripts/get-saved.mjs archive-log/saved
+node --env-file=.env.local scripts/get-saved.mjs archive-log/saved/website --for website
+node --env-file=.env.local scripts/get-saved.mjs archive-log/saved/files --for files
 ```
 
-This writes `family-answers.json`, `family-review.json`, `photo-updates.json` and `catalog-answers.json`, holding only what has not been applied yet, and changes
+`.env.local` needs only the `DATABASE_URL` line. Get it with `npx vercel env pull .env.local`, or copy the line privately from a computer that has it.
+
+**Two computers, two lists.** The website and the family's files are updated separately, so each answer is tracked for both. `sync/website.json` and
+`sync/files.json` record what each side has applied (ids and times only), and `scripts/mark-done.mjs` adds to them. An answer used on the website stays on the
+files list until the computer with the files applies it. `sync/settled-questions.json` keeps settled questions in full for the same reason.
+`scripts/photos-to-site.mjs` puts photo answers on the website from a computer without the archive.
+
+This writes `family-answers.json`, `family-review.json`, `photo-updates.json` and `catalog-answers.json`, holding only what that side has not applied yet, and changes
 nothing. Apply them as described below. The "Download a copy" buttons on the site make the same files.
 Keep them in `archive-log/`, which is never pushed: notes can mention living people.
 

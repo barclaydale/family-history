@@ -8,4 +8,7 @@ const moved = FH.checks.filter((q) => said.has(q.id));
 const lines = (list) => list.map((x) => JSON.stringify(x) + ",\n").join("");
 const settled = moved.map((q) => ({ id: q.id, q: q.q, answer: said.get(q.id), files: q.files.map((f) => f.n) }));
 writeFileSync(file, text.slice(0, text.indexOf("window.FH.checks = [\n")) + "window.FH.checks = [\n" + lines(FH.checks.filter((q) => !said.has(q.id))) + "];\nwindow.FH.checked = [\n" + lines([...FH.checked, ...settled]) + "];\n");
+// The full question is kept, so the computer with the files can still apply the answer later.
+const kept = new URL("../sync/settled-questions.json", import.meta.url), before = JSON.parse(readFileSync(kept, "utf8"));
+writeFileSync(kept, "[\n" + [...before.filter((q) => !said.has(q.id)), ...moved].map((q) => JSON.stringify(q)).join(",\n") + "\n]\n");
 console.log(`${moved.length} moved to settled, ${FH.checks.length - moved.length} still open`);

@@ -569,7 +569,11 @@
     refresh();
   }
 
+  /* Also counted on the Progress page. Call read() first. */
+  FH.addContext = { rows: ROWS, types: TYPES, typeOf: typeOf, gaps: gaps, filled: function (r) { return !!draft(r); }, read: function () { S.store = readStore(); } };
+
   document.addEventListener("DOMContentLoaded", function () {
+    if (!$("work")) return;
     if (!ROWS.length) { $("alert").textContent = "The list of files did not load. Please reload the page."; $("alert").hidden = false; return; }
     S.store = readStore();
     makeExtras();

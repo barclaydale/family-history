@@ -8,7 +8,7 @@ A static site (plain HTML/CSS/JS, in `public/`) on **Vercel**. The history itsel
 family adds (notes, approvals, answers to contradictions, photo details) lives in a free **Neon Postgres** database in the same
 Vercel account, so every device shows the same thing and nothing is kept in a browser. See *The family database*.
 
-The menu is People, Stories, Places, Documents, Map and Tasks (Needs proof, Add context, Approvals, Contradictions, Names and dates). The site name opens the family tree.
+The menu is People, Stories, Places, Documents, Map and Tasks (Needs proof, Add context, Approvals, Contradictions, Names and dates, Progress). The site name opens the family tree.
 It is set in `NAV` in `js/ui.js`.
 
 | Page | What it does |
@@ -27,6 +27,7 @@ It is set in `NAV` in `js/ui.js`.
 | `proof.html` | Needs proof: every statement with no source or only one, a single person, story, place or photo at a time. Built from the confidence levels, so it updates itself. |
 | `restructure.html` | Contradictions: every place the documents disagree, each side’s documents linked. Answers save to the family database. |
 | `checks.html` | Names and dates: photos and documents whose removed copies had a different name or year, each with its picture. Answers save to the family database. |
+| `progress.html` | Progress: what is open on each task, what the files still need, and what was finished this month and all time. Approvals, notes and new answers need a sign-in. |
 
 Hovering or focusing any person's name shows a short biography (`js/names.js`, text in `data/names.js`).
 
@@ -46,6 +47,7 @@ drive of about 5,700 files. Neither is in this repo. The site never reads either
 | `tags.js` | Archive subjects for each person, story and place |
 | `questions.js` | The contradictions, and the ones already answered |
 | `checks.js` | The questions on `checks.html`, the files each one covers, and the ones already settled. New pictures are in `public/photos/check/`. |
+| `progress.js` | What has been finished and on which day, for `progress.html`. Made by `node scripts/progress.mjs` from the Git history. Run it before every push that changes `public/data/`, never edit it by hand. |
 | `photo-list.js` | The files on `photos.html` (Add context). `type` picks the form (`photo` if left out, `ai`, `record`, `news`, `map`, `book`), `ex` holds that form's answers, and `fresh` marks a file not in the catalog yet, with its number set aside. For the others: catalog details, and each file's name and folder before and now. Pictures are in `public/photos/list/`, by file number. |
 | `documents.js` | The document behind each source, by archive file number: title, kind, pictures and text. Files are in `public/documents/`. |
 | `reviews.js` | Pages the family has verified and notes that have been dealt with, from `family-review.json` |

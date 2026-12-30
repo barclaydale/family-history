@@ -83,7 +83,7 @@ A "not sure" answer that needs no change counts as applied. It comes back if the
 
 ## 6. Check and push
 
-1. Load every file in `public/data/` with Node to be sure none is broken. Run `node --env-file=.env.local scripts/dev.mjs` and look at each page that changed.
+1. Run `node scripts/progress.mjs`, which updates the Progress tab with what was finished today. Then load every file in `public/data/` with Node to be sure none is broken. Run `node --env-file=.env.local scripts/dev.mjs` and look at each page that changed.
 2. Read `git diff`. This is public: no private numbers, addresses, contact details, or health information about living people, and no em dashes.
    Rewrite a family note that holds any of these, or leave it out. `archive-log/` and `.env.local` must not be in the commit.
 3. Commit the site and `sync/` together. Push to `main`. Running this skill is the user's OK to push.

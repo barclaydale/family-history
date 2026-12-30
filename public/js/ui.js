@@ -15,6 +15,7 @@
       { href: "approvals.html", label: "Approvals", page: "approvals" },
       { href: "restructure.html", label: "Contradictions", page: "review" },
       { href: "checks.html", label: "Names and dates", page: "checks" },
+      { href: "progress.html", label: "Progress", page: "progress" },
     ] },
   ];
 

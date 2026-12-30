@@ -1,0 +1,27 @@
+/* Progress page. */
+.pg-top { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 22px 0 30px; }
+.pg-top div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 16px 18px; background: var(--paper-2); border: 1px solid var(--rule); border-radius: var(--radius); }
+.pg-top dd { margin: 0; font: 500 38px/1.15 Fraunces, Georgia, serif; color: var(--accent); }
+.pg-top dt { color: var(--ink-2); }
+.pg-tasks { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.pg-tasks li { padding: 16px 18px; background: #fff; border: 1px solid var(--rule); border-radius: var(--radius); }
+.pg-tasks h3 { margin: 0 0 8px; }
+.pg-tasks p { margin: 8px 0 0; }
+.pg-tasks dl { display: grid; grid-template-columns: .7fr 1.2fr 1fr; gap: 8px; margin: 10px 0 0; }
+.pg-tasks dt { font-size: 14px; color: var(--ink-2); }
+.pg-tasks dd { margin: 0; font-size: 22px; font-weight: 600; }
+.pg-tasks meter, #pg-proof meter { display: block; width: 100%; height: 14px; }
+.pg-tasks .muted, #pg-months .muted { color: var(--ink-2); }
+.pg-scroll { overflow-x: auto; }
+#pg-files { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+#pg-files th, #pg-files td { padding: 9px 12px; text-align: right; border-bottom: 1px solid var(--rule); font-weight: 400; }
+#pg-files th:first-child { text-align: left; }
+#pg-files thead th { font-size: 14px; color: var(--ink-2); }
+#pg-files tfoot th, #pg-files tfoot td { font-weight: 600; border-bottom: 0; }
+#pg-months details { margin: 8px 0; padding: 0; border: 1px solid var(--rule); border-radius: var(--radius); background: #fff; }
+#pg-months summary { padding: 11px 16px; cursor: pointer; font-weight: 500; }
+#pg-months ul { list-style: none; margin: 0; padding: 0 16px 8px; }
+#pg-months li { padding: 9px 0; border-top: 1px solid var(--rule); overflow-wrap: anywhere; }
+#pg-months li b { font-weight: 500; }
+#pg-months li span { display: block; }
+@media (max-width: 560px) { .pg-top { gap: 8px; } .pg-top div { padding: 11px 12px; } .pg-top dd { font-size: 28px; } .pg-top dt { font-size: 14px; } #pg-files th, #pg-files td { padding: 8px 7px; font-size: 14px; } }

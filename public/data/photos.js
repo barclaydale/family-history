@@ -445,7 +445,7 @@ window.FH.photos = [
   "id": "archive-1047",
   "src": "photos/archive-1047.jpg",
   "year": null,
-  "caption": "The hilt of a dress sword, labeled as Julius's.",
+  "caption": "The hilt of a dress sword, labeled as Julius's. It is now with the Ebmeier family.",
   "peopleIds": [
    "julius-mueller-sr"
   ],
@@ -694,7 +694,7 @@ window.FH.photos = [
   "id": "archive-2852",
   "src": "photos/archive-2852.jpg",
   "year": 1956,
-  "caption": "A 1950s holiday dinner at Ed and Helen's Beaver Lake house. The woman in glasses with the white collar is labeled as Gertrude Wagner Poetz in a cropped copy.",
+  "caption": "A Thanksgiving dinner in the 1950s at Ed and Helen's Beaver Lake house. The woman in glasses with the white collar is labeled as Gertrude Wagner Poetz in a cropped copy.",
   "peopleIds": [
    "gertrude-wagner-poetz"
   ],
@@ -706,7 +706,7 @@ window.FH.photos = [
   "id": "archive-1932",
   "src": "photos/archive-1932.jpg",
   "year": 1900,
-  "caption": "The carved corner shelf labeled as the work of Andreas Dietrich.",
+  "caption": "The carved corner shelf labeled as the work of Andreas Dietrich, from the 1900s. The family says it was a wedding gift.",
   "peopleIds": [
    "andreas-dietrich"
   ],
@@ -1056,7 +1056,7 @@ window.FH.photos = [
   "id": "archive-3831",
   "src": "photos/archive-3831.jpg",
   "year": 1929,
-  "caption": "Wedding portrait labeled as Bob Mueller Sr. and Helen \"Holly\" Sullivan, about 1929.",
+  "caption": "Wedding portrait labeled as Bob Mueller Sr. and Helen \"Holly\" Sullivan, who married on September 19, 1929.",
   "peopleIds": [
    "robert-edward-mueller-sr",
    "helen-sullivan"
@@ -1069,7 +1069,7 @@ window.FH.photos = [
   "id": "archive-5093",
   "src": "photos/archive-5093.jpg",
   "year": 1929,
-  "caption": "A wedding party labeled October 19, 1929, St. Thomas Aquinas, Milwaukee: Art, Charles and Julius standing, with Eileen named as the flower girl.",
+  "caption": "A wedding party at St. Thomas Aquinas, Milwaukee, dated September 19, 1929, the day Bob Sr. and Holly married: Art, Charles and Julius standing, with Eileen named as the flower girl.",
   "peopleIds": [
    "arthur-andrew-mueller",
    "charles-benjamin-mueller",

@@ -11,7 +11,7 @@
     { href: "map.html", label: "Map", page: "map" },
     { label: "Tasks", items: [
       { href: "proof.html", label: "Needs proof", page: "proof" },
-      { href: "photos.html", label: "Photo details", page: "photos" },
+      { href: "photos.html", label: "Add context", page: "photos" },
       { href: "approvals.html", label: "Approvals", page: "approvals" },
       { href: "restructure.html", label: "Contradictions", page: "review" },
       { href: "checks.html", label: "Names and dates", page: "checks" },

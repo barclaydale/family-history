@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Photo details · Mueller Family History</title>
-<meta name="description" content="Fill in who, where and when for family photos that are missing details.">
+<title>Add context · Mueller Family History</title>
+<meta name="description" content="Fill in what you know about family photos, records, maps and clippings.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -16,34 +16,41 @@
 <header id="site-header" class="site-header"></header>
 <main class="wrap ph">
   <div class="page-head">
-    <h1>Photo details</h1>
-    <p class="lede">These photos are missing something. Fill in what you know, then use the arrows to go to the next one. It is fine to skip.</p>
+    <h1>Add context</h1>
+    <p class="lede">These photos, records, maps and clippings are missing something. The form changes with the type of file. Fill in what you know, then use the arrows to go to the next one. It is fine to skip.</p>
   </div>
   <p id="ph-alert" class="ph-alert" role="alert" hidden></p>
 
   <div id="ph-work" hidden>
     <div class="ph-filters">
       <div><label for="ph-show">Show</label><select id="ph-show"></select></div>
+      <div><label for="ph-kind">Type of file</label><select id="ph-kind"></select></div>
       <div><label for="ph-search">Search</label><input type="search" id="ph-search" placeholder="A name, place or word" autocomplete="off"></div>
       <p id="ph-progress"></p>
     </div>
     <p id="ph-none" class="empty" hidden></p>
 
-    <div data-account="fill in photo details" data-now></div>
+    <div data-account="add context" data-now></div>
     <div id="ph-photo">
-      <section class="ph-view" id="ph-view" aria-label="Photo">
-        <button type="button" class="ph-arrow" id="ph-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
+      <section class="ph-view" id="ph-view" aria-label="File">
+        <button type="button" class="ph-arrow" id="ph-prev" aria-label="Previous file"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
         <div class="ph-stage" id="ph-stage">
-          <button type="button" id="ph-open" aria-label="See this photo full size"><img id="ph-img" alt="" draggable="false"></button>
+          <button type="button" id="ph-open" aria-label="See this full size"><img id="ph-img" alt="" draggable="false"></button>
           <p id="ph-broken" hidden>This picture did not load. You can still fill in the details.</p>
         </div>
-        <button type="button" class="ph-arrow" id="ph-next" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button>
+        <button type="button" class="ph-arrow" id="ph-next" aria-label="Next file"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button>
       </section>
+      <div class="ph-pages" id="ph-pages" role="group" aria-label="Pages" hidden></div>
       <p class="ph-under"><b id="ph-pos" role="status"></b> <span id="ph-missing"></span></p>
 
       <div class="ph-cols">
         <form id="ph-form" class="card" novalidate autocomplete="off" aria-labelledby="ph-form-title">
-          <div class="ph-head"><h2 id="ph-form-title">About this photo</h2><span class="ph-saved" role="status"></span></div>
+          <div class="ph-head"><h2 id="ph-form-title">About this file</h2><span class="ph-saved" role="status"></span></div>
+
+          <div class="ph-type" id="ph-type-box">
+            <label for="ph-type">What is this?</label>
+            <select id="ph-type"></select>
+          </div>
 
           <div class="ph-question" id="ph-question" hidden>
             <h3>Open question</h3>
@@ -60,19 +67,23 @@
           </div>
           <div class="ph-field" id="ph-f-places"><div data-pick="places"></div></div>
           <div class="ph-field" id="ph-f-date">
-            <label for="ph-date">When?</label>
+            <label for="ph-date" id="ph-date-label">When?</label>
             <input type="text" id="ph-date" aria-describedby="ph-date-hint">
             <p class="ph-hint" id="ph-date-hint" aria-live="polite"></p>
           </div>
           <div class="ph-field" id="ph-f-desc">
-            <label for="ph-desc">What it shows</label>
+            <label for="ph-desc" id="ph-desc-label">What it shows</label>
             <input type="text" id="ph-desc" placeholder="Boy with a sled in the snow">
           </div>
+          <div id="ph-extra"></div>
           <div class="ph-field" id="ph-f-tags"><div data-pick="tags"></div></div>
           <div class="ph-field">
             <label for="ph-note">Notes</label>
             <textarea id="ph-note" rows="3" aria-describedby="ph-note-hint"></textarea>
-            <p class="ph-hint" id="ph-note-hint">Anything else you know about this photo. Notes can show on the public website, so leave out anything private.</p>
+            <p class="ph-hint" id="ph-note-hint">Anything else you know. Notes can show on the public website, so leave out anything private.</p>
+          </div>
+          <div class="ph-field ph-keep" id="ph-skip-box" hidden>
+            <button type="button" class="btn" id="ph-skip" aria-pressed="false">This file has nothing to do with the family</button>
           </div>
         </form>
 
@@ -94,16 +105,16 @@
       </div>
 
       <div class="ph-foot">
-        <button type="button" class="btn" id="ph-prev2">Previous photo</button>
-        <button type="button" class="btn primary" id="ph-next2">Next photo</button>
+        <button type="button" class="btn" id="ph-prev2">Previous</button>
+        <button type="button" class="btn primary" id="ph-next2">Next</button>
         <span class="ph-saved" aria-hidden="true"></span>
-        <button type="button" class="btn" id="ph-reset">Put this photo back as it was</button>
+        <button type="button" class="btn" id="ph-reset">Put this back as it was</button>
       </div>
     </div>
 
     <section class="card ph-send" aria-labelledby="ph-send-title">
       <h2 id="ph-send-title">Using your answers</h2>
-      <p>Your answers are saved as you type, and everyone signed in sees them. When you want the files and the website updated, plug in the family drive and ask Claude to apply the photo details. There is no file to send.</p>
+      <p>Your answers are saved as you type, and everyone signed in sees them. When you want the files and the website updated, ask Claude to apply the added context.</p>
       <p id="ph-since"></p>
       <form id="ph-export-form" novalidate>
         <button type="submit" class="btn" id="ph-export">Download a copy</button>
@@ -113,7 +124,7 @@
   </div>
 </main>
 
-<dialog id="ph-big" aria-label="Photo at full size">
+<dialog id="ph-big" aria-label="File at full size">
   <button type="button" class="btn" id="ph-close">Close</button>
   <div id="ph-big-scroll"><img id="ph-big-img" alt=""></div>
 </dialog>

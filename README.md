@@ -8,7 +8,7 @@ A static site (plain HTML/CSS/JS, in `public/`) on **Vercel**. The history itsel
 family adds (notes, approvals, answers to contradictions, photo details) lives in a free **Neon Postgres** database in the same
 Vercel account, so every device shows the same thing and nothing is kept in a browser. See *The family database*.
 
-The menu is People, Stories, Places, Documents, Map and Tasks (Needs proof, Photo details, Approvals, Contradictions, Names and dates). The site name opens the family tree.
+The menu is People, Stories, Places, Documents, Map and Tasks (Needs proof, Add context, Approvals, Contradictions, Names and dates). The site name opens the family tree.
 It is set in `NAV` in `js/ui.js`.
 
 | Page | What it does |
@@ -46,7 +46,7 @@ drive of about 5,700 files. Neither is in this repo. The site never reads either
 | `tags.js` | Archive subjects for each person, story and place |
 | `questions.js` | The contradictions, and the ones already answered |
 | `checks.js` | The questions on `checks.html`, the files each one covers, and the ones already settled. New pictures are in `public/photos/check/`. |
-| `photo-list.js` | The photos on `photos.html`: catalog details, and each file's name and folder before and now. Pictures are in `public/photos/list/`, by file number. |
+| `photo-list.js` | The files on `photos.html` (Add context). `type` picks the form (`photo` if left out, `ai`, `record`, `news`, `map`, `book`), `ex` holds that form's answers, and `fresh` marks a file not in the catalog yet, with its number set aside. For the others: catalog details, and each file's name and folder before and now. Pictures are in `public/photos/list/`, by file number. |
 | `documents.js` | The document behind each source, by archive file number: title, kind, pictures and text. Files are in `public/documents/`. |
 | `reviews.js` | Pages the family has verified and notes that have been dealt with, from `family-review.json` |
 
@@ -178,6 +178,16 @@ The family keeps its own folders, so always use `--keep-folders`. Without it the
 Edit `photo-list.js` only this way. The scripts that first built it would drop the record of what has been applied.
 New photos on the list must be from before 1970, apart from ones the site already shows. Leave out anything showing private
 documents, medical care or undressed children.
+
+### Applying new files
+
+`new-files.json` holds what the family added about files that are not in the archive catalog yet (`fresh` in `photo-list.js`).
+
+1. Skip anything marked `notFamily`, and tell the family which ones they are.
+2. For each other file, add a catalog entry under its number `n`, using `changes` over what `photo-list.js` already says. `type` and `extra.kind` give the
+   catalog's Type. Put `extra` and `note` in "Check this" or the matching column. Then rename the file to `newName`, with _02, _03 and so on
+   if that name is taken, and log it. In `photo-updates.json`, `type` and `extra` can also be filled in for older files: add those to the entry by hand.
+3. In `photo-list.js`, take out `fresh` and put in the new name and details, with `upd` set to the time. Read it before pushing, because it becomes public.
 
 ### Applying catalog answers
 

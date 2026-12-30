@@ -1,4 +1,5 @@
-/* "Photo details": one archive photo at a time, large, with a form below it for whatever is missing.
+/* "Add context": one archive file at a time, large, with a form below it for whatever is missing. The form depends on the type
+   of file (TYPES). Rows marked `fresh` are not in the archive catalog yet; their numbers are set aside for them.
    Reads data/photo-list.js. Answers are kept in the family database (js/store.js) until the list itself
    has them; applying them (see README.md) is what changes the real files and the site.
    Parts, in order: small helpers, names, what is stored, the pickers, the page, export. */
@@ -19,6 +20,57 @@
   function same(key, a, b) {
     if (!Array.isArray(a)) return a === b;
     return key === "people" ? a.join(";") === b.join(";") : a.slice().sort().join(";") === b.slice().sort().join(";");
+  }
+
+  /* ---------- a form for each type of file ----------
+     need: what counts as missing. extra: the added questions, kept in `ex`. */
+  var TYPES = {
+    photo: { name: "Photo", many: "Photos", people: "Who is in this photo?", places: "Where was it taken?", date: "When was it taken?", desc: "What it shows", eg: "Boy with a sled in the snow",
+      unknown: "Someone here is still unknown", nobody: "No one is in this photo", hint: "In a group, add names from left to right.", extra: ["back"], need: ["people", "places", "date", "desc", "tags"] },
+    ai: { name: "AI-made picture", many: "AI-made pictures", people: "Who is it meant to show?", places: "Where was the real photo taken?", date: "When was the real photo taken?", desc: "What it shows", eg: "Boy with a sled in the snow",
+      unknown: "Someone here is still unknown", nobody: "No one is in this picture", hint: "In a group, add names from left to right.", extra: ["from", "changed"], need: ["from", "changed", "people", "places", "date", "desc"] },
+    record: { name: "Record or letter", many: "Records and letters", people: "Who is named in it?", places: "What place is it about?", date: "What date is on it?", desc: "What it is, in a few words", eg: "Deed for land in Milwaukee",
+      unknown: "Some of the names are hard to read", nobody: "No one is named", hint: "Add the names that matter to the family.", extra: ["kind", "reads", "link", "source"], need: ["kind", "people", "places", "date", "desc", "link", "source"] },
+    news: { name: "Newspaper clipping", many: "Newspaper clippings", people: "Who is named in it?", places: "What place is it about?", date: "What day was it printed?", desc: "The headline, or what it is about", eg: "Obituary for a neighbor",
+      unknown: "Some of the names are hard to read", nobody: "No one is named", hint: "Add the names that matter to the family.", extra: ["paper", "reads", "link", "source"], need: ["paper", "people", "date", "desc", "link"] },
+    map: { name: "Map", many: "Maps", people: "Whose land or home does it show?", places: "What area does it show?", date: "What year is the map?", desc: "What it is, in a few words", eg: "Plat map of Beaver Lake",
+      unknown: "Some of the names are hard to read", nobody: "No family names on it", hint: "Add only names that matter to the family.", extra: ["maker", "spot", "link", "source"], need: ["maker", "places", "date", "desc", "link"] },
+    book: { name: "Book or booklet page", many: "Books and booklets", people: "Who is named in it?", places: "What place is it about?", date: "What year was it printed?", desc: "The title, or what it is about", eg: "Yacht club yearbook",
+      unknown: "Some of the names are hard to read", nobody: "No one is named", hint: "Add the names that matter to the family.", extra: ["maker", "page", "reads", "link", "source"], need: ["maker", "date", "desc", "page", "link"] },
+  };
+  var EXTRA = {
+    back: { label: "Is anything written on it or on the back?", eg: "Grandma and Bobby, 1931" },
+    from: { label: "Which real photo was it made from?", eg: "The file number or name, if you know it", word: "the real photo" },
+    changed: { label: "What did AI change?", eg: "Added color, removed scratches", word: "what AI changed" },
+    kind: { label: "What kind of record is it?", eg: "Deed, letter, certificate, census page", word: "kind of record", list: ["Census page", "Certificate", "Deed", "Death register", "Immigration card", "Index page", "Letter", "Marriage record", "Military record", "Obituary", "Will"] },
+    paper: { label: "Which newspaper, and what page?", eg: "Milwaukee Sentinel, page 7", word: "newspaper" },
+    maker: { label: "Who made or wrote it?", eg: "Mapmaker, author or publisher", word: "who made it" },
+    page: { label: "Which pages matter?", eg: "Page 48, second column", word: "which pages" },
+    spot: { label: "Where on the map should we look?", eg: "North shore, lot 12" },
+    reads: { label: "What does it say?", big: true, hint: "Type the important words, or say it in your own words. If it is in German, a rough meaning is fine." },
+    link: { label: "How is it connected to the family?", big: true, word: "family connection" },
+    source: { label: "Where did it come from?", eg: "Archive, website, book, or who gave it to you", word: "source" },
+  };
+  function esc(s) { return FH.esc(s); }
+  function typeOf(r) { var d = r && S.store.photos[r.n]; return TYPES[d && d.type] ? d.type : TYPES[r.type] ? r.type : "photo"; }
+  function makeExtras() {
+    $("extra").innerHTML = Object.keys(EXTRA).map(function (k) {
+      var e = EXTRA[k], id = "ph-x-" + k, hint = e.hint ? ' aria-describedby="' + id + '-hint"' : "";
+      return '<div class="ph-field" id="ph-f-' + k + '"><label for="' + id + '">' + e.label + "</label>" +
+        (e.big ? '<textarea id="' + id + '" data-x="' + k + '" rows="3"' + hint + "></textarea>" : '<input type="text" id="' + id + '" data-x="' + k + '" placeholder="' + esc(e.eg) + '"' + (e.list ? ' list="' + id + '-list"' : "") + ">") +
+        (e.list ? '<datalist id="' + id + '-list">' + e.list.map(function (v) { return '<option value="' + v + '">'; }).join("") + "</datalist>" : "") +
+        (e.hint ? '<p class="ph-hint" id="' + id + '-hint">' + e.hint + "</p>" : "") + "</div>";
+    }).join("");
+    $("type").innerHTML = Object.keys(TYPES).map(function (t) { return '<option value="' + t + '">' + TYPES[t].name + "</option>"; }).join("");
+    $("kind").innerHTML = '<option value="">All types</option>' + Object.keys(TYPES).map(function (t) { return '<option value="' + t + '"></option>'; }).join("");
+  }
+  /* Puts the questions for this type on the page. */
+  function layOut(t) {
+    var T = TYPES[t];
+    ["people", "places"].forEach(function (k) { say(document.querySelector('label[for="ph-' + k + '"]'), T[k]); });
+    say($("people-hint"), T.hint); say($("date-label"), T.date); say($("desc-label"), T.desc); $("desc").placeholder = T.eg;
+    say($("unknown"), T.unknown); say($("nobody"), T.nobody);
+    Object.keys(EXTRA).forEach(function (k) { $("f-" + k).hidden = T.extra.indexOf(k) < 0; });
   }
 
   /* ---------- names ---------- */
@@ -143,6 +195,15 @@
     if (!what && !who.length && !p.code.length) what = "photo";
     return safeBase(head.concat(p.ai, who, what || [], p.code).join("_"));
   }
+  /* A file that is not in the catalog yet has no standard name to keep, so its whole name is made from the details. */
+  function freshBase(row, form, L) {
+    var who = uniq(form.people.map(function (x) { return labelFor(x, L); }).filter(Boolean)), ext = extOf(row.name);
+    who = who.length ? who.slice(0, 3).join("-") + (who.length > 3 ? "-and-others" : "") : "";
+    var head = [form.date || "undated"].concat(row.ai || [], who || []), room = MAX_NAME - 20 - ext.length - head.concat(row.code || []).join("_").length;
+    var what = slug(form.desc) || (row.code ? "" : slug(row.name.slice(0, row.name.length - ext.length)));
+    while (what.length > room && /-/.test(what)) what = what.replace(/-[^-]*$/, "");
+    return safeBase(head.concat(what || [], row.code || []).join("_"));
+  }
   /* taken: Set of lower-case names in the folder, without this photo's own name */
   function freeName(base, ext, taken) {
     var name = base + ext, i = 2;
@@ -151,7 +212,8 @@
   }
 
   /* ---------- what is stored ----------
-     { photos: { n: { people, places, date, desc, tags, check, dateText, unknown, note, own, newName, when, rec } }, last }
+     { photos: { n: { people, places, date, desc, tags, check, dateText, unknown, note, own, newName, when, rec, type, ex, skip } }, last }
+     `ex` holds the added questions for the type of file, and `skip` means it has nothing to do with the family.
      Only the fields that differ from the list are there. `rec` keeps the file's name, folders and old values, so
      an answer can still be exported if a newer list no longer has that photo. */
   var S = { list: [], at: 0, row: null, nobody: false, unknown: false, own: null }, byN = {}, pickers = {}, choices = {}, labels;
@@ -178,7 +240,7 @@
         FIELDS.forEach(function (k) { if (k in d && same(k, d[k], r[k])) { delete d[k]; landed++; } });
         if (d.own != null && d.newName === r.name) { delete d.own; landed++; }
         if (d.unknown && r.check.indexOf(UNKNOWN) >= 0) { delete d.unknown; landed++; }
-        var left = FIELDS.some(function (k) { return k in d; });
+        var left = d.type || d.ex || d.skip || FIELDS.some(function (k) { return k in d; });
         if (!left && landed && !d.note || !left && !d.note && !d.dateText && !d.unknown && d.own == null) delete s.photos[n];
       });
   }
@@ -189,18 +251,21 @@
     var d = draft(r) || {}, o = {};
     FIELDS.forEach(function (k) { o[k] = k in d ? d[k] : r[k]; });
     o.unknown = !!d.unknown || o.check.indexOf(UNKNOWN) >= 0;
+    o.type = typeOf(r); o.ex = Object.assign({}, r.ex, d.ex); o.skip = !!d.skip;
     return o;
   }
   function gaps(r) {
-    var o = now(r), g = [];
-    if (o.unknown) g.push("unknown"); else if (!o.people.length && o.tags.indexOf(NOBODY) < 0) g.push("people");
-    ["places", "date", "desc", "tags"].forEach(function (k) { if (!o[k].length) g.push(k); });
+    var o = now(r), g = [], need = TYPES[o.type].need;
+    if (o.skip) return g;
+    if (o.unknown) g.push("unknown"); else if (need.indexOf("people") >= 0 && !o.people.length && o.tags.indexOf(NOBODY) < 0) g.push("people");
+    need.forEach(function (k) { if (k !== "people" && !(FIELDS.indexOf(k) >= 0 ? o[k] : o.ex[k] || "").length) g.push(k); });
     return g;
   }
   var SHOW = [
+    ["new", "New files to look at", function (r) { var o = now(r); return !!r.fresh && !o.skip && (!draft(r) || !!gaps(r).length || !!o.check); }],
     ["people", "Missing people", function (r) { var g = gaps(r); return g.indexOf("people") >= 0 || g.indexOf("unknown") >= 0; }],
-    ["places", "Missing a place", function (r) { return !now(r).places.length; }],
-    ["date", "Missing a date", function (r) { return !now(r).date; }],
+    ["places", "Missing a place", function (r) { return gaps(r).indexOf("places") >= 0; }],
+    ["date", "Missing a date", function (r) { return gaps(r).indexOf("date") >= 0; }],
     ["check", "Has an open question", function (r) { return !!now(r).check; }],
     ["all", "Everything on the list", function () { return true; }],
     ["mine", "Ones I have filled in", function (r) { return !!draft(r); }],
@@ -215,7 +280,7 @@
       if (+n !== r.n && x.newName && x.rec.folder === r.folder) taken.add(x.newName.toLowerCase());
     });
     var pick = function (k) { return k in d ? d[k] : r[k]; };
-    out.suggested = "date" in d || "people" in d || "desc" in d ? suggestBase(r, { date: pick("date"), people: pick("people"), desc: pick("desc") }, labels) : r.name.slice(0, r.name.length - ext.length);
+    out.suggested = r.fresh ? freshBase(r, { date: pick("date"), people: pick("people"), desc: pick("desc") }, labels) : "date" in d || "people" in d || "desc" in d ? suggestBase(r, { date: pick("date"), people: pick("people"), desc: pick("desc") }, labels) : r.name.slice(0, r.name.length - ext.length);
     base = out.suggested;
     if (d.own != null) {
       v = d.own.trim();
@@ -289,7 +354,7 @@
         return [l === q ? 0 : starts ? 1 : 2, t];
       }).sort(function (a, b) { return a[0] - b[0] || b[1][1] - a[1][1]; }).slice(0, 8).map(function (x) { return x[1]; });
       on = -1;
-      list.innerHTML = options.map(function (t, i) { return '<li role="option" id="' + id + "-" + i + '" data-i="' + i + '" aria-selected="false">' + FH.esc(t[0]) + "<span>" + (t[1] ? count(t[1], "photo", "photos") : "family tree") + "</span></li>"; }).join("");
+      list.innerHTML = options.map(function (t, i) { return '<li role="option" id="' + id + "-" + i + '" data-i="' + i + '" aria-selected="false">' + FH.esc(t[0]) + "<span>" + (t[1] ? count(t[1], "file", "files") : "family tree") + "</span></li>"; }).join("");
       list.hidden = !options.length;
       input.setAttribute("aria-expanded", String(!!options.length)); input.removeAttribute("aria-activedescendant");
     }
@@ -336,13 +401,18 @@
     if (S.unknown) d.unknown = true;
     if ($("note").value.trim()) d.note = $("note").value.trim();
     if (S.own != null) d.own = S.own;
+    if ($("type").value !== (r.type || "photo")) d.type = $("type").value;
+    var was = r.ex || {}, ex = {};
+    document.querySelectorAll("[data-x]").forEach(function (el) { var v = el.value.trim(); if (v !== (was[el.dataset.x] || "")) ex[el.dataset.x] = v; });
+    if (Object.keys(ex).length) d.ex = ex;
+    if (S.skip) d.skip = true;
     return d;
   }
   /* Runs after every edit: saves it and brings everything on the page up to date. */
   function changed() {
     var r = S.row, d = readForm();
     if (!r || !STORE.canEdit()) return;
-    var bare = function (x) { return JSON.stringify(FIELDS.concat(["dateText", "unknown", "note", "own"]).map(function (k) { return x && k in x ? x[k] : null; })); };
+    var bare = function (x) { return JSON.stringify(FIELDS.concat(["dateText", "unknown", "note", "own", "type", "ex", "skip"]).map(function (k) { return x && k in x ? x[k] : null; })); };
     if (bare(d) !== bare(draft(r))) {
       S.undone = null;
       var newName = nameFor(r, d).name;
@@ -351,6 +421,7 @@
         d.when = new Date().toISOString();
         if (newName !== r.name) d.newName = newName;
         d.rec = { name: r.name, folder: r.folder, was: r.was, wasFolder: r.wasFolder };
+        if (r.fresh) d.rec.fresh = true;
         FIELDS.forEach(function (k) { if (k in d) d.rec[k] = r[k]; });
         s.photos[r.n] = d;
       });
@@ -362,8 +433,10 @@
   function refresh() {
     var r = S.row, all = Object.keys(S.store.photos), i;
     for (i = 0; i < SHOW.length; i++) say($("show").options[i], SHOW[i][1] + " (" + ROWS.filter(SHOW[i][2]).length + ")");
+    var kinds = $("kind").options;
+    for (i = 1; i < kinds.length; i++) say(kinds[i], TYPES[kinds[i].value].many + " (" + ROWS.filter(function (x) { return typeOf(x) === kinds[i].value; }).length + ")");
     say($("progress"), all.length ? all.length + " filled in so far" : "");
-    say($("since"), all.length ? count(all.length, "photo", "photos") + " filled in and waiting to be applied." : "Nothing filled in yet.");
+    say($("since"), all.length ? count(all.length, "file", "files") + " filled in and waiting to be applied." : "Nothing filled in yet.");
     document.querySelectorAll(".ph-saved").forEach(function (el) {
       el.classList.toggle("bad", /^Not/.test(STORE.saving));
       say(el, STORE.saving || (r && draft(r) ? "Saved" : ""));
@@ -371,8 +444,11 @@
     [$("form"), document.querySelector(".ph-file"), $("reset")].forEach(function (el) { el.inert = !STORE.canEdit(); el.classList.toggle("locked", !STORE.canEdit()); });
     if (!r) return;
 
+    layOut(typeOf(r));
     var g = gaps(r), d = draft(r) || {}, words = { people: "people", unknown: "some of the people", places: "place", date: "date", desc: "what it shows", tags: "tags" };
-    say($("missing"), g.length ? "Missing: " + g.map(function (k) { return words[k]; }).join(", ") : now(r).check ? "Has an open question" : "Nothing missing");
+    Object.keys(EXTRA).forEach(function (k) { words[k] = EXTRA[k].word; $("f-" + k).classList.toggle("missing", g.indexOf(k) >= 0); });
+    $("form").classList.toggle("ph-skipped", S.skip); $("skip").setAttribute("aria-pressed", String(S.skip));
+    say($("missing"), S.skip ? "Marked as nothing to do with the family" : g.length ? "Missing: " + g.map(function (k) { return words[k]; }).join(", ") : now(r).check ? "Has an open question" : "Nothing missing");
     $("missing").classList.toggle("done", !g.length && !now(r).check);
     ["people", "places", "date", "desc", "tags"].forEach(function (k) { $("f-" + k).classList.toggle("missing", g.indexOf(k) >= 0); });
     $("question").classList.toggle("settled", $("settled").checked);
@@ -390,9 +466,9 @@
     $("own-box").hidden = !own;
     say($("own-switch"), own ? "Use the suggested name" : "Type my own name");
     say($("new-hint"), name.problem ? name.problem + " Until then, the suggested name is used."
-      : name.clash ? "Another photo in this folder already has that name, so we added " + /_\d+(?=\.[^.]*$|$)/.exec(name.name)[0] + "."
-        : own ? "Names here usually start with the date. Spaces become dashes." : name.name !== r.name ? "Made from the details you filled in." : "");
-    say($("reset"), S.undone ? "Bring my answers back" : "Put this photo back as it was");
+      : name.clash ? "Another file in this folder already has that name, so we added " + /_\d+(?=\.[^.]*$|$)/.exec(name.name)[0] + "."
+        : own ? "Names here usually start with the date. Spaces become dashes." : name.name !== r.name ? (r.fresh ? "Made from the details above. It changes as you fill them in." : "Made from the details you filled in.") : "");
+    say($("reset"), S.undone ? "Bring my answers back" : "Put this back as it was");
     $("reset").setAttribute("aria-disabled", String(!S.undone && !draft(r)));
   }
 
@@ -405,6 +481,8 @@
     $("question").hidden = !r.check; $("check").textContent = r.check; $("settled").checked = !!r.check && !o.check;
     $("date").value = d.dateText || o.date; $("desc").value = o.desc; $("note").value = d.note || "";
     $("own").value = S.own || "";
+    S.skip = o.skip; $("type").value = o.type; $("skip-box").hidden = !r.fresh;
+    document.querySelectorAll("[data-x]").forEach(function (el) { el.value = o.ex[el.dataset.x] || ""; });
     refresh();
   }
   function line(label, text) { return "<dt>" + label + "</dt><dd>" + FH.esc(text) + "</dd>"; }
@@ -413,23 +491,26 @@
     S.undone = null;
     $("photo").hidden = !r; $("none").hidden = !!r;
     if (!r) {
-      $("none").textContent = $("search").value.trim() ? "No photos match. Try another word, or choose “Everything on the list”." : $("show").value === "mine" ? "You have not filled in any photos yet." : "Nothing left to do here. Well done!";
+      $("none").textContent = $("search").value.trim() ? "Nothing matches. Try another word, or choose “Everything on the list”." : $("show").value === "mine" ? "You have not filled in anything yet." : "Nothing left to do here. Well done!";
       return refresh();
     }
     $("pos").textContent = i + 1 + " of " + S.list.length;
     ["prev", "prev2"].forEach(function (b) { $(b).setAttribute("aria-disabled", String(i === 0)); });
     ["next", "next2"].forEach(function (b) { $(b).setAttribute("aria-disabled", String(i === S.list.length - 1)); });
-    $("names").innerHTML = line("Name before", r.was) + line("Name now", r.name) + line("Folder before", r.wasFolder || "No folder listed") +
+    if (r.fresh) $("names").innerHTML = line("Name now", r.name) + line("Folder", r.folder) + line("File number", r.n + ", set aside for this file");
+    else $("names").innerHTML = line("Name before", r.was) + line("Name now", r.name) + line("Folder before", r.wasFolder || "No folder listed") +
       (r.via ? line("Then it was briefly in", r.via) : "") + line("Folder now", r.folder);
     fill();
+    $("pages").hidden = !r.pages;
+    $("pages").innerHTML = (r.pages || []).map(function (p, k) { return '<button type="button" class="btn" data-page="' + k + '" aria-pressed="' + !k + '" aria-label="Page ' + (k + 1) + '">' + (k + 1) + "</button>"; }).join("");
     var img = $("img");
     img.style.visibility = "hidden"; img.hidden = false; $("broken").hidden = true; $("open").hidden = false;
-    img.alt = r.desc || "Photo " + r.n;
+    img.alt = r.desc || "File " + r.n;
     img.src = r.src;
     if (img.complete && img.naturalWidth) fit();
     [i + 1, i - 1].forEach(function (k) { if (S.list[k]) new Image().src = S.list[k].src; });
     S.store.last = { n: r.n };
-    history.replaceState(null, "", "?show=" + $("show").value + "&photo=" + r.n); /* so a reload or a bookmark comes back here */
+    history.replaceState(null, "", "?show=" + $("show").value + ($("kind").value ? "&type=" + $("kind").value : "") + "&photo=" + r.n); /* so a reload or a bookmark comes back here */
   }
   /* As large as the space allows, but never more than twice its own size. */
   function fit() {
@@ -448,11 +529,11 @@
   /* The line-up is made here and then left alone, so a photo just finished can still be reached with the back arrow. */
   function relist(n) {
     commitAll();
-    var test = SHOW.filter(function (s) { return s[0] === $("show").value; })[0][2], words = $("search").value.toLowerCase().split(/\s+/).filter(Boolean), from = 0;
+    var test = SHOW.filter(function (s) { return s[0] === $("show").value; })[0][2], kind = $("kind").value, words = $("search").value.toLowerCase().split(/\s+/).filter(Boolean), from = 0;
     S.list = ROWS.filter(function (r) {
-      if (!test(r)) return false;
+      if (!test(r) || kind && typeOf(r) !== kind) return false;
       if (!words.length) return true;
-      var o = now(r), hay = [r.name, r.folder, r.was, r.wasFolder, o.date, o.people.join(" "), o.places.join(" "), o.tags.join(" "), o.desc, o.check, r.n].join(" ").toLowerCase();
+      var o = now(r), hay = [r.name, r.folder, r.was, r.wasFolder, o.date, o.people.join(" "), o.places.join(" "), o.tags.join(" "), o.desc, o.check, r.n].concat(Object.keys(o.ex).map(function (k) { return o.ex[k]; })).join(" ").toLowerCase();
       return words.every(function (w) { return hay.indexOf(w) >= 0; });
     });
     /* the same photo again, or the next one after it that is still on the list */
@@ -466,11 +547,12 @@
     FIELDS.forEach(function (k) { if (k in d) changes[k] = { from: r[k], to: d[k] }; });
     if (d.dateText) note.push("Date, as typed: " + d.dateText);
     return { n: r.n, name: r.name, folder: r.folder, was: r.was, wasFolder: r.wasFolder, changes: changes, nobody: (d.tags || r.tags || []).indexOf(NOBODY) >= 0,
+      type: d.type || r.type || "photo", extra: Object.assign({}, r.ex, d.ex), notFamily: !!d.skip, fresh: !!r.fresh,
       unknown: !!d.unknown, note: note.filter(Boolean).join("\n"), newName: d.newName || r.name, when: d.when };
   }
   function exportAll() {
     commitAll();
-    if (!Object.keys(S.store.photos).length) { $("export-note").textContent = "There is nothing to download yet. Fill in a photo first."; return; }
+    if (!Object.keys(S.store.photos).length) { $("export-note").textContent = "There is nothing to download yet. Fill something in first."; return; }
     var at = new Date().toISOString();
     store(function (s) {
       Object.keys(s.photos).forEach(function (n) { /* the list may have changed since these names were worked out */
@@ -483,20 +565,22 @@
     a.download = "photo-updates.json";
     a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
-    $("export-note").textContent = "Saved photo-updates.json with " + count(photos.length, "photo", "photos") + ". Look for it in your Downloads folder.";
+    $("export-note").textContent = "Saved photo-updates.json with " + count(photos.length, "file", "files") + ". Look for it in your Downloads folder.";
     refresh();
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    if (!ROWS.length) { $("alert").textContent = "The list of photos did not load. Please reload the page."; $("alert").hidden = false; return; }
+    if (!ROWS.length) { $("alert").textContent = "The list of files did not load. Please reload the page."; $("alert").hidden = false; return; }
     S.store = readStore();
-    labels = learnLabels(ROWS);
+    makeExtras();
+    labels = learnLabels(ROWS.filter(function (r) { return !r.fresh; }));
     makeChoices();
     document.querySelectorAll("[data-pick]").forEach(makePicker);
     SHOW.forEach(function (s) { $("show").add(new Option(s[1], s[0])); });
     $("work").hidden = false;
     var last = { show: FH.param("show"), n: FH.param("photo") }, wait, fresh = true;
     if (SHOW.some(function (s) { return s[0] === last.show; })) $("show").value = last.show;
+    if (TYPES[FH.param("type")]) $("kind").value = FH.param("type");
     relist(last.n);
 
     $("img").addEventListener("load", fit);
@@ -504,7 +588,13 @@
     window.addEventListener("resize", fit);
     $("prev").addEventListener("click", function () { go(-1); }); $("next").addEventListener("click", function () { go(1); });
     $("prev2").addEventListener("click", function () { go(-1, true); }); $("next2").addEventListener("click", function () { go(1, true); });
-    $("show").addEventListener("change", function () { relist(S.row && S.row.n); });
+    ["show", "kind"].forEach(function (id) { $(id).addEventListener("change", function () { relist(S.row && S.row.n); }); });
+    $("pages").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-page]");
+      if (!b) return;
+      $("pages").querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      $("img").src = S.row.pages[+b.dataset.page];
+    });
     $("search").addEventListener("input", function () { clearTimeout(wait); wait = setTimeout(function () { relist(S.store.last && S.store.last.n); }, 300); });
 
     document.addEventListener("keydown", function (e) {
@@ -535,6 +625,9 @@
     $("form").addEventListener("submit", function (e) { e.preventDefault(); });
     ["date", "desc", "note"].forEach(function (id) { $(id).addEventListener("input", changed); });
     $("settled").addEventListener("change", changed);
+    $("extra").addEventListener("input", changed);
+    $("type").addEventListener("change", changed);
+    $("skip").addEventListener("click", function () { S.skip = !S.skip; changed(); });
     $("unknown").addEventListener("click", function () { S.unknown = !S.unknown; if (S.unknown) S.nobody = false; changed(); });
     $("nobody").addEventListener("click", function () { S.nobody = !S.nobody; if (S.nobody) S.unknown = false; changed(); });
     $("own").addEventListener("input", function () { S.own = $("own").value; changed(); });

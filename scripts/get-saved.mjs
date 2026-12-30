@@ -47,8 +47,10 @@ const list = new Map(FH.photoList.map((r) => [String(r.n), r])), FIELDS = ["peop
 const photos = of("photo").filter((r) => !(list.get(r.id)?.upd >= r.body.when)).map(({ id, body: d }) => {
   const r = { n: +id, ...d.rec, ...list.get(id) }, changes = {};
   FIELDS.forEach((k) => { if (k in d) changes[k] = { from: r[k], to: d[k] }; });
-  return { n: r.n, name: r.name, folder: r.folder, was: r.was, wasFolder: r.wasFolder, changes, nobody: (d.tags || r.tags || []).includes("no-people"), unknown: !!d.unknown,
+  return { n: r.n, name: r.name, folder: r.folder, was: r.was, wasFolder: r.wasFolder, type: d.type || r.type || "photo", extra: { ...r.ex, ...d.ex }, notFamily: !!d.skip, fresh: !!r.fresh, changes, nobody: (d.tags || r.tags || []).includes("no-people"), unknown: !!d.unknown,
     note: [d.note, d.dateText && "Date, as typed: " + d.dateText].filter(Boolean).join("\n"), newName: d.newName || r.name, when: d.when };
 });
-save("photo-updates.json", { kind: "mueller-photo-updates", exported, photos });
+// Files that are not in the catalog yet need an entry before a change can be applied, so they get their own list.
+save("photo-updates.json", { kind: "mueller-photo-updates", exported, photos: photos.filter((p) => !p.fresh) });
+save("new-files.json", { kind: "mueller-new-files", exported, files: photos.filter((p) => p.fresh) });
 console.log(`${answers.length} answers, ${notes.length} notes, ${approved.length} approvals, ${photos.length} photos, ${ready.length + read.reduce((n, x) => n + x.photos.length, 0)} names and dates (${read.length} answers to read first) written to ${out}`);

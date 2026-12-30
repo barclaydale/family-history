@@ -1,4 +1,4 @@
-/* The "Photo details" page: one large photo with an arrow on each side, and the form for it below. */
+/* The "Add context" page: one large picture of the file with an arrow on each side, and the form for it below. */
 .ph [hidden] { display: none !important; }
 .ph .page-head { padding-bottom: 0; }
 .ph .page-head { padding-top: 16px; }
@@ -70,6 +70,12 @@
 #ph-new.same { font-weight: 400; color: var(--ink-2); }
 #ph-own-box { margin-top: 10px; }
 .ph-new .btn { margin-top: 10px; }
+
+.ph-pages { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 10px 0 0; }
+.ph-pages .btn { min-width: 46px; }
+.ph-type { margin-bottom: 8px; padding-bottom: 12px; border-bottom: 1px solid var(--rule); }
+.ph-type select { max-width: 340px; }
+.ph-skipped .ph-field:not(.ph-keep) { opacity: .45; }
 
 .ph-foot { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 18px 0 30px; }
 #ph-reset { margin-left: auto; }

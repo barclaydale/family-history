@@ -3,6 +3,9 @@
 window.FH = window.FH || {};
 window.FH.progress = {
 items: [
+{"k":"contradictions","id":"comet-start","d":"2026-12-31","t":"Did the Comet Club begin in 1882 or 1883?","a":"1882."},
+{"k":"contradictions","id":"comet-hall","d":"2026-12-31","t":"Where in Milwaukee were the Comet Club's rooms?","a":"Third and Chestnut. The building still stands on a corner lot. Street names have changed, so the other answers may also be right."},
+{"k":"contradictions","id":"julie-car-steering","d":"2026-12-31","t":"What was Julie not used to in the car he crashed?","a":"Both the automatic transmission and the power steering, so the car responded differently than he expected."},
 {"k":"checks","id":"cat-d-dentinger","d":"2026-12-29","t":"Which Charlie is the man?","a":"Alfred C. (Charles) Dentinger, not Uncle Charlie Mueller."},
 {"k":"checks","id":"cat-bob-or-julie","d":"2026-12-29","t":"Who is the man in the red tie at Ann Marie's baptism?","a":"Julie"},
 {"k":"checks","id":"cat-which-baptism","d":"2026-12-29","t":"Whose baptism is this?","a":"Ann Marie's, 1960"},

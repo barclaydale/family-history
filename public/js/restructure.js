@@ -1,9 +1,12 @@
-/* The Contradictions page: every "!" on the site as a question, with each side's documents linked.
+/* The Contradictions page: every "!" on the site as a question, with each side's documents linked. Below them, the picture and file
+   questions one tap can settle: those in data/checks.js with a `con` heading, drawn by js/checks.js.
    Answers are kept in the family database (js/store.js), so every device shows the same ones. */
 (function () {
   var FH = window.FH, EV = FH.evidence, DOCS = FH.documents, STORE = FH.store;
   var TOPICS = ["Births and deaths", "Marriages", "Family and names", "Homes and places", "War service", "Work and the company", "Comet Club", "Photos", "Other"];
   var UNSURE = "Not sure", esc = FH.esc;
+  var CHECKS = (FH.checks || []).filter(function (q) { return q.con; }), ALL = FH.questions.concat(CHECKS);
+  var CON = ["What year was it?", "Is this the right person?", "Where was it?", "Deeds and records", "Copies and AI pictures"];
   var notes = {}, picks = {};
   function read() {
     var all = STORE.all("answer");
@@ -73,21 +76,21 @@
     var $ = function (id) { return document.getElementById(id); }, list = $("question-list"), note = $("export-note");
     var real = FH.questions.filter(function (q) { return q.sides && q.sides.length; }), other = FH.questions.filter(function (q) { return real.indexOf(q) === -1; });
     var groups = TOPICS.map(function (t) { return [t, real.filter(function (q) { return (TOPICS.indexOf(q.topic) === -1 ? "Other" : q.topic) === t; })]; })
-      .concat([["Open questions", other]]).filter(function (g) { return g[1].length; });
+      .concat([["Open questions", other]]).concat(CON.map(function (t) { return [t, CHECKS.filter(function (q) { return q.con === t; })]; })).filter(function (g) { return g[1].length; });
     var slug = function (t) { return "t-" + t.toLowerCase().replace(/\W+/g, "-"); };
     $("topic-nav").innerHTML = groups.map(function (g) { return '<a class="chip" href="#' + slug(g[0]) + '">' + g[0] + " (" + g[1].length + ")</a>"; }).join("");
-    list.innerHTML = groups.map(function (g) { return '<section><h2 id="' + slug(g[0]) + '">' + g[0] + "</h2>" + g[1].map(card).join("") + "</section>"; }).join("");
+    list.innerHTML = groups.map(function (g) { return '<section><h2 id="' + slug(g[0]) + '">' + g[0] + "</h2>" + g[1].map(function (q) { return q.con ? FH.checkCard(q) : card(q); }).join("") + "</section>"; }).join("");
     var past = settled();
     $("settled").innerHTML =
-      fold("Answered by the family", (FH.answered || []).map(function (a) {
+      fold("Answered by the family", (FH.answered || []).concat((FH.checked || []).filter(function (q) { return q.con; })).map(function (a) {
         return "<li><b>" + esc(a.q) + "</b><p>" + esc(a.answer) + "</p>" + (a.docs ? '<p class="small">Documents: ' + a.docs.map(function (d) { return docLink(d); }).join(", ") + "</p>" : "") + "</li>";
       })) +
       fold("Corrected from the documents", past.filter(function (x) { return x.kind === "fixed"; }).map(noteRow)) +
       fold("Known, but not fully proven", past.filter(function (x) { return x.kind !== "fixed"; }).map(noteRow));
 
     function count() {
-      var n = FH.questions.filter(done).length;
-      $("progress").textContent = n ? n + " of " + FH.questions.length + " answered." : FH.questions.length + " to look at. Answer as many as you like.";
+      var n = ALL.filter(done).length;
+      $("progress").textContent = n ? n + " of " + ALL.length + " answered." : ALL.length + " to look at. Answer as many as you like.";
     }
     function save(q) {
       count();
@@ -121,7 +124,7 @@
       save(q);
     });
     $("export-btn").addEventListener("click", function () {
-      var out = FH.questions.filter(done).map(function (q) {
+      var out = ALL.filter(done).map(function (q) {
         return { id: q.id, question: q.q, choice: picks[q.id] || null, answer: (notes[q.id] || "").trim() };
       });
       if (!out.length) { note.textContent = "Nothing to download yet. Answer at least one question first."; return; }

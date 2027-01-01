@@ -218,6 +218,10 @@
      an answer can still be exported if a newer list no longer has that photo. */
   var S = { list: [], at: 0, row: null, nobody: false, unknown: false, own: null }, byN = {}, pickers = {}, choices = {}, labels;
   ROWS.forEach(function (r) { byN[r.n] = r; });
+  /* Doubts that are asked on the Contradictions page instead: file number to question. */
+  var ASKED = {};
+  (FH.checks || []).forEach(function (q) { if (q.con) q.files.forEach(function (f) { if (f.check) ASKED[f.n] = q.id; }); });
+  function doubt(r) { return !ASKED[r.n] && !!now(r).check; }
 
   function readStore() {
     var s = { photos: STORE.all("photo"), last: S.store && S.store.last };
@@ -262,11 +266,11 @@
     return g;
   }
   var SHOW = [
-    ["new", "New files to look at", function (r) { var o = now(r); return !!r.fresh && !o.skip && (!draft(r) || !!gaps(r).length || !!o.check); }],
+    ["new", "New files to look at", function (r) { var o = now(r); return !!r.fresh && !o.skip && (!draft(r) || !!gaps(r).length || doubt(r)); }],
     ["people", "Missing people", function (r) { var g = gaps(r); return g.indexOf("people") >= 0 || g.indexOf("unknown") >= 0; }],
     ["places", "Missing a place", function (r) { return gaps(r).indexOf("places") >= 0; }],
     ["date", "Missing a date", function (r) { return gaps(r).indexOf("date") >= 0; }],
-    ["check", "Has an open question", function (r) { return !!now(r).check; }],
+    ["check", "Has an open question", doubt],
     ["all", "Everything on the list", function () { return true; }],
     ["mine", "Ones I have filled in", function (r) { return !!draft(r); }],
   ];
@@ -448,8 +452,8 @@
     var g = gaps(r), d = draft(r) || {}, words = { people: "people", unknown: "some of the people", places: "place", date: "date", desc: "what it shows", tags: "tags" };
     Object.keys(EXTRA).forEach(function (k) { words[k] = EXTRA[k].word; $("f-" + k).classList.toggle("missing", g.indexOf(k) >= 0); });
     $("form").classList.toggle("ph-skipped", S.skip); $("skip").setAttribute("aria-pressed", String(S.skip));
-    say($("missing"), S.skip ? "Marked as nothing to do with the family" : g.length ? "Missing: " + g.map(function (k) { return words[k]; }).join(", ") : now(r).check ? "Has an open question" : "Nothing missing");
-    $("missing").classList.toggle("done", !g.length && !now(r).check);
+    say($("missing"), S.skip ? "Marked as nothing to do with the family" : g.length ? "Missing: " + g.map(function (k) { return words[k]; }).join(", ") : doubt(r) ? "Has an open question" : "Nothing missing");
+    $("missing").classList.toggle("done", !g.length && !doubt(r));
     ["people", "places", "date", "desc", "tags"].forEach(function (k) { $("f-" + k).classList.toggle("missing", g.indexOf(k) >= 0); });
     $("question").classList.toggle("settled", $("settled").checked);
     $("unknown").setAttribute("aria-pressed", String(S.unknown)); $("nobody").setAttribute("aria-pressed", String(S.nobody));
@@ -478,7 +482,7 @@
     S.nobody = o.tags.indexOf(NOBODY) >= 0; S.unknown = !!d.unknown; S.own = d.own == null ? null : d.own;
     pickers.people.set(o.people); pickers.places.set(o.places);
     pickers.tags.set(o.tags.filter(function (t) { return t !== NOBODY; }));
-    $("question").hidden = !r.check; $("check").textContent = r.check; $("settled").checked = !!r.check && !o.check;
+    $("question").hidden = !r.check; $("check").textContent = r.check; $("asked").hidden = !ASKED[r.n]; $("asked").firstElementChild.href = "restructure.html#q-" + ASKED[r.n]; $("settled").parentNode.hidden = !!ASKED[r.n]; $("settled").checked = !!r.check && !o.check;
     $("date").value = d.dateText || o.date; $("desc").value = o.desc; $("note").value = d.note || "";
     $("own").value = S.own || "";
     S.skip = o.skip; $("type").value = o.type; $("skip-box").hidden = !r.fresh;

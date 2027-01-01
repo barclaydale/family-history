@@ -47,6 +47,7 @@ Work from `archive-log/saved/website`. Skip an empty list.
 - **`catalog-answers.json`**: first fill in `changes` for each entry in `read` that is clear and move its files into `photos` (README, "Applying catalog answers", step 1).
   An answer that only approves new file names needs no change on the website. Move it into `photos` with no changes, so the question is settled. The files side does the renaming.
   Then run `photos-to-site.mjs` and `settle-checks.mjs`, and correct the same fact in `photos.js`, `documents.js`, `evidence.js` and `people.js`.
+  Questions with `con` are asked on the Contradictions tab but are applied the same way. Files with `fresh` in `photo-list.js` are not in the catalog yet, so on the files side apply their answers as new files.
 - **`photo-updates.json`** and **`new-files.json`**: run `photos-to-site.mjs`. It does not rename anything. Leave `fresh` in place, because the files side removes it.
 
 ```

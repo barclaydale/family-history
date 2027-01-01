@@ -25,7 +25,7 @@ It is set in `NAV` in `js/ui.js`.
 | `photos.html` | Archive photos that are missing a person, place, date or description, one large photo at a time with a form under it. Answers save to the family database. |
 | `approvals.html` | Every person, story and place page and whether someone has verified it, and the log of notes on what is wrong. Both save to the family database. |
 | `proof.html` | Needs proof: every statement with no source or only one, a single person, story, place or photo at a time. Built from the confidence levels, so it updates itself. |
-| `restructure.html` | Contradictions: every place the documents disagree, each side’s documents linked. Answers save to the family database. |
+| `restructure.html` | Contradictions: every place the documents disagree, each side’s documents linked, and the picture and file questions one tap can settle. Answers save to the family database. |
 | `checks.html` | Names and dates: photos and documents whose removed copies had a different name or year, each with its picture. Answers save to the family database. |
 | `progress.html` | Progress: what is open on each task, what the files still need, and what was finished this month and all time. Approvals, notes and new answers need a sign-in. |
 
@@ -46,7 +46,7 @@ drive of about 5,700 files. Neither is in this repo. The site never reads either
 | `photos.js` | Captions and who is pictured; files are in `public/photos/` |
 | `tags.js` | Archive subjects for each person, story and place |
 | `questions.js` | The contradictions, and the ones already answered |
-| `checks.js` | The questions on `checks.html`, the files each one covers, and the ones already settled. New pictures are in `public/photos/check/`. |
+| `checks.js` | The questions on `checks.html`, the files each one covers, and the ones already settled. A question with `con` is shown on `restructure.html` instead, under that heading. Use it when one tap settles the question and every picture can be shown. `set` on an option says what it changes, and `check` on a file is the Add context doubt the answer clears. New pictures are in `public/photos/check/`. |
 | `progress.js` | What has been finished and on which day, for `progress.html`. Made by `node scripts/progress.mjs` from the Git history. Run it before every push that changes `public/data/`, never edit it by hand. |
 | `photo-list.js` | The files on `photos.html` (Add context). `type` picks the form (`photo` if left out, `ai`, `record`, `news`, `map`, `book`), `ex` holds that form's answers, and `fresh` marks a file not in the catalog yet, with its number set aside. For the others: catalog details, and each file's name and folder before and now. Pictures are in `public/photos/list/`, by file number. |
 | `documents.js` | The document behind each source, by archive file number: title, kind, pictures and text. Files are in `public/documents/`. |

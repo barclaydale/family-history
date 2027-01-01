@@ -57,7 +57,9 @@ checks.forEach((q) => {
     const changes = {}, people = set && swap(f.people, set.del || [], set.add || []);
     if (set?.date && set.date !== f.date) changes.date = { from: f.date, to: set.date };
     if (people && people.join() !== f.people.join()) changes.people = { from: f.people, to: people };
-    return { n: f.n, name: f.name, folder: f.folder, changes, note: `${q.q} ${said}`, newName: f.name, when: new Date(row.at).toISOString(), check: q.id, answer: said, to: f.to };
+    if (set?.places && f.places) changes.places = { from: f.places, to: [...new Set([...f.places, ...set.places])] };
+    if (set && f.check) changes.check = { from: f.check, to: "" }; // the doubt this question came from
+    return { n: f.n, name: f.name, folder: f.folder, changes, note: `${q.q} ${said}`, newName: f.name, when: new Date(row.at).toISOString(), check: q.id, answer: said, to: f.to, extra: set?.ex ? f.ex : undefined };
   });
   if (set) ready.push(...photos); else read.push({ id: q.id, question: q.q, tip: q.tip, choice: a.pick || null, answer: text, photos });
 });

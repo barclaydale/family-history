@@ -1,4 +1,4 @@
-/* The Names and dates page: files whose removed copies had a different name or year, each with its picture.
+/* The Names and dates page, and the card the Contradictions page uses for the same kind of question (the ones with `con`, its heading there): files whose removed copies had a different name or year, each with its picture.
    Answers are kept in the family database with the other answers (js/store.js); their ids start with "cat-". */
 (function () {
   var FH = window.FH, STORE = FH.store, esc = FH.esc, UNSURE = "Not sure";
@@ -10,6 +10,11 @@
     if (!f.src) return '<div class="ck-none">' + esc(f.why || "Video clip, on the family’s drive") + "</div>";
     return '<a href="' + esc(href) + '" target="_blank" rel="noopener" aria-label="Open number ' + f.n + ' larger"><img src="' + esc(f.src) + '" alt="' + esc(f.desc || "File " + f.n) + '" loading="lazy"></a>';
   }
+  /* "Use the new name" and "Use: old name" are saved as they are, but shown as the names themselves. */
+  function label(q, says) {
+    if (says === "Use the new name" && q.files.length === 1 && q.files[0].to) return "New name: " + q.files[0].to;
+    return says.replace(/^Use: /, "Old name: ");
+  }
   function facts(f) {
     var row = function (k, v) { return v ? "<dt>" + k + "</dt><dd>" + v + "</dd>" : ""; };
     return "<dl>" + row("Date now", esc(f.date || "None")) + row("People now", esc(f.people.join(", "))) + row("Names on the copies", f.was.map(esc).join("<br>")) + row("New name", esc(f.to)) + row("File", esc(f.name) + " (no. " + f.n + ")") + "</dl>";
@@ -19,29 +24,35 @@
     /* A long list with no pictures at all shows only its details. */
     var grid = !many || q.files.some(function (f) { return f.src || !f.why; });
     return (!grid ? "" : '<ul class="ck-files' + (many ? " many" : "") + '">' + q.files.map(function (f) {
-      return "<li>" + picture(f) + (many ? "<p>No. " + f.n + (f.date ? " (" + esc(f.date) + ")" : "") + "</p>" : facts(f)) + "</li>";
+      return "<li>" + (f.mate ? '<div class="ck-pair">' + picture(f) + picture({ n: f.mate.n, src: f.mate.src, desc: "Real photo, no. " + f.mate.n }) + "</div>" : picture(f)) + (many ? "<p>No. " + f.n + (f.mate ? " and no. " + f.mate.n : f.date ? " (" + esc(f.date) + ")" : "") + "</p>" : facts(f)) + "</li>";
     }).join("") + "</ul>") + (many ? "<details><summary>File names and details</summary><ul>" + q.files.map(function (f) { return "<li>No. " + f.n + facts(f) + "</li>"; }).join("") + "</ul></details>" : "");
   }
   function card(q) {
     var a = saved[q.id] || {};
     return '<article class="question" id="q-' + q.id + '"><h3 id="h-' + q.id + '">' + esc(q.q) + "</h3>" + (q.tip ? "<p>" + esc(q.tip) + "</p>" : "") + files(q) +
       '<ul class="sides" role="radiogroup" aria-labelledby="h-' + q.id + '">' + q.opts.concat([{ says: UNSURE }]).map(function (o) {
-        return '<li><label class="side-pick"><input type="radio" name="pick-' + q.id + '" data-pick="' + q.id + '" value="' + esc(o.says) + '"><span>' + esc(o.says) + "</span></label></li>";
+        return '<li><label class="side-pick"><input type="radio" name="pick-' + q.id + '" data-pick="' + q.id + '" value="' + esc(o.says) + '"><span>' + esc(label(q, o.says)) + "</span></label></li>";
       }).join("") + "</ul>" +
       '<label class="small" for="n-' + q.id + '">' + (q.files.length > 1 ? "Anything else you know. If the answer differs by picture, give its number." : "Another answer, or anything else you know") +
       '</label><textarea id="n-' + q.id + '" data-q="' + q.id + '" rows="2"></textarea>' +
       '<p class="small"><button type="button" class="linkish" data-clear="' + q.id + '" hidden>Clear my answer</button></p></article>';
   }
 
+  FH.checkCard = card;
+
   document.addEventListener("DOMContentLoaded", function () {
-    var $ = function (id) { return document.getElementById(id); }, list = $("question-list"), note = $("export-note"), all = FH.checks;
+    if (document.body.dataset.page !== "checks") return;
+    /* Links to a question that is asked on Contradictions now go there. */
+    var old = location.hash.slice(3);
+    if (FH.checks.some(function (q) { return q.con && q.id === old; })) { location.replace("restructure.html" + location.hash); return; }
+    var $ = function (id) { return document.getElementById(id); }, list = $("question-list"), note = $("export-note"), all = FH.checks.filter(function (q) { return !q.con; }), past = FH.checked.filter(function (q) { return !q.con; });
     var slug = function (t) { return "t-" + t.toLowerCase().replace(/\W+/g, "-"); };
     var groups = TOPICS.map(function (t) { return [t, all.filter(function (q) { return q.topic === t; })]; }).filter(function (g) { return g[1].length; });
     $("topic-nav").innerHTML = groups.map(function (g) { return '<a class="chip" href="#' + slug(g[0]) + '">' + g[0] + " (" + g[1].length + ")</a>"; }).join("");
     list.innerHTML = groups.map(function (g) { return '<section><h2 id="' + slug(g[0]) + '">' + g[0] + "</h2>" + g[1].map(card).join("") + "</section>"; }).join("") || "<p>Nothing to check right now.</p>";
-    if (FH.checked.length) {
+    if (past.length) {
       $("settled-box").hidden = false;
-      $("settled").innerHTML = '<ul class="settled-list">' + FH.checked.map(function (x) { return "<li><b>" + esc(x.q) + "</b><p>" + esc(x.answer) + '</p><p class="small muted">No. ' + x.files.join(", ") + "</p></li>"; }).join("") + "</ul>";
+      $("settled").innerHTML = '<ul class="settled-list">' + past.map(function (x) { return "<li><b>" + esc(x.q) + "</b><p>" + esc(x.answer) + '</p><p class="small muted">No. ' + x.files.join(", ") + "</p></li>"; }).join("") + "</ul>";
     }
     function count() {
       var n = all.filter(done).length;

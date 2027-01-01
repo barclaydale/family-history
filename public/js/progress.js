@@ -13,11 +13,12 @@
   function tasks() {
     var signed = STORE.canEdit(), said = STORE.all("answer"), pages = R.pages(), notes = R.notes(), done = function (k) { return P.items.filter(function (x) { return x.k === k; }); };
     var answered = function (list) { return list.filter(function (q) { var a = said[q.id]; return a && (a.pick || (a.text || "").trim()); }).length; };
+    var con = FH.checks.filter(function (q) { return q.con; }), rest = FH.checks.filter(function (q) { return !q.con; });
     AC.read();
     var states = pages.map(function (p) { return { p: p, st: R.state(p) }; }), ok = states.filter(function (x) { return x.st.status === "verified"; });
     return [
-      { name: "Contradictions", href: "restructure.html", what: ["question", "questions"], open: FH.questions.length, ready: signed && answered(FH.questions), done: done("contradictions") },
-      { name: "Names and dates", href: "checks.html", what: ["question", "questions"], open: FH.checks.length, ready: signed && answered(FH.checks), done: done("checks") },
+      { name: "Contradictions", href: "restructure.html", what: ["question", "questions"], open: FH.questions.length + con.length, ready: signed && answered(FH.questions.concat(con)), done: done("contradictions") },
+      { name: "Names and dates", href: "checks.html", what: ["question", "questions"], open: rest.length, ready: signed && answered(rest), done: done("checks") },
       { name: "Add context", href: "photos.html", what: ["file", "files"], open: AC.rows.length, ready: signed && AC.rows.filter(AC.filled).length, done: done("photos") },
       { name: "Approvals", href: "approvals.html", what: ["page", "pages"], hidden: !signed, open: pages.length - ok.length, done: ok.map(function (x) { return { k: "approvals", d: local(x.st.when), t: x.p.title, a: "Verified" }; }) },
       { name: "Notes on pages", href: "approvals.html#notes", what: ["note", "notes"], hidden: !signed, open: notes.filter(function (n) { return n.status === "open"; }).length,

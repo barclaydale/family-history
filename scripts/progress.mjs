@@ -42,11 +42,11 @@ const items = [], add = (k, id, d, t, a) => items.push({ k, id, d, t, ...(a && {
     if (at && !listed.has(id) && !UNSURE.includes(id)) add("contradictions", id, day(new Date(at)), asked.get(id));
   }
 }
-// Names and dates: moved to `checked`.
+// Names and dates: moved to `checked`. The ones with `con` were asked on Contradictions.
 {
   const seen = new Map(); let now;
   for (const [d, t] of versions("checks")) { now = run({}, ...t); for (const q of now.checked) if (!seen.has(q.id)) seen.set(q.id, d); }
-  for (const q of now.checked) add("checks", q.id, seen.get(q.id), q.q, q.answer);
+  for (const q of now.checked) add(q.con ? "contradictions" : "checks", q.id, seen.get(q.id), q.q, q.answer);
 }
 // Add context: files that were on the list and have left it.
 {
